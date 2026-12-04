@@ -10692,6 +10692,8 @@ date_ms,lat,lon,species,common_name
 1792860114000,-37.66616,145.024788,Agrotis infusa,Bogong Moth
 1792860470000,-35.359837,149.269378,Agrotis infusa,Bogong Moth
 1792861290000,-35.702708,150.232661,Agrotis infusa,Bogong Moth
+1792861290000,-35.702499,150.232056,Agrotis infusa,Bogong Moth
+1792863060000,-34.683056,150.738844,Agrotis infusa,Bogong Moth
 1792864582000,-38.746389,143.66458,Agrotis infusa,Bogong Moth
 1792865766000,-37.786643,144.988918,Agrotis infusa,Bogong Moth
 1792867726000,-36.77336,144.296792,Agrotis infusa,Bogong Moth
@@ -11327,6 +11329,7 @@ date_ms,lat,lon,species,common_name
 1793863081000,-35.339897,149.08183,Agrotis infusa,Bogong Moth
 1793865369000,-34.990341,117.845428,Agrotis infusa,Bogong Moth
 1793867257000,-35.8113,148.032816,Agrotis infusa,Bogong Moth
+1793872289000,-34.642169,148.013642,Agrotis infusa,Bogong Moth
 1793873818000,-37.828817,145.130142,Agrotis infusa,Bogong Moth
 1793875046000,-38.129211,145.2668,Agrotis infusa,Bogong Moth
 1793878148000,-36.369268,149.818516,Agrotis infusa,Bogong Moth
@@ -11375,6 +11378,7 @@ date_ms,lat,lon,species,common_name
 1793961077000,-35.811304,148.032785,Agrotis infusa,Bogong Moth
 1793966187000,-34.469426,150.935756,Agrotis infusa,Bogong Moth
 1793966259000,-34.756302,149.718357,Agrotis infusa,Bogong Moth
+1793973806000,-37.721746,145.074078,Agrotis infusa,Bogong Moth
 1793974336000,-35.402039,149.11345,Agrotis infusa,Bogong Moth
 1793977152000,-35.340213,149.063233,Agrotis infusa,Bogong Moth
 1793977621000,-36.110962,149.489857,Agrotis infusa,Bogong Moth
@@ -11427,6 +11431,7 @@ date_ms,lat,lon,species,common_name
 1794084985000,-37.737822,145.14447,Agrotis infusa,Bogong Moth
 1794085337000,-33.754158,150.613798,Agrotis infusa,Bogong Moth
 1794086700000,-30.287872,152.737134,Agrotis infusa,Bogong Moth
+1794086820000,-37.737362,145.144635,Agrotis infusa,Bogong Moth
 1794086940000,-30.287872,152.737134,Agrotis infusa,Bogong Moth
 1794086946000,-37.73782,145.144439,Agrotis infusa,Bogong Moth
 1794087120000,-37.737362,145.144635,Agrotis infusa,Bogong Moth
@@ -11620,6 +11625,7 @@ date_ms,lat,lon,species,common_name
 1794554042000,-35.309128,148.219283,Agrotis infusa,Bogong Moth
 1794557388000,-35.144147,150.672707,Agrotis infusa,Bogong Moth
 1794558528000,-35.811263,148.032812,Agrotis infusa,Bogong Moth
+1794560113000,-37.865925,145.027345,Agrotis infusa,Bogong Moth
 1794561558000,-33.877394,151.103662,Agrotis infusa,Bogong Moth
 1794567170000,-42.812258,147.261125,Agrotis infusa,Bogong Moth
 1794567986000,-36.637387,145.717911,Agrotis infusa,Bogong Moth
@@ -11729,12 +11735,14 @@ date_ms,lat,lon,species,common_name
 1794867621000,-35.228983,149.16405,Agrotis infusa,Bogong Moth
 1794867682000,-35.229073,149.163938,Agrotis infusa,Bogong Moth
 1794867687000,-35.229046,149.163932,Agrotis infusa,Bogong Moth
+1794867692000,-35.229074,149.163937,Agrotis infusa,Bogong Moth
 1794867701000,-35.22907,149.16393,Agrotis infusa,Bogong Moth
 1794867707000,-35.229071,149.163937,Agrotis infusa,Bogong Moth
 1794867736000,-35.229061,149.163936,Agrotis infusa,Bogong Moth
 1794867752000,-35.229073,149.163936,Agrotis infusa,Bogong Moth
 1794867780000,-35.229069,149.163939,Agrotis infusa,Bogong Moth
 1794867790000,-35.229082,149.16395,Agrotis infusa,Bogong Moth
+1794867845000,-35.229104,149.163899,Agrotis infusa,Bogong Moth
 1794867872000,-35.229087,149.163882,Agrotis infusa,Bogong Moth
 1794903111000,-35.316507,148.227528,Agrotis infusa,Bogong Moth
 1794905522000,-35.272913,149.114486,Agrotis infusa,Bogong Moth
@@ -11753,6 +11761,7 @@ date_ms,lat,lon,species,common_name
 1794933615000,-35.229281,149.164131,Agrotis infusa,Bogong Moth
 1794934203000,-35.229485,149.164455,Agrotis infusa,Bogong Moth
 1794934404000,-35.229491,149.16446,Agrotis infusa,Bogong Moth
+1794935734000,-35.229828,149.163746,Agrotis infusa,Bogong Moth
 1794939951000,-35.225945,149.113328,Agrotis infusa,Bogong Moth
 1794940346000,-35.2285,149.166586,Agrotis infusa,Bogong Moth
 1794943380000,-33.745039,151.117275,Agrotis infusa,Bogong Moth
@@ -11764,6 +11773,7 @@ date_ms,lat,lon,species,common_name
 1794950700000,-31.944178,116.004438,Agrotis infusa,Bogong Moth
 1794951358000,-35.282775,149.061866,Agrotis infusa,Bogong Moth
 1794952761000,-37.808708,144.968462,Agrotis infusa,Bogong Moth
+1794953171000,-35.242237,149.068206,Agrotis infusa,Bogong Moth
 1794953340000,-36.087976,146.926944,Agrotis infusa,Bogong Moth
 1794953880000,-36.087976,146.926944,Agrotis infusa,Bogong Moth
 1794955223000,-35.229037,149.163542,Agrotis infusa,Bogong Moth
@@ -11807,11 +11817,13 @@ date_ms,lat,lon,species,common_name
 1795040001000,-34.737578,142.913814,Agrotis infusa,Bogong Moth
 1795040245000,-35.22907,149.16348,Agrotis infusa,Bogong Moth
 1795040442000,-35.229034,149.163531,Agrotis infusa,Bogong Moth
+1795046061000,-33.44273,141.891695,Agrotis infusa,Bogong Moth
 1795047223000,-31.981253,115.791358,Agrotis infusa,Bogong Moth
 1795075199000,-37.782708,145.280167,Agrotis infusa,Bogong Moth
 1795075556000,-35.81128,148.032827,Agrotis infusa,Bogong Moth
 1795075997000,-33.733629,151.169789,Agrotis infusa,Bogong Moth
 1795077828000,-34.06791,151.155024,Agrotis infusa,Bogong Moth
+1795080900000,-33.84051,151.209432,Agrotis infusa,Bogong Moth
 1795088606000,-35.085011,150.534152,Agrotis infusa,Bogong Moth
 1795090965000,-37.759717,145.132159,Agrotis infusa,Bogong Moth
 1795092803000,-37.90988,145.135161,Agrotis infusa,Bogong Moth
@@ -11848,6 +11860,7 @@ date_ms,lat,lon,species,common_name
 1795168035000,-37.614113,144.55835,Agrotis infusa,Bogong Moth
 1795170578000,-36.86235,147.277145,Agrotis infusa,Bogong Moth
 1795182177000,-35.229027,149.163537,Agrotis infusa,Bogong Moth
+1795204793000,-37.931524,145.347702,Agrotis infusa,Bogong Moth
 1795208580000,-33.707753,151.177461,Agrotis infusa,Bogong Moth
 1795213219000,-35.229051,149.163534,Agrotis infusa,Bogong Moth
 1795219200000,-38.202305,146.066462,Agrotis infusa,Bogong Moth
