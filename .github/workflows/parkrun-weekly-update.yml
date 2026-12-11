@@ -35,7 +35,7 @@ jobs:
           npx playwright install --with-deps chromium
 
       - name: Fetch Latest Saturday Parkrun Results & Sync Locations
-        run: node parkrun/scripts/update_weekly.js --concurrency 3
+        run: node parkrun/scripts/update_weekly.js --concurrency 8
 
       - name: Recompile Binary Blob
         run: python3 parkrun/scripts/build_blob.py
