@@ -565,7 +565,7 @@
     "eventname": "highlands",
     "longName": "Highlands parkrun",
     "shortName": "Highlands",
-    "location": "Stockland\u00e2\u20ac\u2122s Highlands community",
+    "location": "Stocklandâ€™s Highlands community",
     "seriesid": 1,
     "lon": 144.903713,
     "lat": -37.59106,
@@ -3095,7 +3095,7 @@
     "eventname": "zillmere",
     "longName": "Zillmere parkrun",
     "shortName": "Zillmere",
-    "location": "O\u2018Callaghan Park",
+    "location": "O‘Callaghan Park",
     "seriesid": 1,
     "lon": 153.041015,
     "lat": -27.361066,
@@ -3297,7 +3297,8 @@
     "seriesid": 1,
     "lon": 152.802517,
     "lat": -27.121296,
-    "status": "active"
+    "status": "closed",
+    "closedDate": "2026-09-12"
   },
   {
     "id": 301,
@@ -4838,9 +4839,9 @@
   {
     "id": 441,
     "eventname": "nolenspark",
-    "longName": "Nolen\u2019s Park parkrun",
-    "shortName": "Nolen\u2019s Park",
-    "location": "Nolen\u2019s Park",
+    "longName": "Nolen’s Park parkrun",
+    "shortName": "Nolen’s Park",
+    "location": "Nolen’s Park",
     "seriesid": 1,
     "lon": 143.727281,
     "lat": -36.117426,
@@ -5014,9 +5015,9 @@
   {
     "id": 457,
     "eventname": "oconnorsbeach",
-    "longName": "O\u2019Connors Beach parkrun",
-    "shortName": "O\u2019Connors Beach",
-    "location": "O\u2019Connors Beach",
+    "longName": "O’Connors Beach parkrun",
+    "shortName": "O’Connors Beach",
+    "location": "O’Connors Beach",
     "seriesid": 1,
     "lon": 148.274083,
     "lat": -41.338567,
@@ -5152,7 +5153,8 @@
     "seriesid": 1,
     "lon": 114.15228,
     "lat": -27.733275,
-    "status": "active"
+    "status": "closed",
+    "closedDate": "2026-10-10"
   },
   {
     "id": 470,
@@ -5465,9 +5467,9 @@
   {
     "id": 498,
     "eventname": "workmansbeach",
-    "longName": "Workman\u2019s Beach parkrun",
-    "shortName": "Workman\u2019s Beach",
-    "location": "Workman\u2019s Beach",
+    "longName": "Workman’s Beach parkrun",
+    "shortName": "Workman’s Beach",
+    "location": "Workman’s Beach",
     "seriesid": 1,
     "lon": 151.913142,
     "lat": -24.211762,
@@ -6287,5 +6289,60 @@
     "status": "active",
     "lon": 153.121997,
     "lat": -30.293502
+  },
+  {
+    "id": 570,
+    "eventname": "nijongoval",
+    "longName": "Nijong Oval parkrun",
+    "shortName": "Nijong Oval",
+    "location": "Nijong Oval",
+    "seriesid": 1,
+    "status": "active",
+    "lon": 149.119775,
+    "lat": -36.231558
+  },
+  {
+    "id": 571,
+    "eventname": "jcslaughterfalls",
+    "longName": "JC Slaughter Falls parkrun",
+    "shortName": "JC Slaughter Falls",
+    "location": "JC Slaughter Falls",
+    "seriesid": 1,
+    "status": "active",
+    "lon": 152.97003,
+    "lat": -27.472872
+  },
+  {
+    "id": 572,
+    "eventname": "cabarita",
+    "longName": "Cabarita parkrun",
+    "shortName": "Cabarita",
+    "location": "Cabarita",
+    "seriesid": 1,
+    "status": "active",
+    "lon": 151.115751,
+    "lat": -33.843131
+  },
+  {
+    "id": 573,
+    "eventname": "lordhoweisland",
+    "longName": "Lord Howe Island parkrun",
+    "shortName": "Lord Howe Island",
+    "location": "Lord Howe Island",
+    "seriesid": 1,
+    "status": "active",
+    "lon": 159.06034,
+    "lat": -31.524807
+  },
+  {
+    "id": 574,
+    "eventname": "poppethead",
+    "longName": "Poppet Head parkrun",
+    "shortName": "Poppet Head",
+    "location": "Poppet Head",
+    "seriesid": 1,
+    "status": "active",
+    "lon": 147.233828,
+    "lat": -33.92383
   }
 ]
