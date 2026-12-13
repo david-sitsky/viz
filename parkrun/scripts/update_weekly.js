@@ -1,194 +1,463 @@
+
 const fs = require('fs');
 const path = require('path');
 const https = require('https');
 const { chromium } = require('@playwright/test');
-const { execSync } = require('child_process');
+const { execFileSync } = require('child_process');
 
 const DATA_DIR = path.resolve(__dirname, '../data');
 const EVENTS_DIR = path.resolve(DATA_DIR, 'events');
 const CATALOG_FILE = path.resolve(DATA_DIR, 'events_catalog.json');
 const EVENTS_JSON_URL = 'https://images.parkrun.com/events.json';
 
+const CSV_HEADER =
+  'event_number,date,finishers,volunteers,male_first_finisher,male_time,female_first_finisher,female_time\n';
+
 const args = process.argv.slice(2);
+
 function getArg(flag, defaultValue) {
   const idx = args.indexOf(flag);
-  if (idx !== -1 && args[idx + 1]) {
-    return args[idx + 1];
-  }
-  return defaultValue;
+  return idx !== -1 && args[idx + 1]
+    ? args[idx + 1]
+    : defaultValue;
 }
+
 const hasFlag = (flag) => args.includes(flag);
 
 const DRY_RUN = hasFlag('--dry-run');
 const FORCE = hasFlag('--force');
 const SKIP_LOCATION_SYNC = hasFlag('--skip-location-sync');
-const CONCURRENCY = Math.max(1, parseInt(getArg('--concurrency', '3'), 10));
-const BATCH = parseInt(getArg('--batch', '1'), 10);
-const TOTAL_BATCHES = parseInt(getArg('--total-batches', '1'), 10);
-const DELAY_MS = parseInt(getArg('--delay', '800'), 10);
+const INCLUDE_CLOSED = hasFlag('--include-closed');
+
+function positiveIntArg(flag, defaultValue) {
+  const value = parseInt(getArg(flag, String(defaultValue)), 10);
+  if (!Number.isInteger(value) || value < 1) {
+    throw new Error(`${flag} must be a positive integer`);
+  }
+  return value;
+}
+
+const CONCURRENCY = positiveIntArg('--concurrency', 8);
+const BATCH = positiveIntArg('--batch', 1);
+const TOTAL_BATCHES = positiveIntArg('--total-batches', 1);
+const DELAY_MS = positiveIntArg('--delay', 800);
+
+if (BATCH > TOTAL_BATCHES) {
+  throw new Error('--batch cannot exceed --total-batches');
+}
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+// -----------------------------------------------------------------------------
+// Shared request scheduler
+// Ensures all workers share the same request interval and WAF cooldown.
+// -----------------------------------------------------------------------------
+
+function createRequestScheduler(delayMs) {
+  let nextRequestAt = 0;
+  let blockedUntil = 0;
+
+  return {
+    async waitForSlot() {
+      while (true) {
+        const now = Date.now();
+        const waitUntil = Math.max(nextRequestAt, blockedUntil);
+        const waitMs = waitUntil - now;
+
+        if (waitMs > 0) {
+          await sleep(waitMs);
+          continue;
+        }
+
+        // Reserve the next request slot.
+        nextRequestAt = Date.now() + delayMs + Math.floor(Math.random() * 400);
+        return;
+      }
+    },
+
+    cooldown(ms) {
+      blockedUntil = Math.max(blockedUntil, Date.now() + ms);
+    }
+  };
+}
+
+// -----------------------------------------------------------------------------
+// Fetch parkrun's master events list
+// -----------------------------------------------------------------------------
+
 function fetchEventsJson() {
   return new Promise((resolve, reject) => {
-    https.get(EVENTS_JSON_URL, { headers: { 'User-Agent': 'Mozilla/5.0' }, timeout: 15000 }, (res) => {
-      if (res.statusCode !== 200) {
-        return reject(new Error(`HTTP ${res.statusCode}`));
-      }
-      let rawData = '';
-      res.on('data', (chunk) => { rawData += chunk; });
-      res.on('end', () => {
-        try {
-          resolve(JSON.parse(rawData));
-        } catch (e) {
-          reject(e);
+    const req = https.get(
+      EVENTS_JSON_URL,
+      {
+        headers: {
+          'User-Agent': 'Mozilla/5.0'
+        },
+        timeout: 15000
+      },
+      (res) => {
+        if (res.statusCode !== 200) {
+          res.resume();
+          return reject(new Error(`HTTP ${res.statusCode}`));
         }
-      });
-    }).on('error', reject);
+
+        let rawData = '';
+
+        res.on('data', (chunk) => {
+          rawData += chunk;
+        });
+
+        res.on('end', () => {
+          try {
+            resolve(JSON.parse(rawData));
+          } catch (e) {
+            reject(new Error(`Invalid events.json: ${e.message}`));
+          }
+        });
+      }
+    );
+
+    req.on('timeout', () => {
+      req.destroy(new Error('Timeout fetching events.json'));
+    });
+
+    req.on('error', reject);
   });
 }
 
-async function syncLocations(catalog) {
-  try {
-    console.log('Checking images.parkrun.com/events.json for new Australian locations...');
-    const master = await fetchEventsJson();
-    if (!master || !master.events || !master.events.features) {
-      console.warn('Could not parse live events.json features, skipping location sync.');
-      return catalog;
-    }
+// -----------------------------------------------------------------------------
+// CSV helpers
+// -----------------------------------------------------------------------------
 
-    const ausSaturdayFeatures = master.events.features.filter(
-      (f) => f.properties && f.properties.countrycode === 3 && f.properties.seriesid === 1 && !f.properties.eventname.includes('-juniors')
-    );
+function ensureCsvExists(csvPath) {
+  fs.mkdirSync(path.dirname(csvPath), { recursive: true });
 
-    const liveNames = new Set(ausSaturdayFeatures.map((f) => f.properties.eventname));
-    const existingNames = new Set(catalog.map((e) => e.eventname));
-    let newLocationsCount = 0;
-    let closedLocationsCount = 0;
-
-    // 1. Discover and append new locations (append-only catalog)
-    for (const f of ausSaturdayFeatures) {
-      const ename = f.properties.eventname;
-      if (!existingNames.has(ename)) {
-        const newId = catalog.length + 1;
-        const newEntry = {
-          id: newId,
-          eventname: ename,
-          longName: f.properties.EventLongName || ename,
-          shortName: f.properties.EventShortName || ename,
-          location: f.properties.EventLocation || '',
-          seriesid: f.properties.seriesid,
-          status: 'active',
-          lon: f.geometry.coordinates[0],
-          lat: f.geometry.coordinates[1],
-        };
-        catalog.push(newEntry);
-        existingNames.add(ename);
-        newLocationsCount++;
-
-        const csvPath = path.join(EVENTS_DIR, `${ename}.csv`);
-        if (!fs.existsSync(csvPath)) {
-          fs.writeFileSync(csvPath, 'event_number,date,finishers,volunteers,male_first_finisher,male_time,female_first_finisher,female_time\n');
-        }
-        console.log(`[New Location] Discovered new parkrun: ${newEntry.longName} (${ename})`);
-      }
-    }
-
-    // 2. Automatically detect when an active Saturday event has closed or relocated
-    for (const ev of catalog) {
-      if (ev.seriesid === 1 && !ev.eventname.includes('-juniors')) {
-        if (ev.status !== 'closed' && !liveNames.has(ev.eventname)) {
-          ev.status = 'closed';
-          const csvPath = path.join(EVENTS_DIR, `${ev.eventname}.csv`);
-          const last = getLatestEventInCsv(csvPath);
-          if (last) {
-            ev.closedDate = last.date;
-          }
-          closedLocationsCount++;
-          console.log(`[Event Closed/Relocated] ${ev.longName || ev.eventname} is no longer in live events.json. Marked as closed (last event: ${ev.closedDate || 'unknown'}).`);
-        }
-      }
-    }
-
-    if (newLocationsCount > 0 || closedLocationsCount > 0) {
-      fs.writeFileSync(CATALOG_FILE, JSON.stringify(catalog, null, 2));
-      console.log(`[Locations Sync] Added ${newLocationsCount} new, marked ${closedLocationsCount} closed. Total locations: ${catalog.length}`);
-    } else {
-      console.log(`[Locations Sync] All ${catalog.length} Saturday locations are up to date.`);
-    }
-  } catch (err) {
-    console.warn(`[Locations Sync] Could not check live events.json (${err.message}). Using existing catalog.`);
+  if (!fs.existsSync(csvPath) || fs.statSync(csvPath).size === 0) {
+    fs.writeFileSync(csvPath, CSV_HEADER);
   }
-  return catalog;
-}
-
-function getLatestSaturday() {
-  const now = new Date();
-  const day = now.getUTCDay();
-  const diffDays = (day + 1) % 7;
-  const sat = new Date(now.getTime() - diffDays * 86400000);
-  return sat.toISOString().slice(0, 10);
-}
-
-function parseDateDDMMYYYY(str) {
-  const parts = str.split('/');
-  if (parts.length === 3) {
-    const d = parts[0].padStart(2, '0');
-    const m = parts[1].padStart(2, '0');
-    const y = parts[2];
-    return `${y}-${m}-${d}`;
-  }
-  return str;
-}
-
-function escapeCsvField(val) {
-  if (val === undefined || val === null) return '';
-  const str = String(val).trim();
-  if (str.includes(',') || str.includes('"') || str.includes('\n')) {
-    return `"${str.replace(/"/g, '""')}"`;
-  }
-  return str;
 }
 
 function getLatestEventInCsv(csvPath) {
   if (!fs.existsSync(csvPath)) return null;
+
   const content = fs.readFileSync(csvPath, 'utf-8').trim();
-  const lines = content.split('\n');
+  if (!content) return null;
+
+  const lines = content.split(/\r?\n/);
+
   if (lines.length <= 1) return null;
+
   const lastLine = lines[lines.length - 1];
   const parts = lastLine.split(',');
+
   return {
     event_number: parseInt(parts[0], 10),
     date: parts[1]
   };
 }
 
-async function scrapeNewEvents(page, eventName, lastRecordedEventNum, retries = 2) {
-  const url = `https://www.parkrun.com.au/${eventName}/results/eventhistory/`;
+function parseDateDDMMYYYY(str) {
+  const parts = str.split('/');
+
+  if (parts.length === 3) {
+    const d = parts[0].padStart(2, '0');
+    const m = parts[1].padStart(2, '0');
+    const y = parts[2];
+
+    return `${y}-${m}-${d}`;
+  }
+
+  return str;
+}
+
+function escapeCsvField(val) {
+  if (val === undefined || val === null) return '';
+
+  const str = String(val).trim();
+
+  if (str.includes(',') || str.includes('"') ||
+      str.includes('\n') || str.includes('\r')) {
+    return `"${str.replace(/"/g, '""')}"`;
+  }
+
+  return str;
+}
+
+// -----------------------------------------------------------------------------
+// Latest Australian Saturday
+// Uses Sydney local date rather than UTC.
+// -----------------------------------------------------------------------------
+
+function getLatestSaturday() {
+  const parts = new Intl.DateTimeFormat('en-AU', {
+    timeZone: 'Australia/Sydney',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).formatToParts(new Date());
+
+  const dateParts = {};
+  for (const part of parts) {
+    dateParts[part.type] = part.value;
+  }
+
+  const localDate = `${dateParts.year}-${dateParts.month}-${dateParts.day}`;
+
+  const date = new Date(`${localDate}T00:00:00Z`);
+  const day = date.getUTCDay();
+
+  const diffDays = (day + 1) % 7;
+
+  date.setUTCDate(date.getUTCDate() - diffDays);
+
+  return date.toISOString().slice(0, 10);
+}
+
+// -----------------------------------------------------------------------------
+// Synchronise Australian event locations
+// -----------------------------------------------------------------------------
+
+async function syncLocations(catalog) {
+  try {
+    console.log(
+      'Checking images.parkrun.com/events.json for new Australian locations...'
+    );
+
+    const master = await fetchEventsJson();
+
+    if (
+      !master ||
+      !master.events ||
+      !Array.isArray(master.events.features) ||
+      master.events.features.length === 0
+    ) {
+      console.warn(
+        '[Locations Sync] Invalid or empty events list. ' +
+        'Keeping existing catalog unchanged.'
+      );
+      return catalog;
+    }
+
+    const ausSaturdayFeatures = master.events.features.filter((f) => {
+      const p = f.properties;
+
+      return p &&
+        p.countrycode === 3 &&
+        p.seriesid === 1 &&
+        typeof p.eventname === 'string' &&
+        !p.eventname.includes('-juniors');
+    });
+
+    if (ausSaturdayFeatures.length === 0) {
+      console.warn(
+        '[Locations Sync] No Australian Saturday events found. ' +
+        'Keeping existing catalog unchanged.'
+      );
+      return catalog;
+    }
+
+    const liveNames = new Set(
+      ausSaturdayFeatures.map((f) => f.properties.eventname)
+    );
+
+    const existingNames = new Set(
+      catalog.map((e) => e.eventname)
+    );
+
+    let newLocationsCount = 0;
+    let closedLocationsCount = 0;
+
+    // 1. Discover new locations.
+
+    let nextId = Math.max(0, ...catalog.map((e) => e.id || 0)) + 1;
+
+    for (const f of ausSaturdayFeatures) {
+      const p = f.properties;
+      const ename = p.eventname;
+
+      if (!existingNames.has(ename)) {
+        const coordinates = f.geometry?.coordinates;
+
+        const newEntry = {
+          id: nextId++,
+          eventname: ename,
+          longName: p.EventLongName || ename,
+          shortName: p.EventShortName || ename,
+          location: p.EventLocation || '',
+          seriesid: p.seriesid,
+          status: 'active',
+          lon: coordinates?.[0] ?? null,
+          lat: coordinates?.[1] ?? null
+        };
+
+        catalog.push(newEntry);
+        existingNames.add(ename);
+        newLocationsCount++;
+
+        const csvPath = path.join(EVENTS_DIR, `${ename}.csv`);
+        ensureCsvExists(csvPath);
+
+        console.log(
+          `[New Location] Discovered new parkrun: ${newEntry.longName} (${ename})`
+        );
+      }
+    }
+
+    // 2. Detect events that have disappeared from the live list.
+
+    for (const ev of catalog) {
+      if (
+        ev.seriesid === 1 &&
+        !ev.eventname.includes('-juniors')
+      ) {
+        if (ev.status !== 'closed' && !liveNames.has(ev.eventname)) {
+          ev.status = 'closed';
+
+          const csvPath = path.join(
+            EVENTS_DIR,
+            `${ev.eventname}.csv`
+          );
+
+          const last = getLatestEventInCsv(csvPath);
+
+          if (last) {
+            ev.closedDate = last.date;
+          }
+
+          closedLocationsCount++;
+
+          console.log(
+            `[Event Closed/Relocated] ${ev.longName || ev.eventname} ` +
+            `is no longer in live events.json. ` +
+            `Marked as closed (last event: ${ev.closedDate || 'unknown'}).`
+          );
+        }
+      }
+    }
+
+    if (newLocationsCount > 0 || closedLocationsCount > 0) {
+      fs.writeFileSync(
+        CATALOG_FILE,
+        JSON.stringify(catalog, null, 2)
+      );
+
+      console.log(
+        `[Locations Sync] Added ${newLocationsCount} new, ` +
+        `marked ${closedLocationsCount} closed. ` +
+        `Total locations: ${catalog.length}`
+      );
+    } else {
+      console.log(
+        `[Locations Sync] All ${catalog.length} Saturday locations are up to date.`
+      );
+    }
+
+  } catch (err) {
+    console.warn(
+      `[Locations Sync] Could not check live events.json (${err.message}). ` +
+      'Using existing catalog.'
+    );
+  }
+
+  return catalog;
+}
+
+// -----------------------------------------------------------------------------
+// Scrape an individual event
+// -----------------------------------------------------------------------------
+
+async function scrapeNewEvents(
+  page,
+  eventName,
+  lastRecordedEventNum,
+  scheduler,
+  retries = 5
+) {
+  const url =
+    `https://www.parkrun.com.au/${eventName}/results/eventhistory/`;
+
   for (let attempt = 1; attempt <= retries; attempt++) {
     try {
-      const resp = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 25000 });
-      if (!resp || resp.status() === 404) return [];
-      if (resp.status() === 405) {
-        console.warn(`[WAF 405] Cooling down 60s on ${eventName}...`);
-        await sleep(60000);
+      // All workers share the same request scheduler.
+      await scheduler.waitForSlot();
+
+      const resp = await page.goto(url, {
+        waitUntil: 'domcontentloaded',
+        timeout: 30000
+      });
+
+      if (!resp) {
+        throw new Error('Navigation returned no response');
+      }
+
+      const status = resp.status();
+
+      // A 404 is treated as a missing/removed event.
+      if (status === 404) {
+        console.warn(`[404] Event page not found: ${eventName}`);
+        return [];
+      }
+
+      // WAF protection.
+      if (status === 405) {
+        const cooldownMs = Math.min(
+          60000 * Math.pow(2, attempt - 1),
+          300000
+        );
+
+        console.warn(
+          `[WAF 405] ${eventName}: attempt ${attempt}/${retries}. ` +
+          `Global cooldown ${Math.round(cooldownMs / 1000)}s...`
+        );
+
+        scheduler.cooldown(cooldownMs);
+
+        if (attempt === retries) {
+          throw new Error(
+            `WAF 405 persisted after ${retries} attempts`
+          );
+        }
+
         continue;
       }
 
-      const hasTable = await page.$('table.Results-table');
-      if (!hasTable) return [];
+      // Retry other HTTP errors rather than treating them as empty results.
+      if (status !== 200) {
+        throw new Error(`Unexpected HTTP status ${status}`);
+      }
 
-      const rows = await page.$$eval('table.Results-table tbody tr', (trs) => {
-        return trs.map((tr) => Array.from(tr.querySelectorAll('td')).map((td) => td.innerText.trim()));
-      });
+      const hasTable = await page.$('table.Results-table');
+
+      if (!hasTable) {
+        throw new Error(
+          'Results table not found. Page structure may have changed.'
+        );
+      }
+
+      const rows = await page.$$eval(
+        'table.Results-table tbody tr',
+        (trs) => {
+          return trs.map((tr) =>
+            Array.from(tr.querySelectorAll('td')).map(
+              (td) => td.innerText.trim()
+            )
+          );
+        }
+      );
 
       const newRows = [];
+
       for (const cells of rows) {
         if (!cells || cells.length < 3) continue;
+
         const eventNum = parseInt(cells[0], 10);
-        if (isNaN(eventNum) || eventNum <= lastRecordedEventNum) {
+
+        if (
+          isNaN(eventNum) ||
+          eventNum <= lastRecordedEventNum
+        ) {
           break;
         }
 
@@ -200,47 +469,85 @@ async function scrapeNewEvents(page, eventName, lastRecordedEventNum, retries = 
           male_first_finisher: cells[4] || '',
           male_time: cells[5] || '',
           female_first_finisher: cells[6] || '',
-          female_time: cells[7] || '',
+          female_time: cells[7] || ''
         });
       }
 
       newRows.reverse();
+
       return newRows;
+
     } catch (e) {
       if (attempt === retries) {
-        console.error(`Error scraping ${eventName} after ${retries} attempts:`, e.message);
-        return [];
+        throw new Error(
+          `Failed to scrape ${eventName} after ${retries} attempts: ${e.message}`
+        );
       }
-      await sleep(2000 * attempt);
+
+      // Ordinary transient errors use shorter retries.
+      // WAF responses use the shared cooldown above.
+      if (!e.message.includes('WAF 405')) {
+        const delay = Math.min(2000 * attempt, 10000);
+
+        console.warn(
+          `[Retry] ${eventName}: attempt ${attempt}/${retries} failed: ` +
+          `${e.message}. Retrying in ${delay / 1000}s.`
+        );
+
+        await sleep(delay);
+      }
     }
   }
-  return [];
+
+  throw new Error(`Unexpected retry termination for ${eventName}`);
 }
+
+// -----------------------------------------------------------------------------
+// Main
+// -----------------------------------------------------------------------------
 
 async function main() {
   if (!fs.existsSync(CATALOG_FILE)) {
-    console.error(`Catalog ${CATALOG_FILE} not found!`);
-    process.exit(1);
+    throw new Error(`Catalog ${CATALOG_FILE} not found!`);
   }
 
-  let catalog = JSON.parse(fs.readFileSync(CATALOG_FILE, 'utf-8'));
+  fs.mkdirSync(EVENTS_DIR, { recursive: true });
+
+  let catalog = JSON.parse(
+    fs.readFileSync(CATALOG_FILE, 'utf-8')
+  );
+
+  if (!Array.isArray(catalog)) {
+    throw new Error('Event catalog is not a valid array');
+  }
 
   if (!SKIP_LOCATION_SYNC) {
     catalog = await syncLocations(catalog);
   }
 
-  const INCLUDE_CLOSED = hasFlag('--include-closed');
   const saturdayEvents = catalog.filter(
-    (ev) => ev.seriesid === 1 && !ev.eventname.includes('-juniors') && (ev.status !== 'closed' || INCLUDE_CLOSED)
+    (ev) =>
+      ev.seriesid === 1 &&
+      !ev.eventname.includes('-juniors') &&
+      (ev.status !== 'closed' || INCLUDE_CLOSED)
   );
 
   const latestSaturday = getLatestSaturday();
-  console.log(`Checking for Saturday Parkrun updates up to: ${latestSaturday}`);
+
+  console.log(
+    `Checking for Saturday Parkrun updates up to: ${latestSaturday}`
+  );
 
   const pendingEvents = [];
+
   for (const ev of saturdayEvents) {
-    const csvPath = path.join(EVENTS_DIR, `${ev.eventname}.csv`);
+    const csvPath = path.join(
+      EVENTS_DIR,
+      `${ev.eventname}.csv`
+    );
+
     const last = getLatestEventInCsv(csvPath);
+
     if (!last || last.date < latestSaturday || FORCE) {
       pendingEvents.push({
         ...ev,
@@ -250,14 +557,30 @@ async function main() {
     }
   }
 
-  console.log(`Events needing updates: ${pendingEvents.length} of ${saturdayEvents.length}`);
+  console.log(
+    `Events needing updates: ${pendingEvents.length} of ${saturdayEvents.length}`
+  );
+
+  // Batch processing.
 
   let batchEvents = pendingEvents;
+
   if (TOTAL_BATCHES > 1) {
-    const batchSize = Math.ceil(pendingEvents.length / TOTAL_BATCHES);
+    const batchSize = Math.ceil(
+      pendingEvents.length / TOTAL_BATCHES
+    );
+
     const startIdx = (BATCH - 1) * batchSize;
-    batchEvents = pendingEvents.slice(startIdx, startIdx + batchSize);
-    console.log(`Processing Batch ${BATCH}/${TOTAL_BATCHES}: ${batchEvents.length} events`);
+
+    batchEvents = pendingEvents.slice(
+      startIdx,
+      startIdx + batchSize
+    );
+
+    console.log(
+      `Processing Batch ${BATCH}/${TOTAL_BATCHES}: ` +
+      `${batchEvents.length} events`
+    );
   }
 
   if (batchEvents.length === 0) {
@@ -266,17 +589,32 @@ async function main() {
   }
 
   if (DRY_RUN) {
-    console.log('Dry run complete. Sample pending events:', batchEvents.slice(0, 10).map(e => `${e.eventname} (last: ${e.lastDate})`));
+    console.log(
+      'Dry run complete. Sample pending events:',
+      batchEvents
+        .slice(0, 10)
+        .map((e) => `${e.eventname} (last: ${e.lastDate})`)
+    );
     return;
   }
+
+  // Browser setup.
 
   const browser = await chromium.launch({
     headless: true,
     args: ['--disable-blink-features=AutomationControlled']
   });
 
-  const workerCount = Math.min(CONCURRENCY, batchEvents.length);
-  console.log(`Launching ${workerCount} concurrent worker(s) to fetch updates...`);
+  const scheduler = createRequestScheduler(DELAY_MS);
+
+  const workerCount = Math.min(
+    CONCURRENCY,
+    batchEvents.length
+  );
+
+  console.log(
+    `Launching ${workerCount} concurrent worker(s) to fetch updates...`
+  );
 
   let currentIndex = 0;
   let totalNewRunsAdded = 0;
@@ -285,64 +623,120 @@ async function main() {
   async function worker(workerId) {
     const context = await browser.newContext({
       userAgent:
-        'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
+        'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) ' +
+        'AppleWebKit/537.36 (KHTML, like Gecko) ' +
+        'Chrome/126.0.0.0 Safari/537.36'
     });
-    const page = await context.newPage();
-    await page.route('**/*.{png,jpg,jpeg,svg,gif,webp,woff,woff2,ttf,css}', (route) => route.abort());
 
-    while (true) {
-      const i = currentIndex++;
-      if (i >= batchEvents.length) break;
+    try {
+      const page = await context.newPage();
 
-      const ev = batchEvents[i];
-      const csvPath = path.join(EVENTS_DIR, `${ev.eventname}.csv`);
+      // Block unnecessary resources to reduce bandwidth.
+      await page.route(
+        '**/*.{png,jpg,jpeg,svg,gif,webp,woff,woff2,ttf,css}',
+        (route) => route.abort()
+      );
 
-      await sleep(DELAY_MS + Math.floor(Math.random() * 400));
+      while (true) {
+        const i = currentIndex++;
 
-      const newRows = await scrapeNewEvents(page, ev.eventname, ev.lastEventNum);
-      if (newRows.length > 0) {
-        const appendLines = [];
-        for (const r of newRows) {
-          appendLines.push([
-            r.event_number,
-            parseDateDDMMYYYY(r.date),
-            r.finishers,
-            r.volunteers,
-            escapeCsvField(r.male_first_finisher),
-            escapeCsvField(r.male_time),
-            escapeCsvField(r.female_first_finisher),
-            escapeCsvField(r.female_time),
-          ].join(','));
+        if (i >= batchEvents.length) break;
+
+        const ev = batchEvents[i];
+
+        const csvPath = path.join(
+          EVENTS_DIR,
+          `${ev.eventname}.csv`
+        );
+
+        ensureCsvExists(csvPath);
+
+        const newRows = await scrapeNewEvents(
+          page,
+          ev.eventname,
+          ev.lastEventNum,
+          scheduler
+        );
+
+        if (newRows.length > 0) {
+          const appendLines = [];
+
+          for (const r of newRows) {
+            appendLines.push([
+              r.event_number,
+              parseDateDDMMYYYY(r.date),
+              r.finishers,
+              r.volunteers,
+              escapeCsvField(r.male_first_finisher),
+              escapeCsvField(r.male_time),
+              escapeCsvField(r.female_first_finisher),
+              escapeCsvField(r.female_time)
+            ].join(','));
+          }
+
+          fs.appendFileSync(
+            csvPath,
+            appendLines.join('\n') + '\n'
+          );
+
+          totalNewRunsAdded += newRows.length;
+          updatedCount++;
+
+          console.log(
+            `[Worker ${workerId + 1}] ` +
+            `[${i + 1}/${batchEvents.length}] ` +
+            `${ev.eventname}: +${newRows.length} new run(s) added ` +
+            `(latest: ${newRows[newRows.length - 1].date})`
+          );
+
+        } else {
+          console.log(
+            `[Worker ${workerId + 1}] ` +
+            `[${i + 1}/${batchEvents.length}] ` +
+            `${ev.eventname}: up to date`
+          );
         }
-
-        fs.appendFileSync(csvPath, appendLines.join('\n') + '\n');
-        totalNewRunsAdded += newRows.length;
-        updatedCount++;
-        console.log(`[Worker ${workerId + 1}] [${i + 1}/${batchEvents.length}] ${ev.eventname}: +${newRows.length} new run(s) added (latest: ${newRows[newRows.length - 1].date})`);
-      } else {
-        console.log(`[Worker ${workerId + 1}] [${i + 1}/${batchEvents.length}] ${ev.eventname}: up to date`);
       }
+
+    } finally {
+      await context.close();
+    }
+  }
+
+  try {
+    const workers = [];
+
+    for (let w = 0; w < workerCount; w++) {
+      workers.push(worker(w));
     }
 
-    await context.close();
-  }
+    await Promise.all(workers);
 
-  const workers = [];
-  for (let w = 0; w < workerCount; w++) {
-    workers.push(worker(w));
-  }
-  await Promise.all(workers);
-  await browser.close();
+    console.log(
+      `\nWeekly check complete. Updated ${updatedCount} events ` +
+      `(+${totalNewRunsAdded} runs added).`
+    );
 
-  console.log(`\nWeekly check complete. Updated ${updatedCount} events (+${totalNewRunsAdded} runs added).`);
+    if (totalNewRunsAdded > 0) {
+      console.log('Recompiling binary blob...');
 
-  if (totalNewRunsAdded > 0) {
-    console.log('Recompiling binary blob...');
-    execSync('python3 parkrun/scripts/build_blob.py', { stdio: 'inherit' });
+      execFileSync(
+        'python3',
+        [path.join(__dirname, 'build_blob.py')],
+        { stdio: 'inherit' }
+      );
+    }
+
+  } finally {
+    await browser.close();
   }
 }
 
+// -----------------------------------------------------------------------------
+// Entry point
+// -----------------------------------------------------------------------------
+
 main().catch((err) => {
-  console.error('Fatal error:', err);
+  console.error('\nFATAL ERROR:', err);
   process.exit(1);
 });
