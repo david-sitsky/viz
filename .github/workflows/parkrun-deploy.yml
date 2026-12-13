@@ -1,4 +1,4 @@
-name: Parkrun Weekly Update
+name: Parkrun Deploy
 
 on:
   workflow_dispatch:
