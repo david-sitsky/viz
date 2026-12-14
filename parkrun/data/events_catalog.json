@@ -6344,5 +6344,57 @@
     "status": "active",
     "lon": 147.233828,
     "lat": -33.92383
+  },
+  {
+    "id": 575,
+    "eventname": "townofseaside",
+    "longName": "Town of Seaside parkrun",
+    "shortName": "Town of Seaside",
+    "location": "Town of Seaside, Bokarina, Sunshine Coast, QLD",
+    "seriesid": 1,
+    "lon": 153.097397,
+    "lat": -26.573824,
+    "status": "closed",
+    "closedDate": "2018-08-25",
+    "note": "Ceased in August 2018"
+  },
+  {
+    "id": 576,
+    "eventname": "doomadgee",
+    "longName": "Doomadgee parkrun",
+    "shortName": "Doomadgee",
+    "location": "Doomadgee, QLD",
+    "seriesid": 1,
+    "lon": 138.828945,
+    "lat": -17.944242,
+    "status": "closed",
+    "closedDate": "2018-09-29",
+    "note": "Ceased in September 2018"
+  },
+  {
+    "id": 577,
+    "eventname": "brokenhill",
+    "longName": "Broken Hill parkrun",
+    "shortName": "Broken Hill",
+    "location": "Broken Hill, NSW",
+    "seriesid": 1,
+    "lon": 141.471924,
+    "lat": -31.935954,
+    "status": "closed",
+    "closedDate": "2019-03-02",
+    "note": "Ceased in March 2019 (Broken Hill Racecourse parkrun began in July 2019)"
+  },
+  {
+    "id": 578,
+    "eventname": "woodford",
+    "longName": "Woodford parkrun",
+    "shortName": "Woodford",
+    "location": "Woodford, QLD",
+    "seriesid": 1,
+    "lon": 152.769176,
+    "lat": -26.945428,
+    "status": "closed",
+    "closedDate": "2019-04-13",
+    "note": "Ceased in April 2019"
   }
 ]

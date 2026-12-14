@@ -1266,5 +1266,58 @@ test.describe('Parkrun Visualisation Tests', () => {
     await expect(link).toHaveAttribute('href', 'https://www.parkrun.com.au/ballarat/results/eventhistory/');
     await expect(link).toContainText('View full event history');
   });
+
+  test('Pre-2020 closed venues recovered from the Wayback Machine are included with their full history', async ({ page }) => {
+    // These events closed before 2020, so they are absent from parkrun's live
+    // events.json and were originally missed. Their histories never change.
+    await page.goto('/parkrun/index.html');
+    await expect(page.locator('#loading-overlay')).toHaveCSS('opacity', '0', { timeout: 15000 });
+
+    const expected = {
+      townofseaside: { state: 'QLD', runs: 164, finishers: 12567, first: '2015-06-20', closed: '2018-08-25' },
+      doomadgee: { state: 'QLD', runs: 8, finishers: 71, first: '2018-07-28', closed: '2018-09-29' },
+      brokenhill: { state: 'NSW', runs: 67, finishers: 2384, first: '2017-11-11', closed: '2019-03-02' },
+      woodford: { state: 'QLD', runs: 40, finishers: 1012, first: '2018-05-19', closed: '2019-04-13' },
+    };
+
+    const actual = await page.evaluate((names) => {
+      const d = window.app.data;
+      const meta = d.metadata;
+      const out = {};
+      for (const name of names) {
+        const ev = meta.events.find((e) => e.eventname === name);
+        if (!ev) { out[name] = null; continue; }
+        let runs = 0, finishers = 0, firstWeek = Infinity;
+        for (let w = 0; w < meta.weekOffsets.length; w++) {
+          const end = w + 1 < meta.weekOffsets.length ? meta.weekOffsets[w + 1] : meta.recordCount;
+          for (let i = meta.weekOffsets[w]; i < end; i++) {
+            if (d.eventIds[i] !== ev.id) continue;
+            runs++;
+            finishers += d.finishers[i];
+            firstWeek = Math.min(firstWeek, w);
+          }
+        }
+        const start = new Date(meta.startDate + 'T00:00:00Z');
+        start.setUTCDate(start.getUTCDate() + firstWeek * 7);
+        out[name] = {
+          status: ev.status, closedDate: ev.closedDate, state: ev.state, note: ev.note,
+          runs, finishers, first: start.toISOString().slice(0, 10),
+        };
+      }
+      return out;
+    }, Object.keys(expected));
+
+    for (const [name, exp] of Object.entries(expected)) {
+      const got = actual[name];
+      expect(got, `${name} missing from metadata`).not.toBeNull();
+      expect(got.status).toBe('closed');
+      expect(got.closedDate).toBe(exp.closed);
+      expect(got.state).toBe(exp.state);
+      expect(got.note).toMatch(/^Ceased in /);
+      expect(got.runs).toBe(exp.runs);
+      expect(got.finishers).toBe(exp.finishers);
+      expect(got.first).toBe(exp.first);
+    }
+  });
 });
 

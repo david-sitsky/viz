@@ -8907,6 +8907,7 @@ date,eventname,event_id,finishers,state_id
 2015-06-20,heirissonisland,560,14,3
 2015-06-20,merimbula,564,47,0
 2015-06-20,murraybridge,566,24,4
+2015-06-20,townofseaside,575,131,2
 2015-06-27,stpeters,1,313,0
 2015-06-27,albertmelbourne,2,231,1
 2015-06-27,newfarm,3,334,2
@@ -9032,6 +9033,7 @@ date,eventname,event_id,finishers,state_id
 2015-06-27,heirissonisland,560,21,3
 2015-06-27,merimbula,564,50,0
 2015-06-27,murraybridge,566,24,4
+2015-06-27,townofseaside,575,41,2
 2015-07-04,stpeters,1,266,0
 2015-07-04,albertmelbourne,2,224,1
 2015-07-04,kirra,5,115,2
@@ -9153,6 +9155,7 @@ date,eventname,event_id,finishers,state_id
 2015-07-04,heirissonisland,560,22,3
 2015-07-04,merimbula,564,46,0
 2015-07-04,murraybridge,566,40,4
+2015-07-04,townofseaside,575,26,2
 2015-07-11,stpeters,1,234,0
 2015-07-11,albertmelbourne,2,218,1
 2015-07-11,newfarm,3,306,2
@@ -9281,6 +9284,7 @@ date,eventname,event_id,finishers,state_id
 2015-07-11,heirissonisland,560,12,3
 2015-07-11,merimbula,564,46,0
 2015-07-11,murraybridge,566,24,4
+2015-07-11,townofseaside,575,50,2
 2015-07-18,stpeters,1,229,0
 2015-07-18,albertmelbourne,2,235,1
 2015-07-18,newfarm,3,242,2
@@ -9407,6 +9411,7 @@ date,eventname,event_id,finishers,state_id
 2015-07-18,gladstoneqld,559,58,2
 2015-07-18,merimbula,564,39,0
 2015-07-18,murraybridge,566,36,4
+2015-07-18,townofseaside,575,40,2
 2015-07-25,stpeters,1,285,0
 2015-07-25,albertmelbourne,2,277,1
 2015-07-25,newfarm,3,325,2
@@ -9534,6 +9539,7 @@ date,eventname,event_id,finishers,state_id
 2015-07-25,gladstoneqld,559,63,2
 2015-07-25,merimbula,564,38,0
 2015-07-25,murraybridge,566,27,4
+2015-07-25,townofseaside,575,48,2
 2015-08-01,stpeters,1,327,0
 2015-08-01,albertmelbourne,2,172,1
 2015-08-01,newfarm,3,294,2
@@ -9662,6 +9668,7 @@ date,eventname,event_id,finishers,state_id
 2015-08-01,gladstoneqld,559,60,2
 2015-08-01,merimbula,564,44,0
 2015-08-01,murraybridge,566,18,4
+2015-08-01,townofseaside,575,65,2
 2015-08-08,stpeters,1,249,0
 2015-08-08,albertmelbourne,2,243,1
 2015-08-08,newfarm,3,276,2
@@ -9790,6 +9797,7 @@ date,eventname,event_id,finishers,state_id
 2015-08-08,gladstoneqld,559,64,2
 2015-08-08,merimbula,564,35,0
 2015-08-08,murraybridge,566,27,4
+2015-08-08,townofseaside,575,57,2
 2015-08-15,stpeters,1,340,0
 2015-08-15,albertmelbourne,2,271,1
 2015-08-15,newfarm,3,254,2
@@ -9919,6 +9927,7 @@ date,eventname,event_id,finishers,state_id
 2015-08-15,gladstoneqld,559,28,2
 2015-08-15,merimbula,564,45,0
 2015-08-15,murraybridge,566,45,4
+2015-08-15,townofseaside,575,47,2
 2015-08-22,stpeters,1,342,0
 2015-08-22,albertmelbourne,2,258,1
 2015-08-22,newfarm,3,261,2
@@ -10049,6 +10058,7 @@ date,eventname,event_id,finishers,state_id
 2015-08-22,gladstoneqld,559,49,2
 2015-08-22,merimbula,564,50,0
 2015-08-22,murraybridge,566,38,4
+2015-08-22,townofseaside,575,27,2
 2015-08-29,stpeters,1,338,0
 2015-08-29,albertmelbourne,2,225,1
 2015-08-29,newfarm,3,214,2
@@ -10178,6 +10188,7 @@ date,eventname,event_id,finishers,state_id
 2015-08-29,gladstoneqld,559,53,2
 2015-08-29,merimbula,564,45,0
 2015-08-29,murraybridge,566,22,4
+2015-08-29,townofseaside,575,29,2
 2015-09-05,stpeters,1,296,0
 2015-09-05,albertmelbourne,2,232,1
 2015-09-05,newfarm,3,299,2
@@ -10310,6 +10321,7 @@ date,eventname,event_id,finishers,state_id
 2015-09-05,gladstoneqld,559,79,2
 2015-09-05,merimbula,564,71,0
 2015-09-05,murraybridge,566,33,4
+2015-09-05,townofseaside,575,34,2
 2015-09-12,stpeters,1,329,0
 2015-09-12,albertmelbourne,2,259,1
 2015-09-12,newfarm,3,318,2
@@ -10439,6 +10451,7 @@ date,eventname,event_id,finishers,state_id
 2015-09-12,gladstoneqld,559,67,2
 2015-09-12,merimbula,564,47,0
 2015-09-12,murraybridge,566,38,4
+2015-09-12,townofseaside,575,38,2
 2015-09-19,stpeters,1,272,0
 2015-09-19,albertmelbourne,2,227,1
 2015-09-19,newfarm,3,361,2
@@ -10570,6 +10583,7 @@ date,eventname,event_id,finishers,state_id
 2015-09-19,callaghan,556,41,0
 2015-09-19,gladstoneqld,559,52,2
 2015-09-19,merimbula,564,62,0
+2015-09-19,townofseaside,575,39,2
 2015-09-26,stpeters,1,299,0
 2015-09-26,albertmelbourne,2,298,1
 2015-09-26,newfarm,3,260,2
@@ -10702,6 +10716,7 @@ date,eventname,event_id,finishers,state_id
 2015-09-26,gladstoneqld,559,46,2
 2015-09-26,merimbula,564,101,0
 2015-09-26,murraybridge,566,40,4
+2015-09-26,townofseaside,575,44,2
 2015-10-03,stpeters,1,293,0
 2015-10-03,albertmelbourne,2,289,1
 2015-10-03,newfarm,3,326,2
@@ -10836,6 +10851,7 @@ date,eventname,event_id,finishers,state_id
 2015-10-03,gladstoneqld,559,62,2
 2015-10-03,merimbula,564,77,0
 2015-10-03,murraybridge,566,37,4
+2015-10-03,townofseaside,575,90,2
 2015-10-10,albertmelbourne,2,363,1
 2015-10-10,newfarm,3,385,2
 2015-10-10,mainbeach,4,231,2
@@ -10970,6 +10986,7 @@ date,eventname,event_id,finishers,state_id
 2015-10-10,gladstoneqld,559,43,2
 2015-10-10,merimbula,564,62,0
 2015-10-10,murraybridge,566,28,4
+2015-10-10,townofseaside,575,61,2
 2015-10-17,stpeters,1,339,0
 2015-10-17,albertmelbourne,2,329,1
 2015-10-17,newfarm,3,350,2
@@ -11109,6 +11126,7 @@ date,eventname,event_id,finishers,state_id
 2015-10-17,gladstoneqld,559,56,2
 2015-10-17,merimbula,564,70,0
 2015-10-17,murraybridge,566,51,4
+2015-10-17,townofseaside,575,51,2
 2015-10-24,stpeters,1,326,0
 2015-10-24,albertmelbourne,2,331,1
 2015-10-24,newfarm,3,379,2
@@ -11248,6 +11266,7 @@ date,eventname,event_id,finishers,state_id
 2015-10-24,gladstoneqld,559,53,2
 2015-10-24,merimbula,564,73,0
 2015-10-24,murraybridge,566,42,4
+2015-10-24,townofseaside,575,42,2
 2015-10-31,stpeters,1,315,0
 2015-10-31,albertmelbourne,2,230,1
 2015-10-31,newfarm,3,288,2
@@ -11384,6 +11403,7 @@ date,eventname,event_id,finishers,state_id
 2015-10-31,gladstoneqld,559,53,2
 2015-10-31,merimbula,564,85,0
 2015-10-31,murraybridge,566,51,4
+2015-10-31,townofseaside,575,53,2
 2015-11-07,stpeters,1,311,0
 2015-11-07,albertmelbourne,2,262,1
 2015-11-07,newfarm,3,360,2
@@ -11525,6 +11545,7 @@ date,eventname,event_id,finishers,state_id
 2015-11-07,gladstoneqld,559,60,2
 2015-11-07,merimbula,564,41,0
 2015-11-07,murraybridge,566,53,4
+2015-11-07,townofseaside,575,59,2
 2015-11-14,stpeters,1,233,0
 2015-11-14,albertmelbourne,2,295,1
 2015-11-14,newfarm,3,303,2
@@ -11664,6 +11685,7 @@ date,eventname,event_id,finishers,state_id
 2015-11-14,gladstoneqld,559,45,2
 2015-11-14,merimbula,564,47,0
 2015-11-14,murraybridge,566,40,4
+2015-11-14,townofseaside,575,80,2
 2015-11-21,stpeters,1,281,0
 2015-11-21,albertmelbourne,2,299,1
 2015-11-21,newfarm,3,293,2
@@ -11804,6 +11826,7 @@ date,eventname,event_id,finishers,state_id
 2015-11-21,gladstoneqld,559,70,2
 2015-11-21,merimbula,564,53,0
 2015-11-21,murraybridge,566,38,4
+2015-11-21,townofseaside,575,47,2
 2015-11-28,stpeters,1,270,0
 2015-11-28,albertmelbourne,2,330,1
 2015-11-28,newfarm,3,317,2
@@ -11946,6 +11969,7 @@ date,eventname,event_id,finishers,state_id
 2015-11-28,gladstoneqld,559,44,2
 2015-11-28,merimbula,564,59,0
 2015-11-28,murraybridge,566,43,4
+2015-11-28,townofseaside,575,37,2
 2015-12-05,stpeters,1,263,0
 2015-12-05,albertmelbourne,2,294,1
 2015-12-05,newfarm,3,223,2
@@ -12091,6 +12115,7 @@ date,eventname,event_id,finishers,state_id
 2015-12-05,gladstoneqld,559,51,2
 2015-12-05,merimbula,564,72,0
 2015-12-05,murraybridge,566,28,4
+2015-12-05,townofseaside,575,45,2
 2015-12-12,stpeters,1,263,0
 2015-12-12,albertmelbourne,2,271,1
 2015-12-12,newfarm,3,201,2
@@ -12236,6 +12261,7 @@ date,eventname,event_id,finishers,state_id
 2015-12-12,gladstoneqld,559,60,2
 2015-12-12,merimbula,564,64,0
 2015-12-12,murraybridge,566,36,4
+2015-12-12,townofseaside,575,26,2
 2015-12-19,stpeters,1,295,0
 2015-12-19,albertmelbourne,2,309,1
 2015-12-19,newfarm,3,300,2
@@ -12381,6 +12407,7 @@ date,eventname,event_id,finishers,state_id
 2015-12-19,gladstoneqld,559,61,2
 2015-12-19,merimbula,564,74,0
 2015-12-19,murraybridge,566,38,4
+2015-12-19,townofseaside,575,44,2
 2015-12-26,stpeters,1,170,0
 2015-12-26,albertmelbourne,2,50,1
 2015-12-26,newfarm,3,113,2
@@ -12516,6 +12543,7 @@ date,eventname,event_id,finishers,state_id
 2015-12-26,gladstoneqld,559,39,2
 2015-12-26,merimbula,564,79,0
 2015-12-26,murraybridge,566,30,4
+2015-12-26,townofseaside,575,37,2
 2016-01-02,stpeters,1,263,0
 2016-01-02,albertmelbourne,2,276,1
 2016-01-02,newfarm,3,220,2
@@ -12661,6 +12689,7 @@ date,eventname,event_id,finishers,state_id
 2016-01-02,gladstoneqld,559,47,2
 2016-01-02,merimbula,564,139,0
 2016-01-02,murraybridge,566,35,4
+2016-01-02,townofseaside,575,65,2
 2016-01-09,stpeters,1,381,0
 2016-01-09,albertmelbourne,2,384,1
 2016-01-09,newfarm,3,320,2
@@ -12807,6 +12836,7 @@ date,eventname,event_id,finishers,state_id
 2016-01-09,gladstoneqld,559,64,2
 2016-01-09,merimbula,564,106,0
 2016-01-09,murraybridge,566,44,4
+2016-01-09,townofseaside,575,84,2
 2016-01-16,stpeters,1,478,0
 2016-01-16,albertmelbourne,2,368,1
 2016-01-16,newfarm,3,404,2
@@ -12955,6 +12985,7 @@ date,eventname,event_id,finishers,state_id
 2016-01-16,gladstoneqld,559,81,2
 2016-01-16,merimbula,564,117,0
 2016-01-16,murraybridge,566,57,4
+2016-01-16,townofseaside,575,49,2
 2016-01-23,stpeters,1,366,0
 2016-01-23,albertmelbourne,2,391,1
 2016-01-23,newfarm,3,431,2
@@ -13102,6 +13133,7 @@ date,eventname,event_id,finishers,state_id
 2016-01-23,gladstoneqld,559,67,2
 2016-01-23,merimbula,564,92,0
 2016-01-23,murraybridge,566,53,4
+2016-01-23,townofseaside,575,78,2
 2016-01-30,stpeters,1,378,0
 2016-01-30,albertmelbourne,2,353,1
 2016-01-30,newfarm,3,339,2
@@ -13249,6 +13281,7 @@ date,eventname,event_id,finishers,state_id
 2016-01-30,gladstoneqld,559,63,2
 2016-01-30,merimbula,564,77,0
 2016-01-30,murraybridge,566,57,4
+2016-01-30,townofseaside,575,64,2
 2016-02-06,stpeters,1,288,0
 2016-02-06,albertmelbourne,2,431,1
 2016-02-06,newfarm,3,353,2
@@ -13397,6 +13430,7 @@ date,eventname,event_id,finishers,state_id
 2016-02-06,callaghan,556,57,0
 2016-02-06,merimbula,564,87,0
 2016-02-06,murraybridge,566,66,4
+2016-02-06,townofseaside,575,56,2
 2016-02-13,stpeters,1,401,0
 2016-02-13,albertmelbourne,2,451,1
 2016-02-13,newfarm,3,409,2
@@ -13546,6 +13580,7 @@ date,eventname,event_id,finishers,state_id
 2016-02-13,gladstoneqld,559,76,2
 2016-02-13,merimbula,564,61,0
 2016-02-13,murraybridge,566,51,4
+2016-02-13,townofseaside,575,67,2
 2016-02-20,stpeters,1,367,0
 2016-02-20,albertmelbourne,2,353,1
 2016-02-20,newfarm,3,378,2
@@ -13694,6 +13729,7 @@ date,eventname,event_id,finishers,state_id
 2016-02-20,gladstoneqld,559,63,2
 2016-02-20,merimbula,564,54,0
 2016-02-20,murraybridge,566,45,4
+2016-02-20,townofseaside,575,85,2
 2016-02-27,albertmelbourne,2,311,1
 2016-02-27,newfarm,3,300,2
 2016-02-27,mainbeach,4,247,2
@@ -13843,6 +13879,7 @@ date,eventname,event_id,finishers,state_id
 2016-02-27,callaghan,556,74,0
 2016-02-27,gladstoneqld,559,60,2
 2016-02-27,merimbula,564,57,0
+2016-02-27,townofseaside,575,63,2
 2016-03-05,stpeters,1,359,0
 2016-03-05,albertmelbourne,2,337,1
 2016-03-05,newfarm,3,338,2
@@ -13995,6 +14032,7 @@ date,eventname,event_id,finishers,state_id
 2016-03-05,gladstoneqld,559,89,2
 2016-03-05,merimbula,564,70,0
 2016-03-05,murraybridge,566,53,4
+2016-03-05,townofseaside,575,73,2
 2016-03-12,stpeters,1,348,0
 2016-03-12,albertmelbourne,2,296,1
 2016-03-12,newfarm,3,336,2
@@ -14147,6 +14185,7 @@ date,eventname,event_id,finishers,state_id
 2016-03-12,gladstoneqld,559,72,2
 2016-03-12,merimbula,564,75,0
 2016-03-12,murraybridge,566,44,4
+2016-03-12,townofseaside,575,45,2
 2016-03-19,stpeters,1,362,0
 2016-03-19,newfarm,3,322,2
 2016-03-19,mainbeach,4,222,2
@@ -14299,6 +14338,7 @@ date,eventname,event_id,finishers,state_id
 2016-03-19,gladstoneqld,559,64,2
 2016-03-19,merimbula,564,58,0
 2016-03-19,murraybridge,566,44,4
+2016-03-19,townofseaside,575,79,2
 2016-03-26,stpeters,1,273,0
 2016-03-26,albertmelbourne,2,281,1
 2016-03-26,newfarm,3,249,2
@@ -14455,6 +14495,7 @@ date,eventname,event_id,finishers,state_id
 2016-03-26,gladstoneqld,559,60,2
 2016-03-26,merimbula,564,139,0
 2016-03-26,murraybridge,566,40,4
+2016-03-26,townofseaside,575,163,2
 2016-04-02,stpeters,1,365,0
 2016-04-02,albertmelbourne,2,306,1
 2016-04-02,newfarm,3,344,2
@@ -14612,6 +14653,7 @@ date,eventname,event_id,finishers,state_id
 2016-04-02,gladstoneqld,559,80,2
 2016-04-02,merimbula,564,69,0
 2016-04-02,murraybridge,566,49,4
+2016-04-02,townofseaside,575,107,2
 2016-04-09,stpeters,1,365,0
 2016-04-09,albertmelbourne,2,322,1
 2016-04-09,newfarm,3,391,2
@@ -14769,6 +14811,7 @@ date,eventname,event_id,finishers,state_id
 2016-04-09,gladstoneqld,559,89,2
 2016-04-09,merimbula,564,45,0
 2016-04-09,murraybridge,566,43,4
+2016-04-09,townofseaside,575,56,2
 2016-04-16,stpeters,1,422,0
 2016-04-16,albertmelbourne,2,331,1
 2016-04-16,newfarm,3,374,2
@@ -14929,6 +14972,7 @@ date,eventname,event_id,finishers,state_id
 2016-04-16,callaghan,556,76,0
 2016-04-16,gladstoneqld,559,85,2
 2016-04-16,merimbula,564,76,0
+2016-04-16,townofseaside,575,70,2
 2016-04-23,stpeters,1,317,0
 2016-04-23,albertmelbourne,2,340,1
 2016-04-23,newfarm,3,339,2
@@ -15087,6 +15131,7 @@ date,eventname,event_id,finishers,state_id
 2016-04-23,gladstoneqld,559,120,2
 2016-04-23,merimbula,564,41,0
 2016-04-23,murraybridge,566,34,4
+2016-04-23,townofseaside,575,90,2
 2016-04-30,stpeters,1,327,0
 2016-04-30,albertmelbourne,2,311,1
 2016-04-30,newfarm,3,302,2
@@ -15248,6 +15293,7 @@ date,eventname,event_id,finishers,state_id
 2016-04-30,gladstoneqld,559,80,2
 2016-04-30,merimbula,564,55,0
 2016-04-30,murraybridge,566,31,4
+2016-04-30,townofseaside,575,72,2
 2016-05-07,stpeters,1,389,0
 2016-05-07,albertmelbourne,2,364,1
 2016-05-07,newfarm,3,343,2
@@ -15410,6 +15456,7 @@ date,eventname,event_id,finishers,state_id
 2016-05-07,gladstoneqld,559,90,2
 2016-05-07,merimbula,564,36,0
 2016-05-07,murraybridge,566,44,4
+2016-05-07,townofseaside,575,52,2
 2016-05-14,stpeters,1,346,0
 2016-05-14,albertmelbourne,2,272,1
 2016-05-14,newfarm,3,392,2
@@ -15574,6 +15621,7 @@ date,eventname,event_id,finishers,state_id
 2016-05-14,gladstoneqld,559,81,2
 2016-05-14,merimbula,564,57,0
 2016-05-14,murraybridge,566,34,4
+2016-05-14,townofseaside,575,76,2
 2016-05-21,stpeters,1,371,0
 2016-05-21,albertmelbourne,2,324,1
 2016-05-21,newfarm,3,349,2
@@ -15731,6 +15779,7 @@ date,eventname,event_id,finishers,state_id
 2016-05-21,gladstoneqld,559,92,2
 2016-05-21,merimbula,564,45,0
 2016-05-21,murraybridge,566,36,4
+2016-05-21,townofseaside,575,95,2
 2016-05-28,stpeters,1,362,0
 2016-05-28,albertmelbourne,2,311,1
 2016-05-28,newfarm,3,308,2
@@ -15897,6 +15946,7 @@ date,eventname,event_id,finishers,state_id
 2016-05-28,gladstoneqld,559,70,2
 2016-05-28,merimbula,564,57,0
 2016-05-28,murraybridge,566,22,4
+2016-05-28,townofseaside,575,68,2
 2016-06-04,stpeters,1,117,0
 2016-06-04,albertmelbourne,2,174,1
 2016-06-04,newy,6,144,0
@@ -16197,6 +16247,7 @@ date,eventname,event_id,finishers,state_id
 2016-06-11,callaghan,556,49,0
 2016-06-11,gladstoneqld,559,84,2
 2016-06-11,merimbula,564,79,0
+2016-06-11,townofseaside,575,57,2
 2016-06-18,stpeters,1,230,0
 2016-06-18,albertmelbourne,2,305,1
 2016-06-18,newfarm,3,345,2
@@ -16367,6 +16418,7 @@ date,eventname,event_id,finishers,state_id
 2016-06-18,gladstoneqld,559,99,2
 2016-06-18,merimbula,564,52,0
 2016-06-18,murraybridge,566,24,4
+2016-06-18,townofseaside,575,129,2
 2016-06-25,stpeters,1,365,0
 2016-06-25,albertmelbourne,2,198,1
 2016-06-25,newfarm,3,338,2
@@ -16533,6 +16585,7 @@ date,eventname,event_id,finishers,state_id
 2016-06-25,gladstoneqld,559,87,2
 2016-06-25,merimbula,564,31,0
 2016-06-25,murraybridge,566,24,4
+2016-06-25,townofseaside,575,84,2
 2016-07-02,stpeters,1,283,0
 2016-07-02,albertmelbourne,2,244,1
 2016-07-02,kirra,5,95,2
@@ -16703,6 +16756,7 @@ date,eventname,event_id,finishers,state_id
 2016-07-02,gladstoneqld,559,63,2
 2016-07-02,merimbula,564,34,0
 2016-07-02,murraybridge,566,20,4
+2016-07-02,townofseaside,575,76,2
 2016-07-09,stpeters,1,331,0
 2016-07-09,albertmelbourne,2,252,1
 2016-07-09,newfarm,3,337,2
@@ -16873,6 +16927,7 @@ date,eventname,event_id,finishers,state_id
 2016-07-09,gladstoneqld,559,73,2
 2016-07-09,merimbula,564,35,0
 2016-07-09,murraybridge,566,21,4
+2016-07-09,townofseaside,575,65,2
 2016-07-16,stpeters,1,389,0
 2016-07-16,albertmelbourne,2,276,1
 2016-07-16,newfarm,3,337,2
@@ -17041,6 +17096,7 @@ date,eventname,event_id,finishers,state_id
 2016-07-16,callaghan,556,43,0
 2016-07-16,merimbula,564,46,0
 2016-07-16,murraybridge,566,26,4
+2016-07-16,townofseaside,575,20,2
 2016-07-23,stpeters,1,382,0
 2016-07-23,albertmelbourne,2,209,1
 2016-07-23,newfarm,3,277,2
@@ -17214,6 +17270,7 @@ date,eventname,event_id,finishers,state_id
 2016-07-23,gladstoneqld,559,84,2
 2016-07-23,merimbula,564,43,0
 2016-07-23,murraybridge,566,28,4
+2016-07-23,townofseaside,575,80,2
 2016-07-30,stpeters,1,386,0
 2016-07-30,albertmelbourne,2,289,1
 2016-07-30,newfarm,3,312,2
@@ -17393,6 +17450,7 @@ date,eventname,event_id,finishers,state_id
 2016-07-30,gladstoneqld,559,94,2
 2016-07-30,merimbula,564,47,0
 2016-07-30,murraybridge,566,27,4
+2016-07-30,townofseaside,575,55,2
 2016-08-06,stpeters,1,299,0
 2016-08-06,albertmelbourne,2,230,1
 2016-08-06,newfarm,3,301,2
@@ -17572,6 +17630,7 @@ date,eventname,event_id,finishers,state_id
 2016-08-06,gladstoneqld,559,70,2
 2016-08-06,merimbula,564,53,0
 2016-08-06,murraybridge,566,21,4
+2016-08-06,townofseaside,575,45,2
 2016-08-13,stpeters,1,304,0
 2016-08-13,albertmelbourne,2,248,1
 2016-08-13,newfarm,3,324,2
@@ -17753,6 +17812,7 @@ date,eventname,event_id,finishers,state_id
 2016-08-13,gladstoneqld,559,80,2
 2016-08-13,merimbula,564,44,0
 2016-08-13,murraybridge,566,34,4
+2016-08-13,townofseaside,575,56,2
 2016-08-20,stpeters,1,371,0
 2016-08-20,albertmelbourne,2,202,1
 2016-08-20,newfarm,3,339,2
@@ -17934,6 +17994,7 @@ date,eventname,event_id,finishers,state_id
 2016-08-20,gladstoneqld,559,57,2
 2016-08-20,merimbula,564,42,0
 2016-08-20,murraybridge,566,32,4
+2016-08-20,townofseaside,575,70,2
 2016-08-27,stpeters,1,384,0
 2016-08-27,albertmelbourne,2,237,1
 2016-08-27,newfarm,3,229,2
@@ -18114,6 +18175,7 @@ date,eventname,event_id,finishers,state_id
 2016-08-27,gladstoneqld,559,81,2
 2016-08-27,merimbula,564,55,0
 2016-08-27,murraybridge,566,35,4
+2016-08-27,townofseaside,575,66,2
 2016-09-03,stpeters,1,337,0
 2016-09-03,albertmelbourne,2,298,1
 2016-09-03,newfarm,3,397,2
@@ -18290,6 +18352,7 @@ date,eventname,event_id,finishers,state_id
 2016-09-03,gladstoneqld,559,124,2
 2016-09-03,merimbula,564,27,0
 2016-09-03,murraybridge,566,47,4
+2016-09-03,townofseaside,575,54,2
 2016-09-10,stpeters,1,398,0
 2016-09-10,albertmelbourne,2,283,1
 2016-09-10,newfarm,3,311,2
@@ -18462,6 +18525,7 @@ date,eventname,event_id,finishers,state_id
 2016-09-10,gladstoneqld,559,58,2
 2016-09-10,merimbula,564,38,0
 2016-09-10,murraybridge,566,43,4
+2016-09-10,townofseaside,575,68,2
 2016-09-17,stpeters,1,357,0
 2016-09-17,albertmelbourne,2,283,1
 2016-09-17,newfarm,3,526,2
@@ -18636,6 +18700,7 @@ date,eventname,event_id,finishers,state_id
 2016-09-17,gladstoneqld,559,79,2
 2016-09-17,merimbula,564,45,0
 2016-09-17,murraybridge,566,41,4
+2016-09-17,townofseaside,575,52,2
 2016-09-24,stpeters,1,473,0
 2016-09-24,albertmelbourne,2,293,1
 2016-09-24,newfarm,3,313,2
@@ -18816,6 +18881,7 @@ date,eventname,event_id,finishers,state_id
 2016-09-24,callaghan,556,64,0
 2016-09-24,gladstoneqld,559,92,2
 2016-09-24,merimbula,564,82,0
+2016-09-24,townofseaside,575,72,2
 2016-10-01,stpeters,1,383,0
 2016-10-01,albertmelbourne,2,232,1
 2016-10-01,newfarm,3,339,2
@@ -18991,6 +19057,7 @@ date,eventname,event_id,finishers,state_id
 2016-10-01,gladstoneqld,559,79,2
 2016-10-01,merimbula,564,89,0
 2016-10-01,murraybridge,566,51,4
+2016-10-01,townofseaside,575,92,2
 2016-10-08,stpeters,1,354,0
 2016-10-08,albertmelbourne,2,334,1
 2016-10-08,newfarm,3,373,2
@@ -19169,6 +19236,7 @@ date,eventname,event_id,finishers,state_id
 2016-10-08,gladstoneqld,559,89,2
 2016-10-08,merimbula,564,58,0
 2016-10-08,murraybridge,566,32,4
+2016-10-08,townofseaside,575,83,2
 2016-10-15,stpeters,1,380,0
 2016-10-15,albertmelbourne,2,346,1
 2016-10-15,newfarm,3,405,2
@@ -19349,6 +19417,7 @@ date,eventname,event_id,finishers,state_id
 2016-10-15,gladstoneqld,559,90,2
 2016-10-15,merimbula,564,62,0
 2016-10-15,murraybridge,566,54,4
+2016-10-15,townofseaside,575,66,2
 2016-10-22,stpeters,1,254,0
 2016-10-22,albertmelbourne,2,230,1
 2016-10-22,newfarm,3,345,2
@@ -19530,6 +19599,7 @@ date,eventname,event_id,finishers,state_id
 2016-10-22,gladstoneqld,559,84,2
 2016-10-22,merimbula,564,53,0
 2016-10-22,murraybridge,566,21,4
+2016-10-22,townofseaside,575,57,2
 2016-10-29,stpeters,1,345,0
 2016-10-29,albertmelbourne,2,304,1
 2016-10-29,newfarm,3,335,2
@@ -19715,6 +19785,7 @@ date,eventname,event_id,finishers,state_id
 2016-10-29,gladstoneqld,559,111,2
 2016-10-29,merimbula,564,74,0
 2016-10-29,murraybridge,566,33,4
+2016-10-29,townofseaside,575,62,2
 2016-11-05,stpeters,1,341,0
 2016-11-05,albertmelbourne,2,281,1
 2016-11-05,newfarm,3,321,2
@@ -19902,6 +19973,7 @@ date,eventname,event_id,finishers,state_id
 2016-11-05,gladstoneqld,559,86,2
 2016-11-05,merimbula,564,48,0
 2016-11-05,murraybridge,566,45,4
+2016-11-05,townofseaside,575,81,2
 2016-11-12,stpeters,1,137,0
 2016-11-12,albertmelbourne,2,333,1
 2016-11-12,newfarm,3,338,2
@@ -20085,6 +20157,7 @@ date,eventname,event_id,finishers,state_id
 2016-11-12,gladstoneqld,559,76,2
 2016-11-12,merimbula,564,45,0
 2016-11-12,murraybridge,566,26,4
+2016-11-12,townofseaside,575,83,2
 2016-11-19,stpeters,1,319,0
 2016-11-19,albertmelbourne,2,328,1
 2016-11-19,newfarm,3,306,2
@@ -20272,6 +20345,7 @@ date,eventname,event_id,finishers,state_id
 2016-11-19,gladstoneqld,559,75,2
 2016-11-19,merimbula,564,62,0
 2016-11-19,murraybridge,566,34,4
+2016-11-19,townofseaside,575,53,2
 2016-11-26,stpeters,1,314,0
 2016-11-26,albertmelbourne,2,266,1
 2016-11-26,newfarm,3,256,2
@@ -20465,6 +20539,7 @@ date,eventname,event_id,finishers,state_id
 2016-11-26,gladstoneqld,559,87,2
 2016-11-26,merimbula,564,57,0
 2016-11-26,murraybridge,566,33,4
+2016-11-26,townofseaside,575,71,2
 2016-12-03,stpeters,1,285,0
 2016-12-03,albertmelbourne,2,266,1
 2016-12-03,newfarm,3,301,2
@@ -20658,6 +20733,7 @@ date,eventname,event_id,finishers,state_id
 2016-12-03,gladstoneqld,559,54,2
 2016-12-03,merimbula,564,53,0
 2016-12-03,murraybridge,566,34,4
+2016-12-03,townofseaside,575,67,2
 2016-12-10,stpeters,1,278,0
 2016-12-10,albertmelbourne,2,241,1
 2016-12-10,newfarm,3,297,2
@@ -20853,6 +20929,7 @@ date,eventname,event_id,finishers,state_id
 2016-12-10,gladstoneqld,559,55,2
 2016-12-10,merimbula,564,64,0
 2016-12-10,murraybridge,566,29,4
+2016-12-10,townofseaside,575,46,2
 2016-12-17,stpeters,1,312,0
 2016-12-17,albertmelbourne,2,286,1
 2016-12-17,newfarm,3,265,2
@@ -21050,6 +21127,7 @@ date,eventname,event_id,finishers,state_id
 2016-12-17,gladstoneqld,559,79,2
 2016-12-17,merimbula,564,66,0
 2016-12-17,murraybridge,566,18,4
+2016-12-17,townofseaside,575,93,2
 2016-12-24,stpeters,1,249,0
 2016-12-24,albertmelbourne,2,321,1
 2016-12-24,newfarm,3,262,2
@@ -21245,6 +21323,7 @@ date,eventname,event_id,finishers,state_id
 2016-12-24,gladstoneqld,559,67,2
 2016-12-24,merimbula,564,103,0
 2016-12-24,murraybridge,566,29,4
+2016-12-24,townofseaside,575,100,2
 2016-12-31,stpeters,1,311,0
 2016-12-31,albertmelbourne,2,284,1
 2016-12-31,newfarm,3,313,2
@@ -21440,6 +21519,7 @@ date,eventname,event_id,finishers,state_id
 2016-12-31,gladstoneqld,559,80,2
 2016-12-31,merimbula,564,160,0
 2016-12-31,murraybridge,566,26,4
+2016-12-31,townofseaside,575,127,2
 2017-01-07,stpeters,1,359,0
 2017-01-07,albertmelbourne,2,338,1
 2017-01-07,newfarm,3,340,2
@@ -21637,6 +21717,7 @@ date,eventname,event_id,finishers,state_id
 2017-01-07,gladstoneqld,559,69,2
 2017-01-07,merimbula,564,139,0
 2017-01-07,murraybridge,566,31,4
+2017-01-07,townofseaside,575,115,2
 2017-01-14,stpeters,1,345,0
 2017-01-14,albertmelbourne,2,364,1
 2017-01-14,newfarm,3,341,2
@@ -21837,6 +21918,7 @@ date,eventname,event_id,finishers,state_id
 2017-01-14,gladstoneqld,559,93,2
 2017-01-14,merimbula,564,121,0
 2017-01-14,murraybridge,566,22,4
+2017-01-14,townofseaside,575,106,2
 2017-01-21,stpeters,1,428,0
 2017-01-21,albertmelbourne,2,428,1
 2017-01-21,newfarm,3,335,2
@@ -22244,6 +22326,7 @@ date,eventname,event_id,finishers,state_id
 2017-01-28,gladstoneqld,559,85,2
 2017-01-28,merimbula,564,111,0
 2017-01-28,murraybridge,566,33,4
+2017-01-28,townofseaside,575,101,2
 2017-02-04,stpeters,1,350,0
 2017-02-04,albertmelbourne,2,448,1
 2017-02-04,newfarm,3,393,2
@@ -22446,6 +22529,7 @@ date,eventname,event_id,finishers,state_id
 2017-02-04,callaghan,556,58,0
 2017-02-04,gladstoneqld,559,78,2
 2017-02-04,merimbula,564,76,0
+2017-02-04,townofseaside,575,85,2
 2017-02-11,stpeters,1,285,0
 2017-02-11,albertmelbourne,2,997,1
 2017-02-11,newfarm,3,283,2
@@ -22647,6 +22731,7 @@ date,eventname,event_id,finishers,state_id
 2017-02-11,gladstoneqld,559,95,2
 2017-02-11,merimbula,564,66,0
 2017-02-11,murraybridge,566,41,4
+2017-02-11,townofseaside,575,85,2
 2017-02-18,stpeters,1,343,0
 2017-02-18,albertmelbourne,2,364,1
 2017-02-18,newfarm,3,360,2
@@ -22852,6 +22937,7 @@ date,eventname,event_id,finishers,state_id
 2017-02-18,gladstoneqld,559,102,2
 2017-02-18,merimbula,564,62,0
 2017-02-18,murraybridge,566,39,4
+2017-02-18,townofseaside,575,85,2
 2017-02-25,albertmelbourne,2,360,1
 2017-02-25,mainbeach,4,315,2
 2017-02-25,kirra,5,137,2
@@ -23057,6 +23143,7 @@ date,eventname,event_id,finishers,state_id
 2017-02-25,gladstoneqld,559,90,2
 2017-02-25,merimbula,564,57,0
 2017-02-25,murraybridge,566,26,4
+2017-02-25,townofseaside,575,86,2
 2017-03-04,stpeters,1,234,0
 2017-03-04,albertmelbourne,2,384,1
 2017-03-04,mainbeach,4,319,2
@@ -23263,6 +23350,7 @@ date,eventname,event_id,finishers,state_id
 2017-03-04,gladstoneqld,559,84,2
 2017-03-04,merimbula,564,56,0
 2017-03-04,murraybridge,566,36,4
+2017-03-04,townofseaside,575,78,2
 2017-03-11,stpeters,1,332,0
 2017-03-11,albertmelbourne,2,364,1
 2017-03-11,newfarm,3,317,2
@@ -23470,6 +23558,7 @@ date,eventname,event_id,finishers,state_id
 2017-03-11,gladstoneqld,559,86,2
 2017-03-11,merimbula,564,74,0
 2017-03-11,murraybridge,566,49,4
+2017-03-11,townofseaside,575,95,2
 2017-03-18,stpeters,1,184,0
 2017-03-18,albertmelbourne,2,360,1
 2017-03-18,newfarm,3,303,2
@@ -23670,6 +23759,7 @@ date,eventname,event_id,finishers,state_id
 2017-03-18,gladstoneqld,559,69,2
 2017-03-18,merimbula,564,49,0
 2017-03-18,murraybridge,566,41,4
+2017-03-18,townofseaside,575,69,2
 2017-03-25,stpeters,1,361,0
 2017-03-25,newfarm,3,344,2
 2017-03-25,mainbeach,4,261,2
@@ -23873,6 +23963,7 @@ date,eventname,event_id,finishers,state_id
 2017-03-25,callaghan,556,52,0
 2017-03-25,merimbula,564,76,0
 2017-03-25,murraybridge,566,43,4
+2017-03-25,townofseaside,575,75,2
 2017-04-01,stpeters,1,364,0
 2017-04-01,albertmelbourne,2,288,1
 2017-04-01,newfarm,3,438,2
@@ -24053,6 +24144,7 @@ date,eventname,event_id,finishers,state_id
 2017-04-01,callaghan,556,44,0
 2017-04-01,merimbula,564,53,0
 2017-04-01,murraybridge,566,35,4
+2017-04-01,townofseaside,575,68,2
 2017-04-08,stpeters,1,341,0
 2017-04-08,albertmelbourne,2,303,1
 2017-04-08,newfarm,3,382,2
@@ -24258,6 +24350,7 @@ date,eventname,event_id,finishers,state_id
 2017-04-08,gladstoneqld,559,67,2
 2017-04-08,merimbula,564,67,0
 2017-04-08,murraybridge,566,55,4
+2017-04-08,townofseaside,575,96,2
 2017-04-15,stpeters,1,282,0
 2017-04-15,albertmelbourne,2,343,1
 2017-04-15,newfarm,3,314,2
@@ -24468,6 +24561,7 @@ date,eventname,event_id,finishers,state_id
 2017-04-15,gladstoneqld,559,71,2
 2017-04-15,merimbula,564,166,0
 2017-04-15,murraybridge,566,35,4
+2017-04-15,townofseaside,575,136,2
 2017-04-22,stpeters,1,379,0
 2017-04-22,albertmelbourne,2,321,1
 2017-04-22,newfarm,3,397,2
@@ -24677,6 +24771,7 @@ date,eventname,event_id,finishers,state_id
 2017-04-22,gladstoneqld,559,94,2
 2017-04-22,merimbula,564,72,0
 2017-04-22,murraybridge,566,35,4
+2017-04-22,townofseaside,575,90,2
 2017-04-29,stpeters,1,394,0
 2017-04-29,albertmelbourne,2,323,1
 2017-04-29,newfarm,3,360,2
@@ -24888,6 +24983,7 @@ date,eventname,event_id,finishers,state_id
 2017-04-29,gladstoneqld,559,71,2
 2017-04-29,merimbula,564,66,0
 2017-04-29,murraybridge,566,41,4
+2017-04-29,townofseaside,575,86,2
 2017-05-06,stpeters,1,380,0
 2017-05-06,albertmelbourne,2,341,1
 2017-05-06,newfarm,3,394,2
@@ -25099,6 +25195,7 @@ date,eventname,event_id,finishers,state_id
 2017-05-06,gladstoneqld,559,87,2
 2017-05-06,merimbula,564,66,0
 2017-05-06,murraybridge,566,35,4
+2017-05-06,townofseaside,575,105,2
 2017-05-13,stpeters,1,389,0
 2017-05-13,albertmelbourne,2,325,1
 2017-05-13,newfarm,3,389,2
@@ -25313,6 +25410,7 @@ date,eventname,event_id,finishers,state_id
 2017-05-13,gladstoneqld,559,70,2
 2017-05-13,merimbula,564,61,0
 2017-05-13,murraybridge,566,25,4
+2017-05-13,townofseaside,575,128,2
 2017-05-20,stpeters,1,165,0
 2017-05-20,albertmelbourne,2,327,1
 2017-05-20,newfarm,3,300,2
@@ -25524,6 +25622,7 @@ date,eventname,event_id,finishers,state_id
 2017-05-20,gladstoneqld,559,59,2
 2017-05-20,merimbula,564,18,0
 2017-05-20,murraybridge,566,30,4
+2017-05-20,townofseaside,575,60,2
 2017-05-27,stpeters,1,371,0
 2017-05-27,albertmelbourne,2,344,1
 2017-05-27,newfarm,3,362,2
@@ -25745,6 +25844,7 @@ date,eventname,event_id,finishers,state_id
 2017-05-27,gladstoneqld,559,72,2
 2017-05-27,merimbula,564,46,0
 2017-05-27,murraybridge,566,33,4
+2017-05-27,townofseaside,575,91,2
 2017-06-03,stpeters,1,396,0
 2017-06-03,albertmelbourne,2,372,1
 2017-06-03,newfarm,3,353,2
@@ -25966,6 +26066,7 @@ date,eventname,event_id,finishers,state_id
 2017-06-03,gladstoneqld,559,64,2
 2017-06-03,merimbula,564,61,0
 2017-06-03,murraybridge,566,26,4
+2017-06-03,townofseaside,575,73,2
 2017-06-10,stpeters,1,163,0
 2017-06-10,albertmelbourne,2,366,1
 2017-06-10,newfarm,3,355,2
@@ -26183,6 +26284,7 @@ date,eventname,event_id,finishers,state_id
 2017-06-10,callaghan,556,28,0
 2017-06-10,gladstoneqld,559,70,2
 2017-06-10,merimbula,564,60,0
+2017-06-10,townofseaside,575,61,2
 2017-06-17,stpeters,1,309,0
 2017-06-17,albertmelbourne,2,295,1
 2017-06-17,newfarm,3,366,2
@@ -26407,6 +26509,7 @@ date,eventname,event_id,finishers,state_id
 2017-06-17,gladstoneqld,559,68,2
 2017-06-17,merimbula,564,56,0
 2017-06-17,murraybridge,566,26,4
+2017-06-17,townofseaside,575,75,2
 2017-06-24,stpeters,1,321,0
 2017-06-24,albertmelbourne,2,286,1
 2017-06-24,newfarm,3,423,2
@@ -26632,6 +26735,7 @@ date,eventname,event_id,finishers,state_id
 2017-06-24,gladstoneqld,559,78,2
 2017-06-24,merimbula,564,60,0
 2017-06-24,murraybridge,566,26,4
+2017-06-24,townofseaside,575,83,2
 2017-07-01,stpeters,1,298,0
 2017-07-01,albertmelbourne,2,273,1
 2017-07-01,kirra,5,150,2
@@ -26854,6 +26958,7 @@ date,eventname,event_id,finishers,state_id
 2017-07-01,gladstoneqld,559,97,2
 2017-07-01,merimbula,564,31,0
 2017-07-01,murraybridge,566,37,4
+2017-07-01,townofseaside,575,56,2
 2017-07-08,stpeters,1,321,0
 2017-07-08,albertmelbourne,2,331,1
 2017-07-08,newfarm,3,373,2
@@ -27080,6 +27185,7 @@ date,eventname,event_id,finishers,state_id
 2017-07-08,gladstoneqld,559,78,2
 2017-07-08,merimbula,564,59,0
 2017-07-08,murraybridge,566,26,4
+2017-07-08,townofseaside,575,60,2
 2017-07-15,stpeters,1,303,0
 2017-07-15,albertmelbourne,2,310,1
 2017-07-15,newfarm,3,369,2
@@ -27306,6 +27412,7 @@ date,eventname,event_id,finishers,state_id
 2017-07-15,gladstoneqld,559,71,2
 2017-07-15,merimbula,564,71,0
 2017-07-15,murraybridge,566,26,4
+2017-07-15,townofseaside,575,58,2
 2017-07-22,stpeters,1,346,0
 2017-07-22,albertmelbourne,2,303,1
 2017-07-22,newfarm,3,351,2
@@ -27533,6 +27640,7 @@ date,eventname,event_id,finishers,state_id
 2017-07-22,gladstoneqld,559,54,2
 2017-07-22,merimbula,564,53,0
 2017-07-22,murraybridge,566,24,4
+2017-07-22,townofseaside,575,74,2
 2017-07-29,stpeters,1,339,0
 2017-07-29,albertmelbourne,2,270,1
 2017-07-29,newfarm,3,305,2
@@ -27759,6 +27867,7 @@ date,eventname,event_id,finishers,state_id
 2017-07-29,gladstoneqld,559,93,2
 2017-07-29,merimbula,564,61,0
 2017-07-29,murraybridge,566,21,4
+2017-07-29,townofseaside,575,55,2
 2017-08-05,stpeters,1,334,0
 2017-08-05,albertmelbourne,2,307,1
 2017-08-05,newfarm,3,361,2
@@ -27989,6 +28098,7 @@ date,eventname,event_id,finishers,state_id
 2017-08-05,gladstoneqld,559,85,2
 2017-08-05,merimbula,564,69,0
 2017-08-05,murraybridge,566,31,4
+2017-08-05,townofseaside,575,56,2
 2017-08-12,stpeters,1,316,0
 2017-08-12,albertmelbourne,2,264,1
 2017-08-12,newfarm,3,335,2
@@ -28220,6 +28330,7 @@ date,eventname,event_id,finishers,state_id
 2017-08-12,gladstoneqld,559,87,2
 2017-08-12,merimbula,564,59,0
 2017-08-12,murraybridge,566,23,4
+2017-08-12,townofseaside,575,63,2
 2017-08-19,stpeters,1,330,0
 2017-08-19,albertmelbourne,2,228,1
 2017-08-19,newfarm,3,376,2
@@ -28450,6 +28561,7 @@ date,eventname,event_id,finishers,state_id
 2017-08-19,gladstoneqld,559,46,2
 2017-08-19,merimbula,564,34,0
 2017-08-19,murraybridge,566,23,4
+2017-08-19,townofseaside,575,73,2
 2017-08-26,stpeters,1,352,0
 2017-08-26,albertmelbourne,2,286,1
 2017-08-26,newfarm,3,300,2
@@ -28683,6 +28795,7 @@ date,eventname,event_id,finishers,state_id
 2017-08-26,gladstoneqld,559,71,2
 2017-08-26,merimbula,564,42,0
 2017-08-26,murraybridge,566,26,4
+2017-08-26,townofseaside,575,76,2
 2017-09-02,stpeters,1,351,0
 2017-09-02,albertmelbourne,2,306,1
 2017-09-02,newfarm,3,379,2
@@ -28919,6 +29032,7 @@ date,eventname,event_id,finishers,state_id
 2017-09-02,gladstoneqld,559,96,2
 2017-09-02,merimbula,564,47,0
 2017-09-02,murraybridge,566,36,4
+2017-09-02,townofseaside,575,59,2
 2017-09-09,stpeters,1,354,0
 2017-09-09,albertmelbourne,2,283,1
 2017-09-09,newfarm,3,416,2
@@ -29151,6 +29265,7 @@ date,eventname,event_id,finishers,state_id
 2017-09-09,gladstoneqld,559,88,2
 2017-09-09,merimbula,564,45,0
 2017-09-09,murraybridge,566,28,4
+2017-09-09,townofseaside,575,64,2
 2017-09-16,stpeters,1,344,0
 2017-09-16,albertmelbourne,2,186,1
 2017-09-16,newfarm,3,323,2
@@ -29385,6 +29500,7 @@ date,eventname,event_id,finishers,state_id
 2017-09-16,gladstoneqld,559,74,2
 2017-09-16,merimbula,564,25,0
 2017-09-16,murraybridge,566,26,4
+2017-09-16,townofseaside,575,56,2
 2017-09-23,stpeters,1,358,0
 2017-09-23,albertmelbourne,2,336,1
 2017-09-23,newfarm,3,471,2
@@ -29624,6 +29740,7 @@ date,eventname,event_id,finishers,state_id
 2017-09-23,callaghan,556,63,0
 2017-09-23,gladstoneqld,559,63,2
 2017-09-23,merimbula,564,57,0
+2017-09-23,townofseaside,575,67,2
 2017-09-30,stpeters,1,354,0
 2017-09-30,albertmelbourne,2,295,1
 2017-09-30,newfarm,3,320,2
@@ -29864,6 +29981,7 @@ date,eventname,event_id,finishers,state_id
 2017-09-30,gladstoneqld,559,61,2
 2017-09-30,merimbula,564,106,0
 2017-09-30,murraybridge,566,37,4
+2017-09-30,townofseaside,575,96,2
 2017-10-07,albertmelbourne,2,386,1
 2017-10-07,newfarm,3,402,2
 2017-10-07,mainbeach,4,281,2
@@ -30104,6 +30222,7 @@ date,eventname,event_id,finishers,state_id
 2017-10-07,gladstoneqld,559,88,2
 2017-10-07,merimbula,564,73,0
 2017-10-07,murraybridge,566,19,4
+2017-10-07,townofseaside,575,75,2
 2017-10-14,stpeters,1,271,0
 2017-10-14,albertmelbourne,2,404,1
 2017-10-14,mainbeach,4,238,2
@@ -30343,6 +30462,7 @@ date,eventname,event_id,finishers,state_id
 2017-10-14,gladstoneqld,559,52,2
 2017-10-14,merimbula,564,57,0
 2017-10-14,murraybridge,566,40,4
+2017-10-14,townofseaside,575,65,2
 2017-10-21,stpeters,1,306,0
 2017-10-21,albertmelbourne,2,369,1
 2017-10-21,mainbeach,4,111,2
@@ -30579,6 +30699,7 @@ date,eventname,event_id,finishers,state_id
 2017-10-21,callaghan,556,55,0
 2017-10-21,merimbula,564,56,0
 2017-10-21,murraybridge,566,40,4
+2017-10-21,townofseaside,575,75,2
 2017-10-28,stpeters,1,360,0
 2017-10-28,albertmelbourne,2,320,1
 2017-10-28,mainbeach,4,257,2
@@ -30824,6 +30945,7 @@ date,eventname,event_id,finishers,state_id
 2017-10-28,gladstoneqld,559,65,2
 2017-10-28,merimbula,564,56,0
 2017-10-28,murraybridge,566,34,4
+2017-10-28,townofseaside,575,64,2
 2017-11-04,stpeters,1,303,0
 2017-11-04,albertmelbourne,2,305,1
 2017-11-04,newfarm,3,183,2
@@ -31317,6 +31439,8 @@ date,eventname,event_id,finishers,state_id
 2017-11-11,callaghan,556,52,0
 2017-11-11,gladstoneqld,559,67,2
 2017-11-11,merimbula,564,49,0
+2017-11-11,townofseaside,575,71,2
+2017-11-11,brokenhill,577,115,0
 2017-11-18,stpeters,1,289,0
 2017-11-18,albertmelbourne,2,470,1
 2017-11-18,newfarm,3,189,2
@@ -31567,6 +31691,8 @@ date,eventname,event_id,finishers,state_id
 2017-11-18,gladstoneqld,559,58,2
 2017-11-18,merimbula,564,45,0
 2017-11-18,murraybridge,566,42,4
+2017-11-18,townofseaside,575,59,2
+2017-11-18,brokenhill,577,57,0
 2017-11-25,stpeters,1,335,0
 2017-11-25,albertmelbourne,2,314,1
 2017-11-25,newfarm,3,251,2
@@ -31822,6 +31948,8 @@ date,eventname,event_id,finishers,state_id
 2017-11-25,gladstoneqld,559,69,2
 2017-11-25,merimbula,564,76,0
 2017-11-25,murraybridge,566,30,4
+2017-11-25,townofseaside,575,74,2
+2017-11-25,brokenhill,577,41,0
 2017-12-02,stpeters,1,281,0
 2017-12-02,albertmelbourne,2,171,1
 2017-12-02,newfarm,3,182,2
@@ -32067,6 +32195,7 @@ date,eventname,event_id,finishers,state_id
 2017-12-02,gladstoneqld,559,60,2
 2017-12-02,merimbula,564,31,0
 2017-12-02,murraybridge,566,33,4
+2017-12-02,townofseaside,575,81,2
 2017-12-09,stpeters,1,337,0
 2017-12-09,albertmelbourne,2,333,1
 2017-12-09,mainbeach,4,225,2
@@ -32325,6 +32454,8 @@ date,eventname,event_id,finishers,state_id
 2017-12-09,gladstoneqld,559,55,2
 2017-12-09,merimbula,564,52,0
 2017-12-09,murraybridge,566,28,4
+2017-12-09,townofseaside,575,76,2
+2017-12-09,brokenhill,577,39,0
 2017-12-16,stpeters,1,279,0
 2017-12-16,albertmelbourne,2,309,1
 2017-12-16,newfarm,3,259,2
@@ -32586,6 +32717,8 @@ date,eventname,event_id,finishers,state_id
 2017-12-16,gladstoneqld,559,65,2
 2017-12-16,merimbula,564,63,0
 2017-12-16,murraybridge,566,31,4
+2017-12-16,townofseaside,575,67,2
+2017-12-16,brokenhill,577,26,0
 2017-12-23,stpeters,1,283,0
 2017-12-23,albertmelbourne,2,361,1
 2017-12-23,newfarm,3,266,2
@@ -32846,6 +32979,8 @@ date,eventname,event_id,finishers,state_id
 2017-12-23,gladstoneqld,559,73,2
 2017-12-23,merimbula,564,89,0
 2017-12-23,murraybridge,566,38,4
+2017-12-23,townofseaside,575,70,2
+2017-12-23,brokenhill,577,28,0
 2017-12-30,stpeters,1,218,0
 2017-12-30,albertmelbourne,2,376,1
 2017-12-30,newfarm,3,258,2
@@ -33105,6 +33240,8 @@ date,eventname,event_id,finishers,state_id
 2017-12-30,gladstoneqld,559,85,2
 2017-12-30,merimbula,564,178,0
 2017-12-30,murraybridge,566,41,4
+2017-12-30,townofseaside,575,131,2
+2017-12-30,brokenhill,577,19,0
 2018-01-06,stpeters,1,444,0
 2018-01-06,albertmelbourne,2,349,1
 2018-01-06,newfarm,3,339,2
@@ -33363,6 +33500,8 @@ date,eventname,event_id,finishers,state_id
 2018-01-06,gladstoneqld,559,63,2
 2018-01-06,merimbula,564,163,0
 2018-01-06,murraybridge,566,43,4
+2018-01-06,townofseaside,575,146,2
+2018-01-06,brokenhill,577,18,0
 2018-01-13,stpeters,1,452,0
 2018-01-13,albertmelbourne,2,398,1
 2018-01-13,newfarm,3,362,2
@@ -33625,6 +33764,8 @@ date,eventname,event_id,finishers,state_id
 2018-01-13,gladstoneqld,559,97,2
 2018-01-13,merimbula,564,125,0
 2018-01-13,murraybridge,566,59,4
+2018-01-13,townofseaside,575,175,2
+2018-01-13,brokenhill,577,36,0
 2018-01-20,stpeters,1,454,0
 2018-01-20,albertmelbourne,2,411,1
 2018-01-20,newfarm,3,354,2
@@ -33890,6 +34031,8 @@ date,eventname,event_id,finishers,state_id
 2018-01-20,gladstoneqld,559,129,2
 2018-01-20,merimbula,564,130,0
 2018-01-20,murraybridge,566,51,4
+2018-01-20,townofseaside,575,169,2
+2018-01-20,brokenhill,577,23,0
 2018-01-27,stpeters,1,357,0
 2018-01-27,albertmelbourne,2,339,1
 2018-01-27,newfarm,3,312,2
@@ -34155,6 +34298,8 @@ date,eventname,event_id,finishers,state_id
 2018-01-27,gladstoneqld,559,78,2
 2018-01-27,merimbula,564,112,0
 2018-01-27,murraybridge,566,52,4
+2018-01-27,townofseaside,575,161,2
+2018-01-27,brokenhill,577,24,0
 2018-02-03,stpeters,1,245,0
 2018-02-03,albertmelbourne,2,397,1
 2018-02-03,newfarm,3,312,2
@@ -34420,6 +34565,8 @@ date,eventname,event_id,finishers,state_id
 2018-02-03,gladstoneqld,559,103,2
 2018-02-03,merimbula,564,97,0
 2018-02-03,murraybridge,566,39,4
+2018-02-03,townofseaside,575,39,2
+2018-02-03,brokenhill,577,50,0
 2018-02-10,stpeters,1,423,0
 2018-02-10,albertmelbourne,2,386,1
 2018-02-10,newfarm,3,350,2
@@ -34694,6 +34841,8 @@ date,eventname,event_id,finishers,state_id
 2018-02-10,gladstoneqld,559,116,2
 2018-02-10,merimbula,564,77,0
 2018-02-10,murraybridge,566,44,4
+2018-02-10,townofseaside,575,136,2
+2018-02-10,brokenhill,577,33,0
 2018-02-17,stpeters,1,401,0
 2018-02-17,albertmelbourne,2,376,1
 2018-02-17,newfarm,3,301,2
@@ -34966,6 +35115,8 @@ date,eventname,event_id,finishers,state_id
 2018-02-17,gladstoneqld,559,100,2
 2018-02-17,merimbula,564,72,0
 2018-02-17,murraybridge,566,50,4
+2018-02-17,townofseaside,575,124,2
+2018-02-17,brokenhill,577,50,0
 2018-02-24,stpeters,1,336,0
 2018-02-24,albertmelbourne,2,335,1
 2018-02-24,newfarm,3,419,2
@@ -35217,6 +35368,8 @@ date,eventname,event_id,finishers,state_id
 2018-02-24,callaghan,556,74,0
 2018-02-24,merimbula,564,103,0
 2018-02-24,murraybridge,566,47,4
+2018-02-24,townofseaside,575,84,2
+2018-02-24,brokenhill,577,38,0
 2018-03-03,stpeters,1,404,0
 2018-03-03,albertmelbourne,2,394,1
 2018-03-03,newfarm,3,301,2
@@ -35491,6 +35644,8 @@ date,eventname,event_id,finishers,state_id
 2018-03-03,gladstoneqld,559,101,2
 2018-03-03,merimbula,564,79,0
 2018-03-03,murraybridge,566,38,4
+2018-03-03,townofseaside,575,130,2
+2018-03-03,brokenhill,577,47,0
 2018-03-10,stpeters,1,360,0
 2018-03-10,albertmelbourne,2,349,1
 2018-03-10,mainbeach,4,288,2
@@ -35765,6 +35920,8 @@ date,eventname,event_id,finishers,state_id
 2018-03-10,gladstoneqld,559,84,2
 2018-03-10,merimbula,564,90,0
 2018-03-10,murraybridge,566,40,4
+2018-03-10,townofseaside,575,83,2
+2018-03-10,brokenhill,577,46,0
 2018-03-17,stpeters,1,421,0
 2018-03-17,albertmelbourne,2,296,1
 2018-03-17,newfarm,3,351,2
@@ -36038,6 +36195,8 @@ date,eventname,event_id,finishers,state_id
 2018-03-17,gladstoneqld,559,91,2
 2018-03-17,merimbula,564,67,0
 2018-03-17,murraybridge,566,56,4
+2018-03-17,townofseaside,575,116,2
+2018-03-17,brokenhill,577,39,0
 2018-03-24,stpeters,1,426,0
 2018-03-24,newfarm,3,283,2
 2018-03-24,mainbeach,4,269,2
@@ -36313,6 +36472,8 @@ date,eventname,event_id,finishers,state_id
 2018-03-24,gladstoneqld,559,88,2
 2018-03-24,merimbula,564,62,0
 2018-03-24,murraybridge,566,41,4
+2018-03-24,townofseaside,575,102,2
+2018-03-24,brokenhill,577,46,0
 2018-03-31,stpeters,1,287,0
 2018-03-31,albertmelbourne,2,298,1
 2018-03-31,newfarm,3,344,2
@@ -36598,6 +36759,8 @@ date,eventname,event_id,finishers,state_id
 2018-03-31,gladstoneqld,559,57,2
 2018-03-31,merimbula,564,180,0
 2018-03-31,murraybridge,566,58,4
+2018-03-31,townofseaside,575,187,2
+2018-03-31,brokenhill,577,45,0
 2018-04-07,stpeters,1,405,0
 2018-04-07,albertmelbourne,2,394,1
 2018-04-07,newfarm,3,383,2
@@ -36881,6 +37044,8 @@ date,eventname,event_id,finishers,state_id
 2018-04-07,callaghan,556,48,0
 2018-04-07,gladstoneqld,559,103,2
 2018-04-07,merimbula,564,107,0
+2018-04-07,townofseaside,575,119,2
+2018-04-07,brokenhill,577,63,0
 2018-04-14,albertmelbourne,2,335,1
 2018-04-14,newfarm,3,371,2
 2018-04-14,mainbeach,4,425,2
@@ -37161,6 +37326,8 @@ date,eventname,event_id,finishers,state_id
 2018-04-14,gladstoneqld,559,106,2
 2018-04-14,merimbula,564,74,0
 2018-04-14,murraybridge,566,25,4
+2018-04-14,townofseaside,575,102,2
+2018-04-14,brokenhill,577,57,0
 2018-04-21,stpeters,1,443,0
 2018-04-21,albertmelbourne,2,379,1
 2018-04-21,newfarm,3,321,2
@@ -37450,6 +37617,8 @@ date,eventname,event_id,finishers,state_id
 2018-04-21,gladstoneqld,559,128,2
 2018-04-21,merimbula,564,92,0
 2018-04-21,murraybridge,566,32,4
+2018-04-21,townofseaside,575,92,2
+2018-04-21,brokenhill,577,49,0
 2018-04-28,stpeters,1,293,0
 2018-04-28,albertmelbourne,2,403,1
 2018-04-28,newfarm,3,352,2
@@ -37747,6 +37916,8 @@ date,eventname,event_id,finishers,state_id
 2018-04-28,gladstoneqld,559,121,2
 2018-04-28,merimbula,564,102,0
 2018-04-28,murraybridge,566,36,4
+2018-04-28,townofseaside,575,110,2
+2018-04-28,brokenhill,577,37,0
 2018-05-05,stpeters,1,372,0
 2018-05-05,albertmelbourne,2,374,1
 2018-05-05,newfarm,3,318,2
@@ -38043,6 +38214,8 @@ date,eventname,event_id,finishers,state_id
 2018-05-05,gladstoneqld,559,99,2
 2018-05-05,merimbula,564,72,0
 2018-05-05,murraybridge,566,42,4
+2018-05-05,townofseaside,575,108,2
+2018-05-05,brokenhill,577,49,0
 2018-05-12,stpeters,1,287,0
 2018-05-12,albertmelbourne,2,336,1
 2018-05-12,newfarm,3,326,2
@@ -38338,6 +38511,8 @@ date,eventname,event_id,finishers,state_id
 2018-05-12,gladstoneqld,559,110,2
 2018-05-12,merimbula,564,26,0
 2018-05-12,murraybridge,566,43,4
+2018-05-12,townofseaside,575,79,2
+2018-05-12,brokenhill,577,32,0
 2018-05-19,stpeters,1,331,0
 2018-05-19,albertmelbourne,2,347,1
 2018-05-19,newfarm,3,298,2
@@ -38640,6 +38815,9 @@ date,eventname,event_id,finishers,state_id
 2018-05-19,gladstoneqld,559,104,2
 2018-05-19,merimbula,564,57,0
 2018-05-19,murraybridge,566,32,4
+2018-05-19,townofseaside,575,60,2
+2018-05-19,brokenhill,577,37,0
+2018-05-19,woodford,578,110,2
 2018-05-26,stpeters,1,337,0
 2018-05-26,albertmelbourne,2,360,1
 2018-05-26,newfarm,3,275,2
@@ -38940,6 +39118,9 @@ date,eventname,event_id,finishers,state_id
 2018-05-26,gladstoneqld,559,75,2
 2018-05-26,merimbula,564,80,0
 2018-05-26,murraybridge,566,30,4
+2018-05-26,townofseaside,575,60,2
+2018-05-26,brokenhill,577,37,0
+2018-05-26,woodford,578,41,2
 2018-06-02,stpeters,1,298,0
 2018-06-02,albertmelbourne,2,360,1
 2018-06-02,newfarm,3,415,2
@@ -39242,6 +39423,9 @@ date,eventname,event_id,finishers,state_id
 2018-06-02,gladstoneqld,559,78,2
 2018-06-02,merimbula,564,49,0
 2018-06-02,murraybridge,566,32,4
+2018-06-02,townofseaside,575,74,2
+2018-06-02,brokenhill,577,72,0
+2018-06-02,woodford,578,35,2
 2018-06-09,stpeters,1,280,0
 2018-06-09,albertmelbourne,2,359,1
 2018-06-09,newfarm,3,332,2
@@ -39546,6 +39730,8 @@ date,eventname,event_id,finishers,state_id
 2018-06-09,gainsboroughgreens,558,61,2
 2018-06-09,gladstoneqld,559,94,2
 2018-06-09,merimbula,564,92,0
+2018-06-09,townofseaside,575,71,2
+2018-06-09,woodford,578,43,2
 2018-06-16,stpeters,1,330,0
 2018-06-16,albertmelbourne,2,338,1
 2018-06-16,newfarm,3,348,2
@@ -39853,6 +40039,9 @@ date,eventname,event_id,finishers,state_id
 2018-06-16,gladstoneqld,559,105,2
 2018-06-16,merimbula,564,45,0
 2018-06-16,murraybridge,566,41,4
+2018-06-16,townofseaside,575,81,2
+2018-06-16,brokenhill,577,26,0
+2018-06-16,woodford,578,38,2
 2018-06-23,stpeters,1,353,0
 2018-06-23,albertmelbourne,2,340,1
 2018-06-23,newfarm,3,277,2
@@ -40162,6 +40351,8 @@ date,eventname,event_id,finishers,state_id
 2018-06-23,gladstoneqld,559,69,2
 2018-06-23,merimbula,564,59,0
 2018-06-23,murraybridge,566,28,4
+2018-06-23,townofseaside,575,63,2
+2018-06-23,brokenhill,577,31,0
 2018-06-30,stpeters,1,332,0
 2018-06-30,albertmelbourne,2,248,1
 2018-06-30,newfarm,3,231,2
@@ -40470,6 +40661,9 @@ date,eventname,event_id,finishers,state_id
 2018-06-30,merimbula,564,62,0
 2018-06-30,merriwa,565,89,0
 2018-06-30,murraybridge,566,32,4
+2018-06-30,townofseaside,575,64,2
+2018-06-30,brokenhill,577,28,0
+2018-06-30,woodford,578,40,2
 2018-07-07,stpeters,1,417,0
 2018-07-07,albertmelbourne,2,240,1
 2018-07-07,mainbeach,4,301,2
@@ -40776,6 +40970,9 @@ date,eventname,event_id,finishers,state_id
 2018-07-07,merimbula,564,51,0
 2018-07-07,merriwa,565,11,0
 2018-07-07,murraybridge,566,30,4
+2018-07-07,townofseaside,575,93,2
+2018-07-07,brokenhill,577,43,0
+2018-07-07,woodford,578,49,2
 2018-07-14,stpeters,1,345,0
 2018-07-14,albertmelbourne,2,321,1
 2018-07-14,newfarm,3,352,2
@@ -41086,6 +41283,9 @@ date,eventname,event_id,finishers,state_id
 2018-07-14,merimbula,564,69,0
 2018-07-14,merriwa,565,9,0
 2018-07-14,murraybridge,566,35,4
+2018-07-14,townofseaside,575,83,2
+2018-07-14,brokenhill,577,30,0
+2018-07-14,woodford,578,12,2
 2018-07-21,stpeters,1,339,0
 2018-07-21,albertmelbourne,2,346,1
 2018-07-21,newfarm,3,323,2
@@ -41399,6 +41599,9 @@ date,eventname,event_id,finishers,state_id
 2018-07-21,merimbula,564,76,0
 2018-07-21,merriwa,565,15,0
 2018-07-21,murraybridge,566,31,4
+2018-07-21,townofseaside,575,74,2
+2018-07-21,brokenhill,577,32,0
+2018-07-21,woodford,578,17,2
 2018-07-28,stpeters,1,336,0
 2018-07-28,albertmelbourne,2,352,1
 2018-07-28,newfarm,3,349,2
@@ -41714,6 +41917,9 @@ date,eventname,event_id,finishers,state_id
 2018-07-28,merimbula,564,59,0
 2018-07-28,merriwa,565,24,0
 2018-07-28,murraybridge,566,30,4
+2018-07-28,townofseaside,575,93,2
+2018-07-28,doomadgee,576,43,2
+2018-07-28,brokenhill,577,37,0
 2018-08-04,stpeters,1,408,0
 2018-08-04,albertmelbourne,2,314,1
 2018-08-04,newfarm,3,356,2
@@ -42027,6 +42233,9 @@ date,eventname,event_id,finishers,state_id
 2018-08-04,merimbula,564,56,0
 2018-08-04,merriwa,565,12,0
 2018-08-04,murraybridge,566,29,4
+2018-08-04,townofseaside,575,75,2
+2018-08-04,brokenhill,577,36,0
+2018-08-04,woodford,578,16,2
 2018-08-11,stpeters,1,276,0
 2018-08-11,albertmelbourne,2,133,1
 2018-08-11,newfarm,3,397,2
@@ -42339,6 +42548,9 @@ date,eventname,event_id,finishers,state_id
 2018-08-11,merimbula,564,65,0
 2018-08-11,merriwa,565,22,0
 2018-08-11,murraybridge,566,19,4
+2018-08-11,townofseaside,575,85,2
+2018-08-11,doomadgee,576,7,2
+2018-08-11,brokenhill,577,26,0
 2018-08-18,stpeters,1,409,0
 2018-08-18,albertmelbourne,2,328,1
 2018-08-18,newfarm,3,363,2
@@ -42659,6 +42871,10 @@ date,eventname,event_id,finishers,state_id
 2018-08-18,merimbula,564,51,0
 2018-08-18,merriwa,565,28,0
 2018-08-18,murraybridge,566,29,4
+2018-08-18,townofseaside,575,60,2
+2018-08-18,doomadgee,576,8,2
+2018-08-18,brokenhill,577,41,0
+2018-08-18,woodford,578,14,2
 2018-08-25,stpeters,1,250,0
 2018-08-25,albertmelbourne,2,347,1
 2018-08-25,newfarm,3,251,2
@@ -42983,6 +43199,9 @@ date,eventname,event_id,finishers,state_id
 2018-08-25,merimbula,564,55,0
 2018-08-25,merriwa,565,28,0
 2018-08-25,murraybridge,566,30,4
+2018-08-25,townofseaside,575,141,2
+2018-08-25,brokenhill,577,23,0
+2018-08-25,woodford,578,19,2
 2018-09-01,stpeters,1,407,0
 2018-09-01,albertmelbourne,2,316,1
 2018-09-01,newfarm,3,357,2
@@ -43306,6 +43525,9 @@ date,eventname,event_id,finishers,state_id
 2018-09-01,merimbula,564,68,0
 2018-09-01,merriwa,565,20,0
 2018-09-01,murraybridge,566,42,4
+2018-09-01,doomadgee,576,4,2
+2018-09-01,brokenhill,577,45,0
+2018-09-01,woodford,578,15,2
 2018-09-08,stpeters,1,299,0
 2018-09-08,albertmelbourne,2,371,1
 2018-09-08,newfarm,3,333,2
@@ -43631,6 +43853,9 @@ date,eventname,event_id,finishers,state_id
 2018-09-08,merimbula,564,54,0
 2018-09-08,merriwa,565,29,0
 2018-09-08,murraybridge,566,35,4
+2018-09-08,doomadgee,576,3,2
+2018-09-08,brokenhill,577,42,0
+2018-09-08,woodford,578,21,2
 2018-09-15,stpeters,1,368,0
 2018-09-15,albertmelbourne,2,269,1
 2018-09-15,newfarm,3,370,2
@@ -43952,6 +44177,9 @@ date,eventname,event_id,finishers,state_id
 2018-09-15,merimbula,564,62,0
 2018-09-15,merriwa,565,52,0
 2018-09-15,murraybridge,566,24,4
+2018-09-15,doomadgee,576,2,2
+2018-09-15,brokenhill,577,28,0
+2018-09-15,woodford,578,17,2
 2018-09-22,stpeters,1,385,0
 2018-09-22,albertmelbourne,2,359,1
 2018-09-22,newfarm,3,459,2
@@ -44278,6 +44506,9 @@ date,eventname,event_id,finishers,state_id
 2018-09-22,gladstoneqld,559,78,2
 2018-09-22,merimbula,564,68,0
 2018-09-22,merriwa,565,18,0
+2018-09-22,doomadgee,576,3,2
+2018-09-22,brokenhill,577,43,0
+2018-09-22,woodford,578,26,2
 2018-09-29,stpeters,1,379,0
 2018-09-29,albertmelbourne,2,334,1
 2018-09-29,newfarm,3,381,2
@@ -44609,6 +44840,8 @@ date,eventname,event_id,finishers,state_id
 2018-09-29,merimbula,564,139,0
 2018-09-29,merriwa,565,28,0
 2018-09-29,murraybridge,566,44,4
+2018-09-29,doomadgee,576,1,2
+2018-09-29,brokenhill,577,42,0
 2018-10-06,albertmelbourne,2,647,1
 2018-10-06,newfarm,3,316,2
 2018-10-06,mainbeach,4,256,2
@@ -44938,6 +45171,8 @@ date,eventname,event_id,finishers,state_id
 2018-10-06,merimbula,564,94,0
 2018-10-06,merriwa,565,25,0
 2018-10-06,murraybridge,566,35,4
+2018-10-06,brokenhill,577,22,0
+2018-10-06,woodford,578,10,2
 2018-10-13,stpeters,1,287,0
 2018-10-13,albertmelbourne,2,452,1
 2018-10-13,newfarm,3,157,2
@@ -45261,6 +45496,7 @@ date,eventname,event_id,finishers,state_id
 2018-10-13,merimbula,564,79,0
 2018-10-13,merriwa,565,14,0
 2018-10-13,murraybridge,566,37,4
+2018-10-13,brokenhill,577,39,0
 2018-10-20,albertmelbourne,2,256,1
 2018-10-20,newfarm,3,398,2
 2018-10-20,mainbeach,4,195,2
@@ -45592,6 +45828,7 @@ date,eventname,event_id,finishers,state_id
 2018-10-20,merimbula,564,69,0
 2018-10-20,merriwa,565,15,0
 2018-10-20,murraybridge,566,62,4
+2018-10-20,brokenhill,577,22,0
 2018-10-27,stpeters,1,295,0
 2018-10-27,albertmelbourne,2,403,1
 2018-10-27,newfarm,3,402,2
@@ -45924,6 +46161,8 @@ date,eventname,event_id,finishers,state_id
 2018-10-27,merimbula,564,78,0
 2018-10-27,merriwa,565,8,0
 2018-10-27,murraybridge,566,54,4
+2018-10-27,brokenhill,577,23,0
+2018-10-27,woodford,578,23,2
 2018-11-03,stpeters,1,235,0
 2018-11-03,albertmelbourne,2,404,1
 2018-11-03,newfarm,3,349,2
@@ -46252,6 +46491,8 @@ date,eventname,event_id,finishers,state_id
 2018-11-03,gladstoneqld,559,89,2
 2018-11-03,merimbula,564,95,0
 2018-11-03,merriwa,565,15,0
+2018-11-03,brokenhill,577,31,0
+2018-11-03,woodford,578,17,2
 2018-11-10,stpeters,1,381,0
 2018-11-10,albertmelbourne,2,411,1
 2018-11-10,newfarm,3,391,2
@@ -46581,6 +46822,8 @@ date,eventname,event_id,finishers,state_id
 2018-11-10,merimbula,564,79,0
 2018-11-10,merriwa,565,24,0
 2018-11-10,murraybridge,566,42,4
+2018-11-10,brokenhill,577,45,0
+2018-11-10,woodford,578,14,2
 2018-11-17,stpeters,1,315,0
 2018-11-17,albertmelbourne,2,467,1
 2018-11-17,newfarm,3,353,2
@@ -46912,6 +47155,8 @@ date,eventname,event_id,finishers,state_id
 2018-11-17,merimbula,564,77,0
 2018-11-17,merriwa,565,20,0
 2018-11-17,murraybridge,566,38,4
+2018-11-17,brokenhill,577,33,0
+2018-11-17,woodford,578,21,2
 2018-11-24,stpeters,1,262,0
 2018-11-24,albertmelbourne,2,219,1
 2018-11-24,newfarm,3,283,2
@@ -47242,6 +47487,8 @@ date,eventname,event_id,finishers,state_id
 2018-11-24,merimbula,564,59,0
 2018-11-24,merriwa,565,17,0
 2018-11-24,murraybridge,566,28,4
+2018-11-24,brokenhill,577,26,0
+2018-11-24,woodford,578,20,2
 2018-12-01,stpeters,1,306,0
 2018-12-01,albertmelbourne,2,428,1
 2018-12-01,newfarm,3,268,2
@@ -47574,6 +47821,8 @@ date,eventname,event_id,finishers,state_id
 2018-12-01,merimbula,564,67,0
 2018-12-01,merriwa,565,13,0
 2018-12-01,murraybridge,566,28,4
+2018-12-01,brokenhill,577,27,0
+2018-12-01,woodford,578,20,2
 2018-12-08,stpeters,1,292,0
 2018-12-08,albertmelbourne,2,385,1
 2018-12-08,newfarm,3,270,2
@@ -47909,6 +48158,8 @@ date,eventname,event_id,finishers,state_id
 2018-12-08,merimbula,564,79,0
 2018-12-08,merriwa,565,7,0
 2018-12-08,murraybridge,566,32,4
+2018-12-08,brokenhill,577,19,0
+2018-12-08,woodford,578,22,2
 2018-12-15,stpeters,1,234,0
 2018-12-15,albertmelbourne,2,344,1
 2018-12-15,newfarm,3,242,2
@@ -48241,6 +48492,8 @@ date,eventname,event_id,finishers,state_id
 2018-12-15,gladstoneqld,559,76,2
 2018-12-15,merimbula,564,52,0
 2018-12-15,murraybridge,566,35,4
+2018-12-15,brokenhill,577,29,0
+2018-12-15,woodford,578,15,2
 2018-12-22,stpeters,1,232,0
 2018-12-22,albertmelbourne,2,390,1
 2018-12-22,newfarm,3,322,2
@@ -48577,6 +48830,8 @@ date,eventname,event_id,finishers,state_id
 2018-12-22,merimbula,564,100,0
 2018-12-22,merriwa,565,7,0
 2018-12-22,murraybridge,566,42,4
+2018-12-22,brokenhill,577,16,0
+2018-12-22,woodford,578,26,2
 2018-12-29,stpeters,1,191,0
 2018-12-29,albertmelbourne,2,333,1
 2018-12-29,newfarm,3,271,2
@@ -48913,6 +49168,8 @@ date,eventname,event_id,finishers,state_id
 2018-12-29,merimbula,564,256,0
 2018-12-29,merriwa,565,16,0
 2018-12-29,murraybridge,566,43,4
+2018-12-29,brokenhill,577,16,0
+2018-12-29,woodford,578,22,2
 2019-01-05,stpeters,1,283,0
 2019-01-05,albertmelbourne,2,506,1
 2019-01-05,newfarm,3,352,2
@@ -49251,6 +49508,8 @@ date,eventname,event_id,finishers,state_id
 2019-01-05,merimbula,564,193,0
 2019-01-05,merriwa,565,18,0
 2019-01-05,murraybridge,566,54,4
+2019-01-05,brokenhill,577,23,0
+2019-01-05,woodford,578,26,2
 2019-01-12,stpeters,1,345,0
 2019-01-12,albertmelbourne,2,517,1
 2019-01-12,newfarm,3,392,2
@@ -49589,6 +49848,8 @@ date,eventname,event_id,finishers,state_id
 2019-01-12,gladstoneqld,559,134,2
 2019-01-12,merimbula,564,154,0
 2019-01-12,murraybridge,566,68,4
+2019-01-12,brokenhill,577,12,0
+2019-01-12,woodford,578,23,2
 2019-01-19,stpeters,1,406,0
 2019-01-19,albertmelbourne,2,640,1
 2019-01-19,newfarm,3,363,2
@@ -49927,6 +50188,8 @@ date,eventname,event_id,finishers,state_id
 2019-01-19,merimbula,564,162,0
 2019-01-19,merriwa,565,17,0
 2019-01-19,murraybridge,566,69,4
+2019-01-19,brokenhill,577,36,0
+2019-01-19,woodford,578,30,2
 2019-01-26,stpeters,1,276,0
 2019-01-26,albertmelbourne,2,539,1
 2019-01-26,newfarm,3,374,2
@@ -50254,6 +50517,7 @@ date,eventname,event_id,finishers,state_id
 2019-01-26,merimbula,564,160,0
 2019-01-26,merriwa,565,14,0
 2019-01-26,murraybridge,566,55,4
+2019-01-26,brokenhill,577,12,0
 2019-02-02,stpeters,1,260,0
 2019-02-02,albertmelbourne,2,533,1
 2019-02-02,newfarm,3,329,2
@@ -50587,6 +50851,8 @@ date,eventname,event_id,finishers,state_id
 2019-02-02,merimbula,564,81,0
 2019-02-02,merriwa,565,19,0
 2019-02-02,murraybridge,566,60,4
+2019-02-02,brokenhill,577,31,0
+2019-02-02,woodford,578,6,2
 2019-02-09,stpeters,1,360,0
 2019-02-09,albertmelbourne,2,499,1
 2019-02-09,newfarm,3,393,2
@@ -50919,6 +51185,8 @@ date,eventname,event_id,finishers,state_id
 2019-02-09,merimbula,564,98,0
 2019-02-09,merriwa,565,21,0
 2019-02-09,murraybridge,566,50,4
+2019-02-09,brokenhill,577,37,0
+2019-02-09,woodford,578,16,2
 2019-02-16,stpeters,1,357,0
 2019-02-16,albertmelbourne,2,502,1
 2019-02-16,newfarm,3,373,2
@@ -51255,6 +51523,8 @@ date,eventname,event_id,finishers,state_id
 2019-02-16,merimbula,564,102,0
 2019-02-16,merriwa,565,29,0
 2019-02-16,murraybridge,566,80,4
+2019-02-16,brokenhill,577,36,0
+2019-02-16,woodford,578,13,2
 2019-02-23,stpeters,1,337,0
 2019-02-23,albertmelbourne,2,433,1
 2019-02-23,newfarm,3,389,2
@@ -51590,6 +51860,8 @@ date,eventname,event_id,finishers,state_id
 2019-02-23,merimbula,564,80,0
 2019-02-23,merriwa,565,19,0
 2019-02-23,murraybridge,566,52,4
+2019-02-23,brokenhill,577,21,0
+2019-02-23,woodford,578,10,2
 2019-03-02,stpeters,1,317,0
 2019-03-02,albertmelbourne,2,455,1
 2019-03-02,newfarm,3,303,2
@@ -51923,6 +52195,8 @@ date,eventname,event_id,finishers,state_id
 2019-03-02,merimbula,564,77,0
 2019-03-02,merriwa,565,17,0
 2019-03-02,murraybridge,566,73,4
+2019-03-02,brokenhill,577,22,0
+2019-03-02,woodford,578,10,2
 2019-03-09,stpeters,1,343,0
 2019-03-09,albertmelbourne,2,430,1
 2019-03-09,newfarm,3,345,2
@@ -52262,6 +52536,7 @@ date,eventname,event_id,finishers,state_id
 2019-03-09,merimbula,564,100,0
 2019-03-09,merriwa,565,16,0
 2019-03-09,murraybridge,566,51,4
+2019-03-09,woodford,578,25,2
 2019-03-16,stpeters,1,269,0
 2019-03-16,newfarm,3,299,2
 2019-03-16,mainbeach,4,195,2
@@ -52936,6 +53211,7 @@ date,eventname,event_id,finishers,state_id
 2019-03-23,merimbula,564,66,0
 2019-03-23,merriwa,565,15,0
 2019-03-23,murraybridge,566,62,4
+2019-03-23,woodford,578,22,2
 2019-03-30,stpeters,1,113,0
 2019-03-30,albertmelbourne,2,330,1
 2019-03-30,newfarm,3,380,2
@@ -53266,6 +53542,7 @@ date,eventname,event_id,finishers,state_id
 2019-03-30,gladstoneqld,559,131,2
 2019-03-30,merimbula,564,59,0
 2019-03-30,murraybridge,566,36,4
+2019-03-30,woodford,578,30,2
 2019-04-06,stpeters,1,350,0
 2019-04-06,albertmelbourne,2,437,1
 2019-04-06,newfarm,3,404,2
@@ -53606,6 +53883,7 @@ date,eventname,event_id,finishers,state_id
 2019-04-06,merimbula,564,76,0
 2019-04-06,merriwa,565,13,0
 2019-04-06,murraybridge,566,42,4
+2019-04-06,woodford,578,35,2
 2019-04-13,stpeters,1,370,0
 2019-04-13,albertmelbourne,2,508,1
 2019-04-13,newfarm,3,455,2
@@ -53951,6 +54229,7 @@ date,eventname,event_id,finishers,state_id
 2019-04-13,merimbula,564,79,0
 2019-04-13,merriwa,565,16,0
 2019-04-13,murraybridge,566,54,4
+2019-04-13,woodford,578,43,2
 2019-04-20,stpeters,1,337,0
 2019-04-20,albertmelbourne,2,500,1
 2019-04-20,newfarm,3,392,2

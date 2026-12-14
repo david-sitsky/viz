@@ -11,7 +11,7 @@ const CATALOG_FILE = path.resolve(DATA_DIR, 'events_catalog.json');
 const EVENTS_JSON_URL = 'https://images.parkrun.com/events.json';
 
 const CSV_HEADER =
-  'event_number,date,finishers,volunteers,male_first_finisher,male_time,female_first_finisher,female_time\n';
+  'event_number,date,finishers,volunteers\n';
 
 const args = process.argv.slice(2);
 
@@ -167,19 +167,6 @@ function parseDateDDMMYYYY(str) {
     const y = parts[2];
 
     return `${y}-${m}-${d}`;
-  }
-
-  return str;
-}
-
-function escapeCsvField(val) {
-  if (val === undefined || val === null) return '';
-
-  const str = String(val).trim();
-
-  if (str.includes(',') || str.includes('"') ||
-      str.includes('\n') || str.includes('\r')) {
-    return `"${str.replace(/"/g, '""')}"`;
   }
 
   return str;
@@ -440,7 +427,8 @@ async function scrapeNewEvents(
         'table.Results-table tbody tr',
         (trs) => {
           return trs.map((tr) =>
-            Array.from(tr.querySelectorAll('td')).map(
+            // Only run number, date, finishers and volunteers: no personal data.
+            Array.from(tr.querySelectorAll('td')).slice(0, 4).map(
               (td) => td.innerText.trim()
             )
           );
@@ -466,10 +454,6 @@ async function scrapeNewEvents(
           date: cells[1],
           finishers: parseInt(cells[2], 10) || 0,
           volunteers: parseInt(cells[3], 10) || 0,
-          male_first_finisher: cells[4] || '',
-          male_time: cells[5] || '',
-          female_first_finisher: cells[6] || '',
-          female_time: cells[7] || ''
         });
       }
 
@@ -666,11 +650,7 @@ async function main() {
               r.event_number,
               parseDateDDMMYYYY(r.date),
               r.finishers,
-              r.volunteers,
-              escapeCsvField(r.male_first_finisher),
-              escapeCsvField(r.male_time),
-              escapeCsvField(r.female_first_finisher),
-              escapeCsvField(r.female_time)
+              r.volunteers
             ].join(','));
           }
 

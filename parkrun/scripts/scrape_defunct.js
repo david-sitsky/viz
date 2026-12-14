@@ -185,6 +185,53 @@ const DEFUNCT_EVENTS = [
     seriesid: 1,
     status: 'closed',
     note: 'Ceased in November 2023 due to wildlife/crocodile safety'
+  },
+  // The four events below closed before 2020 and no longer appear in parkrun's
+  // live events.json. They were found in Wayback Machine snapshots of events.json
+  // and geo.xml (see parkrun-global/scripts/discover_events.js --wayback).
+  {
+    eventname: 'townofseaside',
+    longName: 'Town of Seaside parkrun',
+    shortName: 'Town of Seaside',
+    location: 'Town of Seaside, Bokarina, Sunshine Coast, QLD',
+    lon: 153.097397,
+    lat: -26.573824,
+    seriesid: 1,
+    status: 'closed',
+    note: 'Ceased in August 2018'
+  },
+  {
+    eventname: 'doomadgee',
+    longName: 'Doomadgee parkrun',
+    shortName: 'Doomadgee',
+    location: 'Doomadgee, QLD',
+    lon: 138.828945,
+    lat: -17.944242,
+    seriesid: 1,
+    status: 'closed',
+    note: 'Ceased in September 2018'
+  },
+  {
+    eventname: 'brokenhill',
+    longName: 'Broken Hill parkrun',
+    shortName: 'Broken Hill',
+    location: 'Broken Hill, NSW',
+    lon: 141.471924,
+    lat: -31.935954,
+    seriesid: 1,
+    status: 'closed',
+    note: 'Ceased in March 2019 (Broken Hill Racecourse parkrun began in July 2019)'
+  },
+  {
+    eventname: 'woodford',
+    longName: 'Woodford parkrun',
+    shortName: 'Woodford',
+    location: 'Woodford, QLD',
+    lon: 152.769176,
+    lat: -26.945428,
+    seriesid: 1,
+    status: 'closed',
+    note: 'Ceased in April 2019'
   }
 ];
 
@@ -199,15 +246,6 @@ function parseDateDDMMYYYY(str) {
     const m = parts[1].padStart(2, '0');
     const y = parts[2];
     return `${y}-${m}-${d}`;
-  }
-  return str;
-}
-
-function escapeCsvField(val) {
-  if (val === undefined || val === null) return '';
-  const str = String(val).trim();
-  if (str.includes(',') || str.includes('"') || str.includes('\n')) {
-    return `"${str.replace(/"/g, '""')}"`;
   }
   return str;
 }
@@ -237,7 +275,7 @@ async function scrapeEvent(page, eventName, retries = 3) {
       }
 
       const rows = await page.$$eval('table.Results-table tbody tr', (trs) => {
-        return trs.map((tr) => Array.from(tr.querySelectorAll('td')).map((td) => td.innerText.trim()));
+        return trs.map((tr) => Array.from(tr.querySelectorAll('td')).slice(0, 4).map((td) => td.innerText.trim()));
       });
 
       const parsed = [];
@@ -250,10 +288,6 @@ async function scrapeEvent(page, eventName, retries = 3) {
           date: parseDateDDMMYYYY(cells[1]),
           finishers: parseInt(cells[2], 10) || 0,
           volunteers: parseInt(cells[3], 10) || 0,
-          male_first_finisher: cells[4] || '',
-          male_time: cells[5] || '',
-          female_first_finisher: cells[6] || '',
-          female_time: cells[7] || '',
         });
       }
 
@@ -307,17 +341,13 @@ async function main() {
 
       if (rows.length > 0) {
         def.closedDate = rows[rows.length - 1].date;
-        const csvLines = ['event_number,date,finishers,volunteers,male_first_finisher,male_time,female_first_finisher,female_time'];
+        const csvLines = ['event_number,date,finishers,volunteers'];
         for (const r of rows) {
           csvLines.push([
             r.event_number,
             r.date,
             r.finishers,
-            r.volunteers,
-            escapeCsvField(r.male_first_finisher),
-            escapeCsvField(r.male_time),
-            escapeCsvField(r.female_first_finisher),
-            escapeCsvField(r.female_time)
+            r.volunteers
           ].join(','));
         }
         fs.writeFileSync(csvPath, csvLines.join('\n') + '\n');

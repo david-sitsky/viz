@@ -56,15 +56,6 @@ function parseDateDDMMYYYY(str) {
   return str;
 }
 
-function escapeCsvField(val) {
-  if (val === undefined || val === null) return '';
-  const str = String(val).trim();
-  if (str.includes(',') || str.includes('"') || str.includes('\n')) {
-    return `"${str.replace(/"/g, '""')}"`;
-  }
-  return str;
-}
-
 async function scrapeEventHistory(page, eventName, retries = 3) {
   const url = `https://www.parkrun.com.au/${eventName}/results/eventhistory/`;
   for (let attempt = 1; attempt <= retries; attempt++) {
@@ -89,7 +80,7 @@ async function scrapeEventHistory(page, eventName, retries = 3) {
 
       const rows = await page.$$eval('table.Results-table tbody tr', (trs) => {
         return trs.map((tr) => {
-          const tds = Array.from(tr.querySelectorAll('td')).map((td) => td.innerText.trim());
+          const tds = Array.from(tr.querySelectorAll('td')).slice(0, 4).map((td) => td.innerText.trim());
           return tds;
         });
       });
@@ -102,20 +93,12 @@ async function scrapeEventHistory(page, eventName, retries = 3) {
         const dateRaw = cells[1];
         const finishers = parseInt(cells[2], 10) || 0;
         const volunteers = parseInt(cells[3], 10) || 0;
-        const maleFinisher = cells[4] || '';
-        const maleTime = cells[5] || '';
-        const femaleFinisher = cells[6] || '';
-        const femaleTime = cells[7] || '';
 
         parsedRows.push({
           event_number: eventNum,
           date: dateRaw,
           finishers,
           volunteers,
-          male_first_finisher: maleFinisher,
-          male_time: maleTime,
-          female_first_finisher: femaleFinisher,
-          female_time: femaleTime,
         });
       }
 
@@ -219,7 +202,7 @@ async function main() {
           result.rows.sort((a, b) => a.event_number - b.event_number);
 
           const lines = [
-            'event_number,date,finishers,volunteers,male_first_finisher,male_time,female_first_finisher,female_time',
+            'event_number,date,finishers,volunteers',
           ];
           for (const r of result.rows) {
             lines.push(
@@ -227,11 +210,7 @@ async function main() {
                 r.event_number,
                 parseDateDDMMYYYY(r.date),
                 r.finishers,
-                r.volunteers,
-                escapeCsvField(r.male_first_finisher),
-                escapeCsvField(r.male_time),
-                escapeCsvField(r.female_first_finisher),
-                escapeCsvField(r.female_time),
+                r.volunteers
               ].join(',')
             );
           }
