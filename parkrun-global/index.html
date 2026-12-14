@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Global Parkrun Growth & Participation Tracker</title>
+  <meta name="description" content="Interactive map showing the weekly growth of Parkrun participants and locations around the world since 2004">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏃‍♀️</text></svg>">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="../common/styles.css?v=202612141811">
+  <script src="https://cdn.jsdelivr.net/npm/driver.js@1.0.1/dist/driver.js.iife.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@1.0.1/dist/driver.css"/>
+  <style>
+    /* Parkrun Theme & UI */
+    :root {
+      --parkrun-orange: #F97316;
+      --parkrun-apricot: #FB923C;
+    }
+    .parkrun-icon {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      vertical-align: -0.125em;
+      fill: currentColor;
+    }
+    .loading-icon .parkrun-icon {
+      width: 64px;
+      height: 64px;
+      color: var(--parkrun-orange);
+    }
+    .loading-subtitle {
+      color: var(--parkrun-apricot) !important;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+    .stat-chip {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 6px;
+      padding: 6px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .stat-chip-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: rgba(255, 255, 255, 0.6);
+      font-weight: 600;
+    }
+    .stat-chip-val {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+    }
+    #weekly-stats-card {
+      margin-top: 8px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: auto;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    #legend-card {
+      margin-top: 8px;
+      padding: 8px 12px;
+      pointer-events: auto;
+    }
+    .legend-bar {
+      height: 8px;
+      border-radius: 4px;
+      background: linear-gradient(to right, #22d3ee, #84cc16, #f59e0b, #f97316, #e11d48);
+      margin: 6px 0 4px 0;
+    }
+    .legend-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.65);
+    }
+    #map-tooltip {
+      position: absolute;
+      display: none;
+      z-index: 999;
+      background: rgba(18, 22, 28, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      padding: 12px 14px;
+      backdrop-filter: blur(10px);
+      pointer-events: auto;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+      width: 250px;
+      box-sizing: border-box;
+      font-variant-numeric: tabular-nums;
+      cursor: grab;
+    }
+    #map-tooltip a:hover {
+      text-decoration: underline;
+    }
+    .attribution {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.7);
+      background-color: rgba(0, 0, 0, 0.4);
+      padding: 3px 8px;
+      border-radius: 4px;
+      text-align: right;
+      margin-top: 4px;
+      display: inline-block;
+      align-self: flex-end;
+      pointer-events: auto;
+    }
+    .attribution a {
+      color: var(--parkrun-apricot);
+      text-decoration: none;
+    }
+    .attribution a:hover {
+      text-decoration: underline;
+    }
+    .stat {
+      min-width: 96px;
+    }
+    #stat-date {
+      display: inline-block;
+      min-width: 96px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    #tooltip-close:hover {
+      color: #fff !important;
+    }
+    .year-watermark-container {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 15;
+    }
+    #year-watermark {
+      font-size: clamp(54px, 12vw, 136px);
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: rgba(255, 255, 255, 0.45);
+      text-shadow: 0 4px 30px rgba(0, 0, 0, 0.85), 0 0 40px rgba(249, 115, 22, 0.35);
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(0.92);
+      transition: opacity 0.6s ease-out, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      user-select: none;
+      letter-spacing: 4px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    #year-watermark.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+    /* Driver.js Custom Styling for Parkrun */
+    .parkrun-viz .driverjs-theme .driver-popover-next-btn,
+    .parkrun-viz .driverjs-theme .driver-popover-prev-btn {
+      background-color: rgba(249, 115, 22, 0.2) !important;
+      color: #fb923c !important;
+      border: 1px solid rgba(249, 115, 22, 0.4) !important;
+    }
+    /* Bottom Panel Tabs */
+    .chart-tab-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.65);
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .chart-tab-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+    .chart-tab-btn.active {
+      background: rgba(249, 115, 22, 0.2);
+      border-color: rgba(249, 115, 22, 0.45);
+      color: #fb923c;
+    }
+    #top-left-panel {
+      max-height: calc(100vh - 24px);
+      overflow-y: auto;
+      overflow-x: hidden;
+      scrollbar-width: none;
+    }
+    #top-left-panel::-webkit-scrollbar {
+      display: none;
+    }
+    /* 20+ countries: two compact columns, scrollable if the panel is short */
+    #filter-content.filter-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 10px;
+      font-size: 11px;
+      max-height: 190px;
+      overflow-y: auto;
+    }
+    #filter-content.filter-grid label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    @media (max-width: 380px) {
+      #bottom-panel {
+        padding: 8px 10px !important;
+      }
+      .bar-label {
+        width: 72px !important;
+        font-size: 9px !important;
+      }
+      .bar-value {
+        width: 82px !important;
+        font-size: 8.5px !important;
+      }
+    }
+  </style>
+  <!-- Phone layout shared with ../parkrun (loaded last so it can override the page styles) -->
+  <link rel="stylesheet" href="../common/compact_layout.css?v=202612141811">
+</head>
+<body class="parkrun-viz">
+  <input type="checkbox" id="mobile-toggle" style="display: none;">
+
+  <!-- ─── Map Container ─── -->
+  <div id="map-container"></div>
+
+  <!-- ─── Year Watermark Overlay ─── -->
+  <div id="year-watermark-container" class="year-watermark-container">
+    <div id="year-watermark" class="year-watermark" aria-hidden="true"></div>
+  </div>
+
+  <!-- ─── Interactive Floating Tooltip ─── -->
+  <div id="map-tooltip">
+    <div id="tooltip-header" style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;">
+      <div id="tooltip-title" style="font-weight: 700; font-size: 15px; color: #fff; margin-bottom: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"></div>
+      <button id="tooltip-close" style="background: none; border: none; color: #aaa; cursor: pointer; font-size: 14px; padding: 0 4px; display: none;" title="Close">✕</button>
+    </div>
+    <div id="tooltip-stats" style="display: flex; align-items: baseline; gap: 6px; margin: 4px 0 8px 0; background: rgba(255,255,255,0.06); padding: 6px 8px; border-radius: 6px; min-height: 34px; box-sizing: border-box;">
+      <span id="tooltip-dot" style="display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;"></span>
+      <span id="tooltip-finishers" style="font-size: 15px; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums;"></span>
+      <span id="tooltip-label" style="font-size: 11px; color: rgba(255,255,255,0.7);"></span>
+      <span id="tooltip-date" style="font-size: 11px; font-weight: 600; color: var(--parkrun-apricot);"></span>
+    </div>
+    <div id="tooltip-link-container" style="font-size: 11px; min-height: 18px; margin-top: 4px;">
+      <a id="tooltip-link" href="#" target="_blank" rel="noopener" style="color: #38bdf8; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; font-weight: 500;"></a>
+    </div>
+  </div>
+
+  <!-- ─── Loading Screen ─── -->
+  <div id="loading-overlay">
+    <div class="loading-card">
+      <div class="loading-icon">🏃‍♀️</div>
+      <h1 class="loading-title">Global Parkrun Tracker</h1>
+      <p class="loading-subtitle">Participation growth over time</p>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <p class="loading-status" id="loading-status">Initializing...</p>
+    </div>
+  </div>
+
+  <!-- ─── Top-Left Panel: Controls + Stats ─── -->
+  <div id="top-left-panel" style="pointer-events: none;">
+
+    <!-- Stats Bar -->
+    <header id="stats-bar" class="glass hidden" style="display: flex; flex-direction: column; gap: 8px; pointer-events: auto;">
+      <div class="title-row" style="display: flex; justify-content: space-between; align-items: center;">
+        <h1 class="viz-title" style="margin: 0; font-size: 15px; font-weight: 700; color: #fff; letter-spacing: 0.5px;">
+          🏃‍♀️ Parkrun Worldwide
+        </h1>
+        <div id="locations-chip" title="Parkrun locations open this week" style="display: flex; align-items: baseline; gap: 5px; font-size: 11px; color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.06); padding: 3px 8px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1);">
+          <span class="chip-icon" aria-hidden="true">📍</span>
+          <span class="chip-label" style="font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: rgba(255,255,255,0.5);">Locations:</span>
+          <span id="stat-established" style="font-size: 12px; font-weight: 700; color: #fb923c; font-variant-numeric: tabular-nums;">0</span>
+        </div>
+      </div>
+      
+      <div class="control-row" style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+        <div class="control-left" style="display: flex; align-items: center; gap: 14px;">
+          <div class="stat" style="min-width: 96px;">
+            <span class="stat-label">📅 DATE</span>
+            <span class="stat-value" id="stat-date" style="display: inline-block; min-width: 96px; font-variant-numeric: tabular-nums; white-space: nowrap;">—</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="playback-btns" style="display: flex; gap: 8px; align-items: center;">
+            <a href="../" class="ctrl-btn home-nav-inline" title="Back to Visualisations" style="text-decoration: none;">🏠</a>
+            <button id="btn-rewind" class="ctrl-btn" title="Restart (Home)">⏮</button>
+            <button id="btn-play" class="ctrl-btn play-btn" title="Play / Pause (Space)">▶</button>
+          </div>
+        </div>
+        <label for="mobile-toggle" class="mobile-toggle-btn" id="btn-settings" style="font-size: 16px; padding: 0; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%;" title="Settings">⚙️</label>
+        <button id="topbar-toggle" class="chart-toggle-btn panel-toggle" type="button" aria-expanded="true" title="Shrink the top bar">▴</button>
+      </div>
+
+      <div class="controls-row scrub-row" style="margin-bottom: 2px;">
+        <input type="range" id="scrubber" class="scrubber" min="0" max="100" value="0" aria-label="Weekly timeline scrubber">
+      </div>
+    </header>
+
+
+    <!-- Growth Line Chart Card (Desktop Left Panel) -->
+    <div id="growth-card" class="glass hidden" style="margin-top: 8px; padding: 10px 12px; pointer-events: auto;">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px;">
+        <span id="growth-card-title" style="font-size: 10px; font-weight: 700; text-transform: uppercase; color: rgba(255,255,255,0.7); letter-spacing: 0.5px;">All-Time Growth</span>
+        <div style="text-align: right;">
+          <span id="growth-card-val" style="font-size: 13px; font-weight: 700; color: #fb923c; font-variant-numeric: tabular-nums;">0</span>
+          <span style="font-size: 10px; color: rgba(255,255,255,0.5);"> finishers</span>
+        </div>
+      </div>
+      <div style="position: relative; width: 100%; height: 110px;">
+        <canvas id="growth-canvas" style="width: 100%; height: 100%; display: block; border-radius: 4px; cursor: crosshair; touch-action: none;"></canvas>
+      </div>
+      <div style="display: flex; justify-content: space-between; font-size: 9px; color: rgba(255,255,255,0.4); margin-top: 4px;">
+        <span class="timeline-start">—</span>
+        <span style="color: rgba(251, 146, 60, 0.75);">Drag line to scrub</span>
+        <span class="timeline-end">—</span>
+      </div>
+    </div>
+
+    <!-- Weekly Participants Line Chart Card (Desktop Left Panel) -->
+    <div id="weekly-chart-card" class="glass hidden" style="margin-top: 8px; padding: 10px 12px; pointer-events: auto;">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px;">
+        <span id="weekly-card-title" style="font-size: 10px; font-weight: 700; text-transform: uppercase; color: rgba(255,255,255,0.7); letter-spacing: 0.5px;">Weekly Participants</span>
+        <div style="text-align: right;">
+          <span id="weekly-card-val" style="font-size: 13px; font-weight: 700; color: #38bdf8; font-variant-numeric: tabular-nums;">0</span>
+          <span style="font-size: 10px; color: rgba(255,255,255,0.5);"> runners</span>
+        </div>
+      </div>
+      <div style="position: relative; width: 100%; height: 110px;">
+        <canvas id="weekly-canvas" style="width: 100%; height: 100%; display: block; border-radius: 4px; cursor: crosshair; touch-action: none;"></canvas>
+      </div>
+      <div style="display: flex; justify-content: space-between; font-size: 9px; color: rgba(255,255,255,0.4); margin-top: 4px;">
+        <span class="timeline-start">—</span>
+        <span style="color: rgba(56, 189, 248, 0.75);">Drag line to scrub</span>
+        <span class="timeline-end">—</span>
+      </div>
+    </div>
+
+    <!-- Settings sheet: one scrollable column on small screens -->
+    <div id="settings-sheet">
+
+    <!-- Playback Controls / Settings Drawer -->
+    <footer id="controls" class="glass hidden" style="pointer-events: auto; margin-top: 8px;">
+      <div class="controls-row" style="display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap;">
+        
+        <!-- Speed Selection -->
+        <div class="speed-ctrl" style="margin: 0; display: flex; align-items: center; gap: 6px;">
+          <span style="font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.65);">SPEED</span>
+          <input type="range" id="speed" min="1" max="20" value="20" step="1" aria-label="Speed slider" style="width: 75px;">
+          <span id="speed-val" style="font-size: 11px; min-width: 24px;">20×</span>
+        </div>
+
+        <!-- Basemap Style Switcher -->
+        <div id="map-style-selector" style="display: flex; gap: 8px; font-size: 11px;">
+          <label style="display: flex; align-items: center; gap: 3px; cursor: pointer;">
+            <input type="radio" name="map-style" value="dark" checked> Dark
+          </label>
+          <label style="display: flex; align-items: center; gap: 3px; cursor: pointer;">
+            <input type="radio" name="map-style" value="streets"> Streets
+          </label>
+          <label style="display: flex; align-items: center; gap: 3px; cursor: pointer;">
+            <input type="radio" name="map-style" value="satellite"> Satellite
+          </label>
+        </div>
+
+      </div>
+    </footer>
+
+    <!-- State Filter Panel -->
+    <div id="filter-panel" class="glass hidden" style="margin-top: 8px; border-radius: 8px; padding: 10px 12px; pointer-events: auto;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+        <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.5px; color: rgba(255,255,255,0.7); text-transform: uppercase;">
+          Filter by Country
+        </div>
+        <div style="display: flex; gap: 4px;">
+          <button id="btn-select-all" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; border-radius: 4px; font-size: 10px; padding: 2px 7px; cursor: pointer;">All</button>
+          <button id="btn-deselect-all" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; border-radius: 4px; font-size: 10px; padding: 2px 7px; cursor: pointer;">None</button>
+        </div>
+      </div>
+      <div id="filter-content" class="filter-grid"></div>
+    </div>
+
+      <!-- Colour legend: collapsed by default, most people can read circle size/colour -->
+      <details id="legend-card" class="glass hidden collapsible">
+        <summary>
+          <span class="section-title">Turnout Scale</span>
+          <span class="section-hint">Circle Area ∝ Runners</span>
+        </summary>
+        <div class="legend-bar"></div>
+        <div class="legend-labels">
+          <span>&lt; 50</span>
+          <span>120</span>
+          <span>220</span>
+          <span>380</span>
+          <span>600+</span>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <!-- ─── Bottom Panel: Line Graphs for Mobile ─── -->
+  <div id="bottom-panel" class="glass hidden" style="pointer-events: auto;">
+    <!-- Header: tabs when expanded, a one-line summary when collapsed -->
+    <div class="chart-header" style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+      <div class="chart-tabs" style="display: flex; gap: 6px; align-items: center;">
+        <button id="tab-btn-growth" class="chart-tab-btn active" type="button" title="View Growth Curve Line Graph">📈 Growth Line</button>
+        <button id="tab-btn-weekly-plot" class="chart-tab-btn" type="button" title="View Weekly Participants Line Graph">🏃 Weekly Line</button>
+      </div>
+      <button id="chart-summary" class="chart-summary" type="button" title="Show the graphs">
+        <span>📈 <b id="summary-growth-val">0</b> finishers</span>
+        <span>🏃 <b id="summary-weekly-val">0</b> this week</span>
+      </button>
+      <button id="chart-toggle" class="chart-toggle-btn panel-toggle" type="button" aria-controls="chart-body" aria-expanded="true" title="Hide the graphs">▾</button>
+    </div>
+
+    <div id="chart-body">
+
+    <!-- View 1: Growth Line Graph View (Default on Mobile) -->
+    <div id="bottom-view-growth" style="display: block;">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px;">
+        <span id="growth-bottom-title" style="font-size: 10px; font-weight: 700; text-transform: uppercase; color: rgba(255,255,255,0.7); letter-spacing: 0.5px;">All-Time Growth</span>
+        <div style="text-align: right;">
+          <span id="growth-bottom-val" style="font-size: 13px; font-weight: 700; color: #fb923c; font-variant-numeric: tabular-nums;">0</span>
+          <span style="font-size: 10px; color: rgba(255,255,255,0.5);"> finishers</span>
+        </div>
+      </div>
+      <div class="chart-canvas-wrap" style="position: relative; width: 100%; height: 110px;">
+        <canvas id="growth-canvas-bottom" style="width: 100%; height: 100%; display: block; border-radius: 4px; cursor: crosshair; touch-action: none;"></canvas>
+      </div>
+      <div style="display: flex; justify-content: space-between; font-size: 9px; color: rgba(255,255,255,0.4); margin-top: 4px;">
+        <span class="timeline-start">—</span>
+        <span style="color: rgba(251, 146, 60, 0.75);">Drag line to scrub</span>
+        <span class="timeline-end">—</span>
+      </div>
+    </div>
+
+    <!-- View 3: Weekly Participants Line Graph View -->
+    <div id="bottom-view-weekly-plot" style="display: none;">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px;">
+        <span id="weekly-bottom-title" style="font-size: 10px; font-weight: 700; text-transform: uppercase; color: rgba(255,255,255,0.7); letter-spacing: 0.5px;">Weekly Participants</span>
+        <div style="text-align: right;">
+          <span id="weekly-bottom-val" style="font-size: 13px; font-weight: 700; color: #38bdf8; font-variant-numeric: tabular-nums;">0</span>
+          <span style="font-size: 10px; color: rgba(255,255,255,0.5);"> runners</span>
+        </div>
+      </div>
+      <div class="chart-canvas-wrap" style="position: relative; width: 100%; height: 110px;">
+        <canvas id="weekly-canvas-bottom" style="width: 100%; height: 100%; display: block; border-radius: 4px; cursor: crosshair; touch-action: none;"></canvas>
+      </div>
+      <div style="display: flex; justify-content: space-between; font-size: 9px; color: rgba(255,255,255,0.4); margin-top: 4px;">
+        <span class="timeline-start">—</span>
+        <span style="color: rgba(56, 189, 248, 0.75);">Drag line to scrub</span>
+        <span class="timeline-end">—</span>
+      </div>
+    </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/maplibre-gl@4/dist/maplibre-gl.js"></script>
+  <script src="https://unpkg.com/deck.gl@9/dist.min.js"></script>
+  <script type="module" src="js/app.js?v=202612141811"></script>
+</body>
+</html>

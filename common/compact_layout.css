@@ -1,0 +1,228 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   Compact (phone) layout for the floating-panel map apps (parkrun, parkrun-global).
+
+   Expects the markup used by parkrun/index.html: #top-left-panel holding
+   #stats-bar (.title-row, .control-row, .control-left, .playback-btns, .stat,
+   #locations-chip, #btn-settings, #topbar-toggle, .scrub-row) and #settings-sheet,
+   plus #bottom-panel (.chart-header, .chart-tabs, #chart-summary, #chart-toggle,
+   #chart-body). body.compact / body.landscape and the --top-h / --bottom-h
+   variables are set by common/js/compact_panels.js.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* Collapsible sections (<details>): a one-line header that expands on tap */
+details.collapsible > summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  min-height: 22px;
+}
+details.collapsible > summary::-webkit-details-marker { display: none; }
+details.collapsible > summary::after {
+  content: '▸';
+  font-size: 11px;
+  color: rgba(255,255,255,0.55);
+  transition: transform 0.15s ease;
+}
+details.collapsible[open] > summary::after { transform: rotate(90deg); }
+details.collapsible[open] > summary { margin-bottom: 2px; }
+.section-title {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 0.5px;
+}
+.section-hint {
+  margin-left: auto;
+  font-size: 9px;
+  color: rgba(255,255,255,0.5);
+}
+#settings-sheet {
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+}
+#settings-sheet > * { pointer-events: auto; }
+#locations-chip .chip-icon { display: none; }
+/* Bottom chart panel: collapsible to a one-line summary */
+.chart-summary {
+  display: none;
+  flex: 1;
+  min-width: 0;
+  gap: 12px;
+  align-items: baseline;
+  background: none;
+  border: none;
+  padding: 0;
+  color: rgba(255,255,255,0.7);
+  font: inherit;
+  font-size: 11px;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.chart-summary b { font-variant-numeric: tabular-nums; }
+.chart-summary span:first-child b { color: #fb923c; }
+.chart-summary span:last-child b { color: #38bdf8; }
+#topbar-toggle { display: none; }
+.chart-toggle-btn {
+  flex-shrink: 0;
+  width: 32px;
+  height: 28px;
+  border-radius: 6px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  font-family: inherit;
+}
+#bottom-panel .chart-header { margin-bottom: 6px; }
+#bottom-panel.collapsed .chart-header { margin-bottom: 0; }
+#bottom-panel.collapsed .chart-tabs,
+#bottom-panel.collapsed #chart-body { display: none !important; }
+#bottom-panel.collapsed .chart-summary { display: flex; }
+
+/* Layout modes (body.compact is set by js/app.js from COMPACT_QUERY in js/map.js):
+   - Desktop/tablet: one left column of cards, no bottom panel.
+   - Compact (narrow OR short screens, i.e. phones in either orientation): a slim
+     top bar, a collapsible chart strip at the bottom and a scrollable settings
+     sheet, so the map gets the space by default.
+   --top-h / --bottom-h are the screen space taken by the top bar and the chart
+   panel, measured by js/app.js. */
+body:not(.compact) #bottom-panel { display: none !important; }
+body.compact #top-left-panel #growth-card,
+body.compact #top-left-panel #weekly-chart-card { display: none !important; }
+body.compact #bottom-panel { display: block !important; }
+
+body.compact #top-left-panel {
+  top: calc(8px + env(safe-area-inset-top));
+  left: calc(8px + env(safe-area-inset-left));
+  right: calc(8px + env(safe-area-inset-right));
+  width: auto;
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+}
+/* Landscape: both panels sit in one left-aligned column of the same width */
+body.compact.landscape { --panel-w: min(380px, calc(100vw - 32px)); }
+body.compact.landscape #top-left-panel { right: auto; width: var(--panel-w); }
+
+/* Top bar: [home rewind play] date [pin count] [gear] / scrubber */
+body.compact #stats-bar {
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+  grid-template-areas: "btns date chip gear tog" "scrub scrub scrub scrub scrub";
+  align-items: center;
+  column-gap: 10px;
+  row-gap: 4px;
+  padding: 6px 10px 4px;
+}
+body.compact #stats-bar .title-row,
+body.compact #stats-bar .control-row,
+body.compact #stats-bar .control-left { display: contents !important; }
+body.compact #stats-bar .viz-title,
+body.compact #stats-bar .stat-divider,
+body.compact #stats-bar .stat-label,
+body.compact #locations-chip .chip-label { display: none !important; }
+body.compact #stats-bar .playback-btns { grid-area: btns; gap: 6px !important; }
+body.compact #stats-bar .stat { grid-area: date; min-width: 0; overflow: hidden; }
+/* Rewind is left out on phones: dragging the timeline to the start does the same */
+body.compact #btn-rewind { display: none !important; }
+body.compact #stat-date { font-size: 15px; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+body.compact #locations-chip { grid-area: chip; padding: 2px 7px !important; }
+body.compact #locations-chip .chip-icon { display: inline; font-size: 10px; }
+body.compact #btn-settings { grid-area: gear; }
+body.compact #topbar-toggle { display: block; grid-area: tog; width: 30px; height: 34px; }
+/* Shrunk top bar: just play, the date and the expand button */
+body.compact #stats-bar.collapsed {
+  grid-template-columns: auto auto auto;
+  grid-template-areas: "btns date tog";
+  width: max-content;
+  align-self: flex-start;
+  padding: 4px 6px 4px 6px;
+}
+body.compact #stats-bar.collapsed .home-nav-inline,
+body.compact #stats-bar.collapsed #locations-chip,
+body.compact #stats-bar.collapsed #btn-settings,
+body.compact #stats-bar.collapsed .scrub-row { display: none !important; }
+body.compact #stats-bar .scrub-row { grid-area: scrub; margin: 0 !important; }
+body.compact #stats-bar .ctrl-btn,
+body.compact #btn-settings { width: 34px !important; height: 34px !important; }
+
+/* Settings sheet: one scrollable column between the top bar and the charts */
+body.compact #mobile-toggle:not(:checked) ~ #top-left-panel #settings-sheet { display: none; }
+body.compact #settings-sheet {
+  margin-top: 8px;
+  gap: 8px;
+  max-height: calc(100vh - var(--top-h, 80px) - var(--bottom-h, 60px) - 8px);
+  max-height: calc(100dvh - var(--top-h, 80px) - var(--bottom-h, 60px) - 8px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  pointer-events: auto;
+  scrollbar-width: none;
+  border-radius: 10px;
+}
+body.compact #settings-sheet::-webkit-scrollbar { display: none; }
+body.compact #settings-sheet > * { margin-top: 0 !important; flex-shrink: 0; }
+/* While the sheet is open the gear becomes a close button */
+body.compact #mobile-toggle:checked ~ #top-left-panel #btn-settings {
+  font-size: 0 !important;
+  background: rgba(249, 115, 22, 0.25);
+}
+body.compact #mobile-toggle:checked ~ #top-left-panel #btn-settings::after {
+  content: '✕';
+  font-size: 15px;
+  color: #fff;
+}
+/* No scroll-inside-scroll on touch screens: the sheet scrolls, not the list */
+body.compact #filter-content.filter-grid { max-height: none; overflow: visible; }
+
+/* Chart panel: full width at the bottom, a slim strip when collapsed */
+body.compact #bottom-panel {
+  left: calc(8px + env(safe-area-inset-left));
+  right: calc(8px + env(safe-area-inset-right));
+  bottom: calc(8px + env(safe-area-inset-bottom));
+  width: auto !important;
+  max-width: 600px !important;
+  margin: 0 auto;
+  transform: none;
+  padding: 8px 10px !important;
+  border-radius: 10px;
+}
+body.compact.landscape #bottom-panel {
+  right: auto;
+  width: var(--panel-w) !important;
+  margin: 0;
+  box-sizing: border-box;
+}
+/* Collapsed panels shrink to their content, keeping the shared left edge */
+body.compact.landscape #bottom-panel.collapsed { width: max-content !important; max-width: var(--panel-w) !important; }
+body.compact.landscape .chart-canvas-wrap { height: 84px !important; }
+/* Landscape height is scarce: the axis already shows the years */
+body.compact.landscape #chart-body [id^="bottom-view"] > div:last-child { display: none !important; }
+body.compact.landscape #chart-body [id^="bottom-view"] > div:first-child { margin-bottom: 2px !important; }
+body.compact #bottom-panel .chart-header {
+  flex-direction: row !important;
+  align-items: center !important;
+}
+/* Very narrow phones (iPhone SE 1st gen, 320px): no room for the location count */
+@media (max-width: 360px) {
+  body.compact #locations-chip { display: none !important; }
+  body.compact #stats-bar { column-gap: 6px; padding: 6px 8px 4px; }
+  body.compact #stat-date { font-size: 14px; }
+  body.compact .chart-summary { gap: 8px; font-size: 10px; }
+}
+body.compact .year-watermark-container {
+  top: var(--top-h, 80px);
+  bottom: var(--bottom-h, 60px);
+}
+body.compact .bar-label { width: 82px !important; font-size: 10px !important; }
+body.compact .bar-value { width: 95px !important; font-size: 9px !important; }

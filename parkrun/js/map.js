@@ -1,3 +1,4 @@
+import { MapFramer } from '../../common/js/map_framing.js';
 const maplibregl = globalThis.maplibregl;
 const MapboxOverlay = globalThis.deck.MapboxOverlay || globalThis.deck.MapLibreOverlay;
 const ScatterplotLayer = globalThis.deck.ScatterplotLayer;
@@ -73,7 +74,8 @@ export class ParkrunMap {
       style: MAP_STYLES.dark,
       center: [initialView.longitude, initialView.latitude],
       zoom: initialView.zoom,
-      minZoom: 2,
+      // Low enough for a phone to fit all of Australia between the panels.
+      minZoom: 0,
       maxZoom: 18,
       pitchWithRotate: false,
       dragRotate: false,
@@ -126,7 +128,27 @@ export class ParkrunMap {
     }
     window.addEventListener('resize', () => {
       this.map.resize();
+      // Keep every venue in view on rotation / resize until the user moves the map.
+      this.refit();
     });
+    // Frames the venues in the part of the map the panels leave visible
+    // (common/js/map_framing.js, shared with parkrun-global).
+    this.framer = new MapFramer(this.map, {
+      getEvents: () => this.data.metadata.events,
+      maxZoom: 5,
+    });
+  }
+
+  // Re-frame after the screen or the panels change size, unless the user has
+  // moved the map themselves (then their view is kept).
+  refit() {
+    if (this.data && !this.framer.userMoved) this.fitToEvents();
+  }
+
+  // Frame all venues in the unobstructed part of the screen.
+  fitToEvents() {
+    this.framer.fit();
+    this.fitMode = this.framer.mode;
   }
 
   setStyle(styleKey) {

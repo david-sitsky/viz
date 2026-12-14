@@ -1,0 +1,23 @@
+[
+  { "slug": "australia",    "code": 3,  "name": "Australia",      "short": "AUS", "domain": "www.parkrun.com.au", "timezone": "Australia/Sydney",    "status": "active" },
+  { "slug": "austria",      "code": 4,  "name": "Austria",        "short": "AUT", "domain": "www.parkrun.co.at",  "timezone": "Europe/Vienna",       "status": "active" },
+  { "slug": "canada",       "code": 14, "name": "Canada",         "short": "CAN", "domain": "www.parkrun.ca",     "timezone": "America/Toronto",     "status": "active" },
+  { "slug": "denmark",      "code": 23, "name": "Denmark",        "short": "DEN", "domain": "www.parkrun.dk",     "timezone": "Europe/Copenhagen",   "status": "active" },
+  { "slug": "finland",      "code": 30, "name": "Finland",        "short": "FIN", "domain": "www.parkrun.fi",     "timezone": "Europe/Helsinki",     "status": "active" },
+  { "slug": "france",       "code": 31, "name": "France",         "short": "FRA", "domain": "www.parkrun.fr",     "timezone": "Europe/Paris",        "status": "closed" },
+  { "slug": "germany",      "code": 32, "name": "Germany",        "short": "GER", "domain": "www.parkrun.com.de", "timezone": "Europe/Berlin",       "status": "active" },
+  { "slug": "ireland",      "code": 42, "name": "Ireland",        "short": "IRL", "domain": "www.parkrun.ie",     "timezone": "Europe/Dublin",       "status": "active" },
+  { "slug": "italy",        "code": 44, "name": "Italy",          "short": "ITA", "domain": "www.parkrun.it",     "timezone": "Europe/Rome",         "status": "active" },
+  { "slug": "japan",        "code": 46, "name": "Japan",          "short": "JPN", "domain": "www.parkrun.jp",     "timezone": "Asia/Tokyo",          "status": "active" },
+  { "slug": "lithuania",    "code": 54, "name": "Lithuania",      "short": "LTU", "domain": "www.parkrun.lt",     "timezone": "Europe/Vilnius",      "status": "active" },
+  { "slug": "malaysia",     "code": 57, "name": "Malaysia",       "short": "MAS", "domain": "www.parkrun.my",     "timezone": "Asia/Kuala_Lumpur",   "status": "active" },
+  { "slug": "netherlands",  "code": 64, "name": "Netherlands",    "short": "NED", "domain": "www.parkrun.co.nl",  "timezone": "Europe/Amsterdam",    "status": "active" },
+  { "slug": "newzealand",   "code": 65, "name": "New Zealand",    "short": "NZL", "domain": "www.parkrun.co.nz",  "timezone": "Pacific/Auckland",    "status": "active" },
+  { "slug": "norway",       "code": 67, "name": "Norway",         "short": "NOR", "domain": "www.parkrun.no",     "timezone": "Europe/Oslo",         "status": "active" },
+  { "slug": "poland",       "code": 74, "name": "Poland",         "short": "POL", "domain": "www.parkrun.pl",     "timezone": "Europe/Warsaw",       "status": "active" },
+  { "slug": "singapore",    "code": 82, "name": "Singapore",      "short": "SGP", "domain": "www.parkrun.sg",     "timezone": "Asia/Singapore",      "status": "active" },
+  { "slug": "southafrica",  "code": 85, "name": "South Africa",   "short": "RSA", "domain": "www.parkrun.co.za",  "timezone": "Africa/Johannesburg", "status": "active" },
+  { "slug": "sweden",       "code": 88, "name": "Sweden",         "short": "SWE", "domain": "www.parkrun.se",     "timezone": "Europe/Stockholm",    "status": "active" },
+  { "slug": "uk",           "code": 97, "name": "United Kingdom", "short": "UK",  "domain": "www.parkrun.org.uk", "timezone": "Europe/London",       "status": "active" },
+  { "slug": "usa",          "code": 98, "name": "United States",  "short": "USA", "domain": "www.parkrun.us",     "timezone": "America/New_York",    "status": "active" }
+]

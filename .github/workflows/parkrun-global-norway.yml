@@ -1,0 +1,18 @@
+name: parkrun Global - Norway
+
+# Weekly parkrun-global data update for Norway.
+# All steps live in parkrun-global-update-country.yml.
+
+on:
+  schedule:
+    - cron: '0 8 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    uses: ./.github/workflows/parkrun-global-update-country.yml
+    with:
+      country: norway

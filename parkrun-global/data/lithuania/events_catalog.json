@@ -1,0 +1,57 @@
+[
+  {
+    "id": 3549,
+    "eventname": "vingis",
+    "longName": "parkrun Vingis",
+    "shortName": "Vingis",
+    "location": "Vingis",
+    "seriesid": 1,
+    "lon": 25.245432,
+    "lat": 54.682498,
+    "status": "active"
+  },
+  {
+    "id": 3785,
+    "eventname": "kulturosirpoilsioparkas",
+    "longName": "parkrun Kultūros Ir Poilsio Parkas",
+    "shortName": "Kultūros Ir Poilsio Parkas",
+    "location": "Kultūros Ir Poilsio Parkas",
+    "seriesid": 1,
+    "lon": 24.32339,
+    "lat": 55.737389,
+    "status": "active"
+  },
+  {
+    "id": 3794,
+    "eventname": "danesdviraciutakas",
+    "longName": "parkrun Danės dviračių takas",
+    "shortName": "Danės dviračių takas",
+    "location": "Danės dviračių takas",
+    "seriesid": 1,
+    "lon": 21.162167,
+    "lat": 55.726773,
+    "status": "active"
+  },
+  {
+    "id": 3866,
+    "eventname": "didziojidailide",
+    "longName": "parkrun Didžioji Dailidė",
+    "shortName": "Didžioji Dailidė",
+    "location": "Didžioji Dailidė",
+    "seriesid": 1,
+    "lon": 24.071127,
+    "lat": 54.387397,
+    "status": "active"
+  },
+  {
+    "id": 3919,
+    "eventname": "dainai",
+    "longName": "parkrun Dainai",
+    "shortName": "Dainai",
+    "location": "Dainai",
+    "seriesid": 1,
+    "lon": 23.275153,
+    "lat": 55.917825,
+    "status": "active"
+  }
+]

@@ -1,0 +1,112 @@
+[
+  {
+    "id": 1753,
+    "eventname": "tampere",
+    "longName": "Tampere parkrun",
+    "shortName": "Tampere",
+    "location": "Ratinanniemi",
+    "seriesid": 1,
+    "lon": 23.759243,
+    "lat": 61.492554,
+    "status": "active"
+  },
+  {
+    "id": 2130,
+    "eventname": "tokoinranta",
+    "longName": "Tokoinranta parkrun",
+    "shortName": "Tokoinranta",
+    "location": "Tokoinranta",
+    "seriesid": 1,
+    "lon": 24.946594,
+    "lat": 60.180235,
+    "status": "active"
+  },
+  {
+    "id": 2150,
+    "eventname": "vaaksynkanava",
+    "longName": "Vääksyn kanava parkrun",
+    "shortName": "Vääksyn kanava",
+    "location": "Vääksyn kanava",
+    "seriesid": 1,
+    "lon": 25.538652,
+    "lat": 61.177524,
+    "status": "active"
+  },
+  {
+    "id": 2889,
+    "eventname": "pokkinen",
+    "longName": "Pokkinen parkrun",
+    "shortName": "Pokkinen",
+    "location": "Pokkinen",
+    "seriesid": 1,
+    "lon": 25.4689,
+    "lat": 65.015719,
+    "status": "active"
+  },
+  {
+    "id": 2917,
+    "eventname": "puolarmaari",
+    "longName": "Puolarmaari parkrun",
+    "shortName": "Puolarmaari",
+    "location": "Espoon keskuspuisto, Puolarmaari 12",
+    "seriesid": 1,
+    "lon": 24.697029,
+    "lat": 60.177056,
+    "status": "active"
+  },
+  {
+    "id": 3117,
+    "eventname": "lahdensatama",
+    "longName": "Lahden satama parkrun",
+    "shortName": "Lahden satama",
+    "location": "Lahden satama",
+    "seriesid": 1,
+    "lon": 25.645077,
+    "lat": 60.991561,
+    "status": "active"
+  },
+  {
+    "id": 3295,
+    "eventname": "mattilanniemi",
+    "longName": "Mattilanniemi parkrun",
+    "shortName": "Mattilanniemi",
+    "location": "Ravintola Piato, Mattilanniemi 2",
+    "seriesid": 1,
+    "lon": 25.732898,
+    "lat": 62.229396,
+    "status": "active"
+  },
+  {
+    "id": 3665,
+    "eventname": "urheilupuisto",
+    "longName": "Urheilupuisto parkrun",
+    "shortName": "Urheilupuisto",
+    "location": "Urheilupuisto",
+    "seriesid": 1,
+    "lon": 22.259078,
+    "lat": 60.442292,
+    "status": "active"
+  },
+  {
+    "id": 3741,
+    "eventname": "porinmetsa",
+    "longName": "Porin metsä parkrun",
+    "shortName": "Porin metsä",
+    "location": "Porin metsä",
+    "seriesid": 1,
+    "lon": 21.773003,
+    "lat": 61.47482,
+    "status": "active"
+  },
+  {
+    "id": 3976,
+    "eventname": "valkeinen",
+    "longName": "Valkeinen parkrun",
+    "shortName": "Valkeinen",
+    "location": "Valkeinen",
+    "seriesid": 1,
+    "lon": 27.663325,
+    "lat": 62.891779,
+    "status": "active"
+  }
+]

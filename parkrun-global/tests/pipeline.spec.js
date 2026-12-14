@@ -1,0 +1,216 @@
+// Unit tests for the parkrun-global data pipeline helpers (no browser needed).
+const { test, expect } = require('@playwright/test');
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+
+// Point the pipeline at a throwaway data directory before loading it.
+const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'parkrun-global-test-'));
+process.env.PARKRUN_GLOBAL_DATA_DIR = TMP;
+const lib = require('../scripts/lib/common');
+const REPO = path.resolve(__dirname, '../..');
+
+test.afterAll(() => {
+  fs.rmSync(TMP, { recursive: true, force: true });
+});
+
+function feature(id, eventname, countrycode, seriesid = 1, extra = {}) {
+  return {
+    id,
+    type: 'Feature',
+    geometry: { type: 'Point', coordinates: [10 + id / 100, 50 + id / 100] },
+    properties: {
+      eventname,
+      EventLongName: `${eventname} parkrun`,
+      EventShortName: eventname,
+      EventLocation: `${eventname} park`,
+      countrycode,
+      seriesid,
+      ...extra,
+    },
+  };
+}
+
+test.describe('parkrun-global pipeline helpers', () => {
+  test('countries.json is well formed with unique slugs, codes and domains', () => {
+    const countries = lib.loadCountries();
+    expect(countries.length).toBeGreaterThanOrEqual(20);
+    for (const key of ['slug', 'code', 'domain']) {
+      const values = countries.map((c) => c[key]);
+      expect(new Set(values).size, `duplicate ${key}`).toBe(values.length);
+    }
+    for (const c of countries) {
+      expect(c.slug).toMatch(/^[a-z]+$/);
+      expect(c.domain).toMatch(/^www\.parkrun\./);
+      expect(['active', 'closed']).toContain(c.status);
+      // Must be a valid IANA zone, or getLatestSaturday would throw.
+      expect(() => lib.getLatestSaturday(c.timezone)).not.toThrow();
+    }
+  });
+
+  test('every scheduled country workflow refers to a known country slug', () => {
+    const slugs = new Set(lib.loadCountries().map((c) => c.slug));
+    const wfDir = path.resolve(__dirname, '../../.github/workflows');
+    const files = fs.readdirSync(wfDir).filter((f) => /^parkrun-global-.+\.yml$/.test(f) && f !== 'parkrun-global-update-country.yml');
+    expect(files.length).toBeGreaterThan(0);
+    for (const f of files) {
+      const body = fs.readFileSync(path.join(wfDir, f), 'utf-8');
+      const m = body.match(/country:\s*([a-z]+)/);
+      expect(m, `${f} has no country input`).not.toBeNull();
+      expect(slugs.has(m[1]), `${f} uses unknown country ${m[1]}`).toBe(true);
+      expect(f).toBe(`parkrun-global-${m[1]}.yml`);
+    }
+  });
+
+  test('DD/MM/YYYY dates from every country site are converted to ISO', () => {
+    expect(lib.parseDateDDMMYYYY('12/12/2026')).toBe('2026-12-12');
+    expect(lib.parseDateDDMMYYYY('2/10/2004')).toBe('2004-10-02');
+    expect(lib.parseDateDDMMYYYY('2026-01-03')).toBe('2026-01-03');
+  });
+
+  test('latest Saturday is computed in each country\'s own time zone', () => {
+    // 00:00 UTC on Sat 19 Dec 2026: already Saturday afternoon in Auckland,
+    // but still Friday in Los Angeles.
+    const now = new Date('2026-12-19T00:00:00Z');
+    expect(lib.getLatestSaturday('Pacific/Auckland', now)).toBe('2026-12-19');
+    expect(lib.getLatestSaturday('America/Los_Angeles', now)).toBe('2026-12-12');
+    // A Sunday maps back to the previous day.
+    expect(lib.getLatestSaturday('Europe/London', new Date('2026-12-13T12:00:00Z'))).toBe('2026-12-12');
+  });
+
+  test('CSV rows hold only run number, date, finishers and volunteers (no personal data)', () => {
+    expect(lib.CSV_HEADER).toBe('event_number,date,finishers,volunteers\n');
+    const line = lib.rowToCsvLine({
+      event_number: 3, date: '05/01/2019', finishers: 10, volunteers: 2,
+      male_first_finisher: "O'Brien, Pat", male_time: '17:00',
+    });
+    expect(line).toBe('3,2019-01-05,10,2');
+  });
+
+  test('no event CSV in either parkrun app records names or finish times', () => {
+    const dirs = [path.join(REPO, 'parkrun/data/events')];
+    const gdata = path.join(REPO, 'parkrun-global/data');
+    for (const c of fs.readdirSync(gdata)) {
+      const d = path.join(gdata, c, 'events');
+      if (fs.existsSync(d)) dirs.push(d);
+    }
+    // Collect problems and assert once: ~500k lines is far too many for per-line expect().
+    const row = /^\d+,\d{4}-\d{2}-\d{2},\d+,\d+$/;
+    const bad = [];
+    let files = 0;
+    for (const d of dirs) {
+      for (const f of fs.readdirSync(d).filter((x) => x.endsWith('.csv'))) {
+        const lines = fs.readFileSync(path.join(d, f), 'utf-8').split('\n').filter(Boolean);
+        if (lines[0] !== 'event_number,date,finishers,volunteers') bad.push(`${d}/${f}: header ${lines[0]}`);
+        for (const l of lines.slice(1)) if (!row.test(l)) bad.push(`${d}/${f}: ${l.slice(0, 40)}`);
+        files++;
+      }
+    }
+    expect(bad.slice(0, 10)).toEqual([]);
+    expect(files).toBeGreaterThan(500);
+  });
+
+  test('mergeLiveEvents adds, renames, closes and reopens events by parkrun id', () => {
+    const country = { slug: 'testland', code: 999, name: 'Testland' };
+    const { eventsDir } = lib.countryPaths(country.slug);
+    const quiet = () => {};
+
+    // Week 1: two Saturday events, plus a junior event and another country's event.
+    let master = { events: { features: [
+      feature(1, 'alpha', 999),
+      feature(2, 'bravo', 999),
+      feature(3, 'alpha-juniors', 999, 2),
+      feature(4, 'elsewhere', 111),
+    ] } };
+    let res = lib.mergeLiveEvents(country, [], master, quiet);
+    expect(res.added).toBe(2);
+    expect(res.catalog.map((e) => e.eventname).sort()).toEqual(['alpha', 'bravo']);
+    expect(fs.readFileSync(path.join(eventsDir, 'alpha.csv'), 'utf-8')).toBe(lib.CSV_HEADER);
+
+    // Give bravo some history, then drop it from the feed: it must be marked closed
+    // with closedDate taken from its last run.
+    fs.appendFileSync(path.join(eventsDir, 'bravo.csv'), '1,2026-11-28,50,5,,,,\n2,2026-12-05,60,6,,,,\n');
+    master = { events: { features: [feature(1, 'alpha', 999)] } };
+    res = lib.mergeLiveEvents(country, res.catalog, master, quiet);
+    const bravo = res.catalog.find((e) => e.id === 2);
+    expect(res.closed).toBe(1);
+    expect(bravo.status).toBe('closed');
+    expect(bravo.closedDate).toBe('2026-12-05');
+
+    // Rename alpha (same id, new URL slug): history file follows the new name.
+    fs.appendFileSync(path.join(eventsDir, 'alpha.csv'), '1,2026-12-05,70,7,,,,\n');
+    master = { events: { features: [feature(1, 'alphapark', 999), feature(2, 'bravo', 999)] } };
+    res = lib.mergeLiveEvents(country, res.catalog, master, quiet);
+    expect(res.renamed).toBe(1);
+    expect(res.reopened).toBe(1);
+    expect(fs.existsSync(path.join(eventsDir, 'alpha.csv'))).toBe(false);
+    expect(fs.readFileSync(path.join(eventsDir, 'alphapark.csv'), 'utf-8')).toContain('2026-12-05,70');
+    const reopened = res.catalog.find((e) => e.id === 2);
+    expect(reopened.status).toBe('active');
+    expect(reopened.closedDate).toBeUndefined();
+  });
+
+  test('run dates are accepted as ISO or DD/MM/YYYY, and impossible dates are rejected', () => {
+    // parkrun.us shows "28/11/2026" like every other site; rows also carry data-date.
+    expect(lib.normalizeRunDate('28/11/2026')).toBe('2026-11-28');
+    expect(lib.normalizeRunDate('2026-11-28')).toBe('2026-11-28');
+    expect(lib.normalizeRunDate(' 2/10/2004 ')).toBe('2004-10-02');
+    // A US-style MM/DD date would be month 28: rejected rather than silently swapped.
+    expect(lib.normalizeRunDate('11/28/2026')).toBe('');
+    expect(lib.normalizeRunDate('31/02/2026')).toBe('');
+    expect(lib.normalizeRunDate('')).toBe('');
+    expect(lib.normalizeRunDate(undefined)).toBe('');
+    expect(lib.rowToCsvLine({ event_number: 1, date: '2026-11-28', finishers: 3, volunteers: 1 }))
+      .toBe('1,2026-11-28,3,1');
+  });
+
+  test('request scheduler slows down after WAF blocks and recovers after successes', async () => {
+    let t = 0;
+    const s = lib.createRequestScheduler(1000, { now: () => t, sleepFn: async (ms) => { t += ms; }, jitterMs: 0 });
+    await s.waitForSlot();
+    await s.waitForSlot();
+    expect(t).toBe(1000); // second request waits one interval
+
+    expect(s.onBlocked()).toBe(60000);
+    expect(s.interval).toBe(1500);
+    // Other requests that were in flight report the same block: no escalation.
+    t += 1000;
+    expect(s.onBlocked()).toBe(59000);
+    expect(s.interval).toBe(1500);
+    // Nobody may request during the cooldown.
+    const before = t;
+    await s.waitForSlot();
+    expect(t).toBeGreaterThanOrEqual(before + 59000);
+    // A second block straight after the cooldown doubles it.
+    expect(s.onBlocked()).toBe(120000);
+    expect(s.interval).toBe(2250);
+    t += 120000;
+    // Successes reset the strike count and gradually restore the base rate.
+    for (let i = 0; i < 20; i++) s.onSuccess();
+    expect(s.strikes).toBe(0);
+    expect(s.interval).toBe(2025);
+    for (let i = 0; i < 400; i++) s.onSuccess();
+    expect(s.interval).toBe(1000);
+    expect(s.onBlocked()).toBe(60000);
+    // Bounded at both ends.
+    for (let i = 0; i < 20; i++) { t += 400000; s.onBlocked(); }
+    expect(s.interval).toBe(15000);
+    expect(s.onBlocked()).toBeLessThanOrEqual(300000);
+  });
+
+  test('every active country has a weekly workflow; closed countries have none', () => {
+    const wfDir = path.join(REPO, '.github/workflows');
+    for (const c of lib.loadCountries()) {
+      const exists = fs.existsSync(path.join(wfDir, `parkrun-global-${c.slug}.yml`));
+      expect(exists, c.slug).toBe(c.status === 'active');
+    }
+  });
+
+  test('the four pre-2020 Australian events recovered via Wayback are identical in both apps', () => {
+    for (const name of ['brokenhill', 'doomadgee', 'townofseaside', 'woodford']) {
+      const g = fs.readFileSync(path.join(REPO, 'parkrun-global/data/australia/events', `${name}.csv`), 'utf-8');
+      const a = fs.readFileSync(path.join(REPO, 'parkrun/data/events', `${name}.csv`), 'utf-8');
+      expect(a, name).toBe(g);
+    }
+  });
+});

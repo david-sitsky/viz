@@ -1,6 +1,6 @@
 const { test, expect } = require('@playwright/test');
 
-const PAGES = ['/', '/energy/index.html', '/bogong/index.html', '/frogid/index.html', '/christmas-beetle/index.html', '/parkrun/index.html'];
+const PAGES = ['/', '/energy/index.html', '/bogong/index.html', '/frogid/index.html', '/christmas-beetle/index.html', '/parkrun/index.html', '/parkrun-global/index.html'];
 
 test.describe('Smoke Tests - No 404s', () => {
   for (const p of PAGES) {
@@ -19,6 +19,7 @@ test.describe('Smoke Tests - No 404s', () => {
         window.localStorage.setItem('hasSeenBogongTour', 'true');
         window.localStorage.setItem('hasSeenBeetleTour', 'true');
         window.localStorage.setItem('hasSeenParkrunTour', 'true');
+        window.localStorage.setItem('hasSeenParkrunGlobalTour', 'true');
       });
 
       await page.goto(p, { waitUntil: 'networkidle' });

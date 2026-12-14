@@ -1,0 +1,79 @@
+[
+  {
+    "id": 2857,
+    "eventname": "hellbrunn",
+    "longName": "Hellbrunn parkrun",
+    "shortName": "Hellbrunn",
+    "location": "Schloßpark Hellbrunn, Salzburg",
+    "seriesid": 1,
+    "lon": 13.065462,
+    "lat": 47.761065,
+    "status": "active"
+  },
+  {
+    "id": 2926,
+    "eventname": "donaupark",
+    "longName": "Donaupark parkrun",
+    "shortName": "Donaupark",
+    "location": "Donaupark, Wien",
+    "seriesid": 1,
+    "lon": 16.419671,
+    "lat": 48.240043,
+    "status": "active"
+  },
+  {
+    "id": 3028,
+    "eventname": "donauradweg",
+    "longName": "Donauradweg parkrun",
+    "shortName": "Donauradweg",
+    "location": "Donauradweg, Linz",
+    "seriesid": 1,
+    "lon": 14.293323,
+    "lat": 48.318131,
+    "status": "active"
+  },
+  {
+    "id": 3365,
+    "eventname": "stadtparkgraz",
+    "longName": "Stadtpark parkrun, Graz",
+    "shortName": "Stadtpark, Graz",
+    "location": "",
+    "seriesid": 1,
+    "lon": 15.442919,
+    "lat": 47.075123,
+    "status": "active"
+  },
+  {
+    "id": 3615,
+    "eventname": "europapark",
+    "longName": "Europapark parkrun",
+    "shortName": "Europapark",
+    "location": "Europapark, Klagenfurt am Wörthersee",
+    "seriesid": 1,
+    "lon": 14.256849,
+    "lat": 46.621706,
+    "status": "active"
+  },
+  {
+    "id": 3723,
+    "eventname": "innpromenade",
+    "longName": "Innpromenade parkrun",
+    "shortName": "Innpromenade",
+    "location": "Innpromenade, Innsbruck",
+    "seriesid": 1,
+    "lon": 11.361748,
+    "lat": 47.254719,
+    "status": "active"
+  },
+  {
+    "id": 4036,
+    "eventname": "auerwelsbachpark",
+    "longName": "Auer-Welsbach-Park parkrun",
+    "shortName": "Auer-Welsbach-Park",
+    "location": "Auer-Welsbach-Park",
+    "seriesid": 1,
+    "lon": 16.319424,
+    "lat": 48.189546,
+    "status": "active"
+  }
+]

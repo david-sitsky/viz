@@ -1,0 +1,156 @@
+[
+  {
+    "id": 13,
+    "eventname": "amager",
+    "longName": "Amager Fælled parkrun",
+    "shortName": "Amager Fælled",
+    "location": "Amager Fælled, København",
+    "seriesid": 1,
+    "lon": 12.575108,
+    "lat": 55.653057,
+    "status": "active"
+  },
+  {
+    "id": 146,
+    "eventname": "nibe",
+    "longName": "Nibe parkrun",
+    "shortName": "Nibe",
+    "location": "Nibe, Denmark",
+    "seriesid": 1,
+    "lon": 9.654837,
+    "lat": 56.987144,
+    "status": "active"
+  },
+  {
+    "id": 162,
+    "eventname": "faelledparken",
+    "longName": "Fælledparken parkrun",
+    "shortName": "Fælledparken",
+    "location": "Fælledparken på Østerbro, København",
+    "seriesid": 1,
+    "lon": 12.568917,
+    "lat": 55.701775,
+    "status": "active"
+  },
+  {
+    "id": 169,
+    "eventname": "brabrand",
+    "longName": "Brabrand parkrun",
+    "shortName": "Brabrand",
+    "location": "Hasle Bakker",
+    "seriesid": 1,
+    "lon": 10.141282,
+    "lat": 56.165699,
+    "status": "active"
+  },
+  {
+    "id": 173,
+    "eventname": "esbjerg",
+    "longName": "Esbjerg parkrun",
+    "shortName": "Esbjerg",
+    "location": "Vognsbølparken",
+    "seriesid": 1,
+    "lon": 8.442703,
+    "lat": 55.482349,
+    "status": "active"
+  },
+  {
+    "id": 256,
+    "eventname": "vejen",
+    "longName": "Vejen parkrun",
+    "shortName": "Vejen",
+    "location": "Vejen Idrætscenter",
+    "seriesid": 1,
+    "lon": 9.120852,
+    "lat": 55.474609,
+    "status": "active"
+  },
+  {
+    "id": 292,
+    "eventname": "amagerstrandpark",
+    "longName": "Amager Strandpark parkrun",
+    "shortName": "Amager Strandpark",
+    "location": "Amager Strandpark, København",
+    "seriesid": 1,
+    "lon": 12.635341,
+    "lat": 55.662538,
+    "status": "active"
+  },
+  {
+    "id": 2172,
+    "eventname": "nordrefaelled",
+    "longName": "Nordre Fælled parkrun, Randers",
+    "shortName": "Nordre Fælled, Randers",
+    "location": "Myretuen",
+    "seriesid": 1,
+    "lon": 10.031231,
+    "lat": 56.48583,
+    "status": "active"
+  },
+  {
+    "id": 2881,
+    "eventname": "damhusengen",
+    "longName": "Damhusengen parkrun",
+    "shortName": "Damhusengen",
+    "location": "",
+    "seriesid": 1,
+    "lon": 12.471907,
+    "lat": 55.681924,
+    "status": "active"
+  },
+  {
+    "id": 3551,
+    "eventname": "bygholm",
+    "longName": "Bygholm parkrun",
+    "shortName": "Bygholm",
+    "location": "Bygholm",
+    "seriesid": 1,
+    "lon": 9.826912,
+    "lat": 55.864821,
+    "status": "active"
+  },
+  {
+    "id": 3647,
+    "eventname": "fuglsangso",
+    "longName": "Fuglsang Sø parkrun",
+    "shortName": "Fuglsang Sø",
+    "location": "Fuglsang Sø",
+    "seriesid": 1,
+    "lon": 8.954318,
+    "lat": 56.156235,
+    "status": "active"
+  },
+  {
+    "id": 3833,
+    "eventname": "holbaekfaelled",
+    "longName": "Holbæk Fælled parkrun",
+    "shortName": "Holbæk Fælled",
+    "location": "Holbæk Fælled",
+    "seriesid": 1,
+    "lon": 11.740032,
+    "lat": 55.708668,
+    "status": "active"
+  },
+  {
+    "id": 3905,
+    "eventname": "lyngby",
+    "longName": "Lyngby parkrun",
+    "shortName": "Lyngby",
+    "location": "Lyngby",
+    "seriesid": 1,
+    "lon": 12.49826,
+    "lat": 55.77637,
+    "status": "active"
+  },
+  {
+    "id": 3960,
+    "eventname": "fredericiavold",
+    "longName": "Fredericia Vold parkrun",
+    "shortName": "Fredericia Vold",
+    "location": "Fredericia Vold",
+    "seriesid": 1,
+    "lon": 9.75774,
+    "lat": 55.569412,
+    "status": "active"
+  }
+]

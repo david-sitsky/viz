@@ -32,5 +32,9 @@ parkrun/data/*.bin
 parkrun/data/metadata.json
 !parkrun/data/events/*.csv
 !parkrun/data/raw_events.csv
+parkrun-global/data/*.bin
+parkrun-global/data/metadata.json
+!parkrun-global/data/*/events/*.csv
+!parkrun-global/data/*/raw_events.csv
 */data/species_info.json
 gas-export-tax*

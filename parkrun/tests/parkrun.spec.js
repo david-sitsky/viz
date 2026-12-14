@@ -175,6 +175,8 @@ test.describe('Parkrun Visualisation Tests', () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/parkrun/index.html');
     await expect(page.locator('#loading-overlay')).toHaveCSS('opacity', '0', { timeout: 15000 });
+    // Phones start with the charts collapsed to a one-line summary: open them.
+    await page.locator('#chart-toggle').click();
 
     const bottomPanel = page.locator('#bottom-panel');
     await expect(bottomPanel).toBeVisible();
@@ -695,22 +697,23 @@ test.describe('Parkrun Visualisation Tests', () => {
     expect(Math.abs(centerAfterY - viewport.height / 2)).toBeLessThan(10);
   });
 
-  test('On mobile, Australia map is shifted up and year watermark is centered between top and bottom panels', async ({ page }) => {
+  test('On mobile, every Australian venue is framed between the top bar and chart strip, with the year watermark centred between them', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/parkrun/index.html');
     await expect(page.locator('#loading-overlay')).toHaveCSS('opacity', '0', { timeout: 15000 });
 
-    // 1. Verify Australia map is centered higher to accommodate bottom panel and clear Tasmania
-    const center = await page.evaluate(() => window.app.map.map.getCenter());
-    expect(center.lat).toBeCloseTo(-37.0, 0);
-
-    const ptAlice = await page.evaluate(() => window.app.map.map.project([133.5, -25.5]));
-    expect(ptAlice.y).toBeLessThan(350); // shifted up from raw screen center (422)
-
-    // Verify Tasmania southern tip has ample clearance above the bottom panel
-    const initialBottomPanel = await page.locator('#bottom-panel').boundingBox();
-    const ptTas = await page.evaluate(() => window.app.map.map.project([146.8, -43.64]));
-    expect(initialBottomPanel.y - ptTas.y).toBeGreaterThan(100);
+    // 1. Every venue (Tasmania and the far north included) is drawn in the visible map area.
+    const stats0 = await page.locator('#stats-bar').boundingBox();
+    const bottom0 = await page.locator('#bottom-panel').boundingBox();
+    const outside = await page.evaluate(({ top, bottom }) => {
+      const map = window.app.map.map;
+      return window.app.data.metadata.events
+        .map((ev) => ({ name: ev.eventname, p: map.project([ev.lon, ev.lat]) }))
+        .filter(({ p }) => p.x < 0 || p.x > window.innerWidth || p.y < top || p.y > bottom)
+        .map(({ name }) => name);
+    }, { top: stats0.y + stats0.height, bottom: bottom0.y });
+    expect(outside).toEqual([]);
+    expect(await page.evaluate(() => window.app.map.fitMode)).toBe('all');
 
     // 2. Trigger watermark to 2012
     const scrubber = page.locator('#scrubber');
@@ -841,6 +844,8 @@ test.describe('Parkrun Visualisation Tests', () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/parkrun/index.html');
     await expect(page.locator('#loading-overlay')).toHaveCSS('opacity', '0', { timeout: 15000 });
+    // Phones start with the charts collapsed to a one-line summary: open them.
+    await page.locator('#chart-toggle').click();
 
     const tabGrowth = page.locator('#tab-btn-growth');
     const tabWeeklyPlot = page.locator('#tab-btn-weekly-plot');

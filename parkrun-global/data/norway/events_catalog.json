@@ -1,0 +1,170 @@
+[
+  {
+    "id": 1734,
+    "eventname": "toyen",
+    "longName": "Tøyen parkrun",
+    "shortName": "Tøyen",
+    "location": "Tøyenparken",
+    "seriesid": 1,
+    "lon": 10.77791,
+    "lat": 59.919427,
+    "status": "active"
+  },
+  {
+    "id": 1942,
+    "eventname": "stavanger",
+    "longName": "Stavanger parkrun",
+    "shortName": "Stavanger",
+    "location": "Mosvatnet",
+    "seriesid": 1,
+    "lon": 5.717011,
+    "lat": 58.952586,
+    "status": "active"
+  },
+  {
+    "id": 2158,
+    "eventname": "lovstien",
+    "longName": "Løvstien parkrun, Bergen",
+    "shortName": "Løvstien, Bergen",
+    "location": "Turveien Løvstien",
+    "seriesid": 1,
+    "lon": 5.322763,
+    "lat": 60.376694,
+    "status": "active"
+  },
+  {
+    "id": 2163,
+    "eventname": "festningen",
+    "longName": "Festningen parkrun",
+    "shortName": "Festningen",
+    "location": "Kristiansten Festningen",
+    "seriesid": 1,
+    "lon": 10.410776,
+    "lat": 63.430394,
+    "status": "active"
+  },
+  {
+    "id": 2324,
+    "eventname": "dommesmoen",
+    "longName": "Dømmesmoen parkrun",
+    "shortName": "Dømmesmoen",
+    "location": "Dømmesmoen",
+    "seriesid": 1,
+    "lon": 8.574346,
+    "lat": 58.354828,
+    "status": "closed",
+    "source": "wayback",
+    "lastListed": "2022-02-10",
+    "closedDate": "2022-07-09"
+  },
+  {
+    "id": 2723,
+    "eventname": "nansenparken",
+    "longName": "Nansenparken parkrun",
+    "shortName": "Nansenparken",
+    "location": "Nansenparken",
+    "seriesid": 1,
+    "lon": 10.614464,
+    "lat": 59.89577,
+    "status": "active"
+  },
+  {
+    "id": 3047,
+    "eventname": "ekebergsletta",
+    "longName": "Ekebergsletta parkrun",
+    "shortName": "Ekebergsletta",
+    "location": "Ekebergsletta",
+    "seriesid": 1,
+    "lon": 10.777104,
+    "lat": 59.895921,
+    "status": "active"
+  },
+  {
+    "id": 3084,
+    "eventname": "skienfritidspark",
+    "longName": "Skien Fritidspark parkrun",
+    "shortName": "Skien Fritidspark",
+    "location": "Skien Fritidspark",
+    "seriesid": 1,
+    "lon": 9.596503,
+    "lat": 59.185094,
+    "status": "active"
+  },
+  {
+    "id": 3462,
+    "eventname": "loftsgardsbrua",
+    "longName": "Loftsgardsbrua parkrun",
+    "shortName": "Loftsgardsbrua",
+    "location": "Loftsgardsbrua",
+    "seriesid": 1,
+    "lon": 9.544284,
+    "lat": 61.770948,
+    "status": "active"
+  },
+  {
+    "id": 3505,
+    "eventname": "albygard",
+    "longName": "Alby Gård parkrun",
+    "shortName": "Alby Gård",
+    "location": "Alby Gård",
+    "seriesid": 1,
+    "lon": 10.609747,
+    "lat": 59.42457,
+    "status": "active"
+  },
+  {
+    "id": 3530,
+    "eventname": "ankerskogen",
+    "longName": "Ankerskogen parkrun",
+    "shortName": "Ankerskogen",
+    "location": "Ankerskogen",
+    "seriesid": 1,
+    "lon": 11.068693,
+    "lat": 60.803464,
+    "status": "active"
+  },
+  {
+    "id": 3645,
+    "eventname": "bergerstadion",
+    "longName": "Berger Stadion parkrun",
+    "shortName": "Berger Stadion",
+    "location": "Berger Stadion",
+    "seriesid": 1,
+    "lon": 10.675178,
+    "lat": 59.835099,
+    "status": "active"
+  },
+  {
+    "id": 3678,
+    "eventname": "greveskogen",
+    "longName": "Greveskogen parkrun",
+    "shortName": "Greveskogen",
+    "location": "Greveskogen",
+    "seriesid": 1,
+    "lon": 10.413426,
+    "lat": 59.284998,
+    "status": "active"
+  },
+  {
+    "id": 3867,
+    "eventname": "flomvollen",
+    "longName": "Flomvollen parkrun",
+    "shortName": "Flomvollen",
+    "location": "Flomvollen",
+    "seriesid": 1,
+    "lon": 11.034669,
+    "lat": 59.95398,
+    "status": "active"
+  },
+  {
+    "id": 3967,
+    "eventname": "theisendammen",
+    "longName": "Theisendammen parkrun",
+    "shortName": "Theisendammen",
+    "location": "Theisendammen",
+    "seriesid": 1,
+    "lon": 10.343682,
+    "lat": 63.419314,
+    "status": "active"
+  }
+]

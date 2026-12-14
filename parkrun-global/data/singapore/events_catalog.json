@@ -1,0 +1,68 @@
+[
+  {
+    "id": 915,
+    "eventname": "eastcoastpark",
+    "longName": "East Coast Park parkrun",
+    "shortName": "East Coast Park",
+    "location": "East Coast Park",
+    "seriesid": 1,
+    "lon": 103.893129,
+    "lat": 1.294954,
+    "status": "active"
+  },
+  {
+    "id": 1605,
+    "eventname": "westcoastpark",
+    "longName": "West Coast Park parkrun",
+    "shortName": "West Coast Park",
+    "location": "West Coast Park Park",
+    "seriesid": 1,
+    "lon": 103.762915,
+    "lat": 1.297454,
+    "status": "active"
+  },
+  {
+    "id": 1926,
+    "eventname": "bishan",
+    "longName": "Bishan parkrun",
+    "shortName": "Bishan",
+    "location": "Bishan-Ang Mo Kio Park",
+    "seriesid": 1,
+    "lon": 103.850291,
+    "lat": 1.360729,
+    "status": "active"
+  },
+  {
+    "id": 2564,
+    "eventname": "bedokreservoir",
+    "longName": "Bedok Reservoir parkrun",
+    "shortName": "Bedok Reservoir",
+    "location": "Bedok Reservoir Park",
+    "seriesid": 1,
+    "lon": 103.923257,
+    "lat": 1.33932,
+    "status": "active"
+  },
+  {
+    "id": 3489,
+    "eventname": "bayeastgarden",
+    "longName": "Bay East Garden parkrun",
+    "shortName": "Bay East Garden",
+    "location": "Bay East Garden",
+    "seriesid": 1,
+    "lon": 103.866771,
+    "lat": 1.294155,
+    "status": "active"
+  },
+  {
+    "id": 4015,
+    "eventname": "juronglakegardens",
+    "longName": "Jurong Lake Gardens parkrun",
+    "shortName": "Jurong Lake Gardens",
+    "location": "Jurong Lake Gardens",
+    "seriesid": 1,
+    "lon": 103.723335,
+    "lat": 1.340802,
+    "status": "active"
+  }
+]

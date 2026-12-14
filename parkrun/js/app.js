@@ -1,7 +1,12 @@
 import { loadData } from './parkrun_data.js';
 import { ParkrunMap, getRunnerColor } from './map.js';
-import { GrowthLineChart } from './growth_chart.js';
+import { isCompactLayout } from '../../common/js/map_framing.js';
+import { CompactPanels } from '../../common/js/compact_panels.js';
+import { GrowthLineChart } from '../../common/js/parkrun_growth_chart.js';
 import { makeDraggable } from '../../common/js/draggable.js';
+
+// Australian parkruns restarted from October 2020 (the COVID band ends there).
+const AU_COVID_END = '2020-10-17';
 
 class ParkrunApp {
   constructor() {
@@ -36,6 +41,7 @@ class ParkrunApp {
         'parkrun-v6',
         (phase, pct) => this._updateLoading(phase, pct)
       );
+      this._applyTimelineLabels();
 
       this.map = new ParkrunMap('map-container', this.data, (record, x, y, isPinned) => {
         this._updateTooltip(record, x, y, isPinned);
@@ -43,17 +49,20 @@ class ParkrunApp {
 
       if (this.dom.growthCanvas) {
         this.growthChart = new GrowthLineChart(this.dom.growthCanvas, {
-          onSeek: (w) => this._setWeek(w, true)
+          onSeek: (w) => this._setWeek(w, true),
+          covidEnd: AU_COVID_END,
         });
       }
       if (this.dom.growthCanvasBottom) {
         this.growthChartBottom = new GrowthLineChart(this.dom.growthCanvasBottom, {
-          onSeek: (w) => this._setWeek(w, true)
+          onSeek: (w) => this._setWeek(w, true),
+          covidEnd: AU_COVID_END,
         });
       }
 
       const weeklyPlotOptions = {
         onSeek: (w) => this._setWeek(w, true),
+        covidEnd: AU_COVID_END,
         lineColors: ['#06b6d4', '#22d3ee', '#38bdf8'],
         areaColorStops: [
           { stop: 0, color: 'rgba(6, 182, 212, 0.32)' },
@@ -74,6 +83,7 @@ class ParkrunApp {
       this._recomputePeaks();
       this._setupControls();
       this._setupBottomPanelTabs();
+      this._setupCompactLayout();
       this._setupStateFilter();
       this._setupMapStyleSwitcher();
       this._setupKeyboard();
@@ -92,6 +102,10 @@ class ParkrunApp {
       }
 
       this._setWeek(0);
+
+      // Panels are visible now, so their size is known: frame every venue around them.
+      this.panels.measure();
+      if (this.map) this.map.fitToEvents();
 
     } catch (err) {
       console.error('Initialization failed:', err);
@@ -157,6 +171,8 @@ class ParkrunApp {
       bottomViewGrowth:       $('bottom-view-growth'),
       bottomViewWeeklyPlot:   $('bottom-view-weekly-plot'),
       growthBottomVal:        $('growth-bottom-val'),
+      summaryGrowthVal:       $('summary-growth-val'),
+      summaryWeeklyVal:       $('summary-weekly-val'),
       growthCanvasBottom:     $('growth-canvas-bottom'),
       weeklyBottomVal:        $('weekly-bottom-val'),
       weeklyCanvasBottom:     $('weekly-canvas-bottom'),
@@ -254,6 +270,33 @@ class ParkrunApp {
 
     this.dom.tabBtnGrowth.addEventListener('click', () => setTab(this.dom.tabBtnGrowth));
     this.dom.tabBtnWeeklyPlot.addEventListener('click', () => setTab(this.dom.tabBtnWeeklyPlot));
+  }
+
+  // Phones (narrow or short screens) get the compact layout: see
+  // common/js/compact_panels.js and common/compact_layout.css.
+  _setupCompactLayout() {
+    this.panels = new CompactPanels({
+      storageKey: 'parkrunAu',
+      onChartsShown: () => {
+        if (this.growthChartBottom) this.growthChartBottom.render();
+        if (this.weeklyChartBottom) this.weeklyChartBottom.render();
+      },
+      onResize: () => { if (this.map) this.map.refit(); },
+      isBusy: () => !!this.tourDriver?.isActive?.(),
+    });
+  }
+
+  // Chart footers show the data's real first/last month instead of fixed text.
+  _applyTimelineLabels() {
+    const fmt = (iso) => {
+      if (!iso) return '';
+      const [y, m] = iso.split('-');
+      return new Date(+y, +m - 1, 1).toLocaleDateString('en-AU', { month: 'short', year: 'numeric' });
+    };
+    const start = fmt(this.data.metadata.startDate);
+    const end = fmt(this.data.metadata.endDate);
+    document.querySelectorAll('.timeline-start').forEach(el => { el.textContent = start; });
+    document.querySelectorAll('.timeline-end').forEach(el => { el.textContent = end; });
   }
 
   _updateChartSubLabel() {
@@ -629,12 +672,18 @@ class ParkrunApp {
       if (this.dom.growthBottomVal) {
         this.dom.growthBottomVal.textContent = cumulative.toLocaleString();
       }
+      if (this.dom.summaryGrowthVal) {
+        this.dom.summaryGrowthVal.textContent = cumulative.toLocaleString();
+      }
 
       if (this.dom.weeklyCardVal) {
         this.dom.weeklyCardVal.textContent = finishers.toLocaleString();
       }
       if (this.dom.weeklyBottomVal) {
         this.dom.weeklyBottomVal.textContent = finishers.toLocaleString();
+      }
+      if (this.dom.summaryWeeklyVal) {
+        this.dom.summaryWeeklyVal.textContent = finishers.toLocaleString();
       }
 
       this._updateChartSubLabel();
@@ -870,11 +919,12 @@ class ParkrunApp {
       this.tourDriver.destroy();
     }
 
-    const isMobile = window.innerWidth <= 640;
+    const isMobile = isCompactLayout();
 
     const steps = [
       {
-        element: '.viz-title',
+        // The title is hidden in the compact layout: centre the welcome there.
+        element: isMobile ? undefined : '.viz-title',
         popover: {
           title: 'Welcome',
           description: 'This interactive map animates weekly Parkrun events across Australia, tracking runner participation and venue growth from 2011 to today.',
@@ -919,7 +969,7 @@ class ParkrunApp {
         element: '#bottom-panel',
         popover: {
           title: 'Interactive Graphs',
-          description: 'Switch between the [ 📈 Growth Line ] of all-time finishes and the [ 🏃 Weekly Line ] turnout history. Tap or drag along the line graphs to scrub through the timeline.',
+          description: 'The bar at the bottom shows all-time finishers and this week\'s runners. Tap it to open the [ 📈 Growth Line ] and [ 🏃 Weekly Line ] graphs, then tap or drag along a line to scrub through the timeline. Tap ▾ to hide them again.',
           side: 'top',
           align: 'center'
         }
