@@ -166,5 +166,16 @@
     "lon": 10.343682,
     "lat": 63.419314,
     "status": "active"
+  },
+  {
+    "id": 4068,
+    "eventname": "vik",
+    "longName": "Vik parkrun",
+    "shortName": "Vik",
+    "location": "Vik",
+    "seriesid": 1,
+    "lon": 6.575042,
+    "lat": 61.080202,
+    "status": "active"
   }
 ]

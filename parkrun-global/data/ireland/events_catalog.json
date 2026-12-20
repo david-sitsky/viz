@@ -1093,7 +1093,8 @@
     "seriesid": 1,
     "lon": -7.873244,
     "lat": 51.950567,
-    "status": "active"
+    "status": "closed",
+    "closedDate": "2026-08-15"
   },
   {
     "id": 2769,

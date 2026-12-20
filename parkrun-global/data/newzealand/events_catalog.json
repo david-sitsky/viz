@@ -900,5 +900,16 @@
     "lon": 172.496974,
     "lat": -43.650893,
     "status": "active"
+  },
+  {
+    "id": 4065,
+    "eventname": "hokitikariver",
+    "longName": "Hokitika River parkrun",
+    "shortName": "Hokitika River",
+    "location": "Hokitika River",
+    "seriesid": 1,
+    "lon": 170.960419,
+    "lat": -42.719698,
+    "status": "active"
   }
 ]
