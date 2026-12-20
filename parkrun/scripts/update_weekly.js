@@ -7,6 +7,7 @@ const { execFileSync } = require('child_process');
 const { createWafGuard, WAF_BLOCKED_EXIT_CODE } = require('../../common/scripts/waf_guard');
 const { createRequestCounter } = require('../../common/scripts/request_counter');
 const { allowOnlyResultsPage } = require('../../common/scripts/page_filter');
+const { readResultsRows } = require('../../common/scripts/results_rows');
 require('../../common/scripts/log_time').timestampConsole(); // [HH:MM:SS] on every line
 
 const DATA_DIR = path.resolve(__dirname, '../data');
@@ -441,37 +442,22 @@ async function scrapeNewEvents(
         );
       }
 
-      const rows = await page.$$eval(
-        'table.Results-table tbody tr',
-        (trs) => {
-          return trs.map((tr) =>
-            // Only run number, date, finishers and volunteers: no personal data.
-            Array.from(tr.querySelectorAll('td')).slice(0, 4).map(
-              (td) => td.innerText.trim()
-            )
-          );
-        }
-      );
-
       const newRows = [];
 
-      for (const cells of rows) {
-        if (!cells || cells.length < 3) continue;
+      // Run number, date, finishers and volunteers only, read from the row's
+      // attributes rather than its visible text: no CSS dependence, no names.
+      for (const r of await readResultsRows(page)) {
+        if (r.eventNumber <= lastRecordedEventNum) break;
 
-        const eventNum = parseInt(cells[0], 10);
-
-        if (
-          isNaN(eventNum) ||
-          eventNum <= lastRecordedEventNum
-        ) {
-          break;
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(r.date)) {
+          throw new Error(`Unrecognised date "${r.date}" in run #${r.eventNumber}`);
         }
 
         newRows.push({
-          event_number: eventNum,
-          date: cells[1],
-          finishers: parseInt(cells[2], 10) || 0,
-          volunteers: parseInt(cells[3], 10) || 0,
+          event_number: r.eventNumber,
+          date: r.date,
+          finishers: r.finishers,
+          volunteers: r.volunteers,
         });
       }
 

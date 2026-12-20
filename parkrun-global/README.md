@@ -76,6 +76,10 @@ not just pages, so scripts or data calls a page makes to the same host use up th
 this showed every page also loaded a frame from www.parkrun.com, which is behind the same
 load balancer, so pages now load only themselves and their stylesheets
 (`common/scripts/page_filter.js`): one request per event against the limit.
+Numbers are read from each results row's `data-finishers` / `data-volunteers` attributes
+(`common/scripts/results_rows.js`), not from the visible cells, which hold each number twice
+and rely on CSS to hide one copy. To re-fetch a few events (e.g. after deleting bad rows),
+pass `--events a,b` to `update_country.js`.
 
 It updates Parkrun Australia, copies those results into this app's `data/australia/`
 (the CSVs are identical, so the same pages aren't fetched twice), then each other active

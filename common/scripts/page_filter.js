@@ -3,13 +3,14 @@
 // Shared by parkrun/scripts/update_weekly.js and
 // parkrun-global/scripts/update_country.js.
 //
-// The results table is in the page's HTML. Stylesheets are still needed: each
-// number cell holds the value twice and CSS hides one copy, so without CSS
-// innerText reads "7575" instead of 75 (the old extension-based filter meant to
-// block CSS, but parkrun's stylesheet URLs carry a ?v= suffix, so they always
-// loaded). Stylesheets come from static.parkrun.com and fonts.googleapis.com, not
-// the rate-limited load balancer. Measured with --count-requests (Dec 2026),
-// each results page otherwise also loaded:
+// The results table, with each row's numbers as attributes, is in the page's
+// HTML, which common/scripts/results_rows.js reads without relying on CSS.
+// Stylesheets are still allowed (they once mattered: each number cell holds its
+// value twice and CSS hides one copy, so innerText read "7575" for 75; the old
+// extension-based filter meant to block CSS, but parkrun's stylesheet URLs carry a
+// ?v= suffix, so they always loaded). Stylesheets come from static.parkrun.com and
+// fonts.googleapis.com, not the rate-limited load balancer.
+// Measured with --count-requests (Dec 2026), each results page otherwise also loaded:
 //   * https://www.parkrun.com/parkrun-smart-cookie/ in a frame. www.parkrun.com is
 //     behind the same load balancer and WAF as every country site, so this frame
 //     doubled the requests each event cost against parkrun's rate limit;

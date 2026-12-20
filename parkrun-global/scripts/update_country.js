@@ -33,6 +33,8 @@
 //   --max-minutes <n>      stop taking new events after n minutes (0 = no limit) so a
 //                          CI job can commit partial progress before its timeout;
 //                          the next run resumes where this one stopped
+//   --events a,b,c         only consider these events (e.g. to re-fetch a few
+//                          after removing bad rows)
 //   --dry-run              list what would be fetched, then exit
 //   --count-requests       report how many requests each page sends, by host and type
 
@@ -47,6 +49,7 @@ const {
 const { createWafGuard, WAF_BLOCKED_EXIT_CODE } = require('../../common/scripts/waf_guard');
 const { createRequestCounter } = require('../../common/scripts/request_counter');
 const { allowOnlyResultsPage } = require('../../common/scripts/page_filter');
+const { readResultsRows } = require('../../common/scripts/results_rows');
 require('../../common/scripts/log_time').timestampConsole(); // [HH:MM:SS] on every line
 
 const args = makeArgs();
@@ -63,6 +66,7 @@ const BACKFILL_ONLY = args.has('--backfill-only');
 const SKIP_LOCATION_SYNC = args.has('--skip-location-sync');
 const INCLUDE_CLOSED = args.has('--include-closed');
 const COUNT_REQUESTS = args.has('--count-requests');
+const ONLY_EVENTS = args.get('--events', '') ? new Set(args.get('--events', '').split(',').map((e) => e.trim()).filter(Boolean)) : null;
 
 if (!COUNTRY_SLUG) {
   console.error('Usage: node update_country.js --country <slug> [options]');
@@ -103,30 +107,14 @@ async function scrapeHistory(page, domain, eventName, lastEventNum, scheduler, r
         // often this happens so a site redesign can't silently produce no data.
         return { status: 'no-table', rows: [] };
       }
-
-      const rows = await page.$$eval('table.Results-table tbody tr', (trs) =>
-        trs.map((tr) => ({
-          // data-date is locale independent (ISO on current sites); the visible
-          // cell is DD/MM/YYYY on every country site, including the USA.
-          dataDate: tr.getAttribute('data-date') || '',
-          cells: Array.from(tr.querySelectorAll('td')).slice(0, 4).map((td) => td.innerText.trim()),
-        }))
-      );
-
       const newRows = [];
-      for (const { dataDate, cells } of rows) {
-        if (!cells || cells.length < 3) continue;
-        const eventNum = parseInt(cells[0], 10);
-        if (isNaN(eventNum)) continue;
-        if (eventNum <= lastEventNum) break; // newest-first: everything below is already stored
-        const date = normalizeRunDate(dataDate) || normalizeRunDate(cells[1]);
-        if (!date) throw new Error(`Unrecognised date "${dataDate || cells[1]}" in run #${eventNum}`);
-        newRows.push({
-          event_number: eventNum,
-          date,
-          finishers: parseInt(cells[2], 10) || 0,
-          volunteers: parseInt(cells[3], 10) || 0,
-        });
+      for (const r of await readResultsRows(page)) { // CSS independent; never reads names
+        if (r.eventNumber <= lastEventNum) break; // newest-first: everything below is already stored
+        // data-date is ISO on current sites; the visible date is DD/MM/YYYY on every
+        // country site, including the USA.
+        const date = normalizeRunDate(r.date);
+        if (!date) throw new Error(`Unrecognised date "${r.date}" in run #${r.eventNumber}`);
+        newRows.push({ event_number: r.eventNumber, date, finishers: r.finishers, volunteers: r.volunteers });
       }
       newRows.sort((a, b) => a.event_number - b.event_number);
       return { status: 'ok', rows: newRows };
@@ -185,6 +173,7 @@ async function main() {
   for (const ev of catalog) {
     if (!isSaturdayEvent(ev.eventname, ev.seriesid)) continue;
     if (ev.historyUnavailable && !FORCE) continue;
+    if (ONLY_EVENTS && !ONLY_EVENTS.has(ev.eventname)) continue;
     const csvPath = path.join(eventsDir, `${ev.eventname}.csv`);
     const last = getLatestEventInCsv(csvPath);
     const isClosed = ev.status === 'closed';
@@ -196,6 +185,12 @@ async function main() {
     if (needs) {
       pending.push({ ev, csvPath, lastEventNum: last ? last.event_number : 0, lastDate: last ? last.date : null });
     }
+  }
+
+  if (ONLY_EVENTS) {
+    const known = new Set(catalog.map((ev) => ev.eventname));
+    const unknown = [...ONLY_EVENTS].filter((e) => !known.has(e));
+    if (unknown.length) throw new Error(`--events: not in the ${country.name} catalog: ${unknown.join(', ')}`);
   }
 
   // Backfills first (they are the most valuable), then incremental updates.

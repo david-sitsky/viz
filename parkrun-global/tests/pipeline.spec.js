@@ -413,6 +413,72 @@ test.describe('parkrun-global pipeline helpers', () => {
     expect(local).toContain("grep -hE '^(\\[[0-9:]{8}\\] )?(Failed events|Refused by the WAF):'");
   });
 
+  test('results rows are read from row attributes, without CSS and without names', async ({ page }) => {
+    // 21 Dec 2026: on 7 pages the stylesheet hid neither copy of each number, and
+    // innerText stored 523523 finishers and 4141 volunteers for 523 and 41.
+    const { readResultsRows, parseRows } = require('../../common/scripts/results_rows');
+    const num = (n) => `<td class="Results-table-td Results--grey"><span class="Results-hideTablet">${n}</span>` +
+      `<span class="Results-tablet hideDetailed">${n}</span><span class="Results-tablet detailed"> finishers </span></td>`;
+    const row = (attrs, n, date, fin, vol) => `<tr class="Results-table-row"${attrs}>` +
+      `<td class="Results-table-td Results-table-td--position"><a href="../${n}">${n}</a></td>` +
+      `<td class="Results-table-td"><div class="compact"><a href="../${n}"><span class="format-date">${date}</span></a></div>` +
+      '<div class="detailed Results-mobile"><div><a href="/x/parkrunner/1/">Alex EXAMPLE</a> (M) 18:13</div></div></td>' +
+      `${num(fin)}${num(vol)}<td>first finisher Alex EXAMPLE</td></tr>`;
+    const table = (rows) => `<!DOCTYPE html><html><body><table class="Results-table"><tbody>${rows}</tbody></table></body></html>`;
+
+    await page.setContent(table(
+      row(' data-parkrun="868" data-date="2026-12-19" data-finishers="523" data-volunteers="41"', 868, '2026-12-19', 523, 41) +
+      '<tr><td colspan="2">not a run</td></tr>' +
+      // Without the attributes, the first copy of each number is used.
+      row('', 867, '2026-12-12', 260, 52)));
+    expect(await page.$eval('table.Results-table tbody td:nth-child(3)', (td) => td.innerText)).toMatch(/^523523/); // the old misread
+    const rows = await readResultsRows(page);
+    expect(rows).toEqual([
+      { eventNumber: 868, date: '2026-12-19', finishers: 523, volunteers: 41 },
+      { eventNumber: 867, date: '2026-12-12', finishers: 260, volunteers: 52 },
+    ]);
+    expect(JSON.stringify(rows)).not.toContain('EXAMPLE');
+
+    // Anything unrecognised stops the event instead of storing a guess.
+    await page.setContent(table('<tr><td>12</td><td>01/02/2020</td><td>34</td><td>5</td></tr>'));
+    await expect(readResultsRows(page)).rejects.toThrow(/Unrecognised run number/);
+    expect(() => parseRows([{ number: '5', date: '2020-01-04', finishers: '7575 finishers', volunteers: '9' }])).toThrow(/finishers/);
+    expect(() => parseRows([{ number: '5', date: null, finishers: '75', volunteers: '9' }])).toThrow(/No date/);
+    expect(parseRows([{ number: '1', date: '2004-10-02', finishers: '13', volunteers: '' }])[0].volunteers).toBe(0);
+
+    for (const f of ['parkrun/scripts/update_weekly.js', 'parkrun-global/scripts/update_country.js']) {
+      const src = fs.readFileSync(path.join(REPO, f), 'utf-8');
+      expect(src, f).toContain('for (const r of await readResultsRows(page))');
+      expect(src, f).not.toContain('innerText');
+    }
+  });
+
+  test('data check flags runs whose counts were read twice over, but not real counts like 22 and 11', () => {
+    const { findDoubledCounts } = require('../scripts/check_freshness');
+    const run = (n, date, f, v) => ({ event_number: String(n), date, finishers: String(f), volunteers: String(v) });
+    const history = (sizes) => sizes.map((f, i) => run(i + 1, `2026-10-${String(i + 1).padStart(2, '0')}`, f, 10));
+    const events = [
+      { event: 'bramhall', rows: [...history([320, 330, 310, 340]), run(5, '2026-12-19', 523523, 4141)] },
+      { event: 'claudy', rows: [...history([30, 33, 28]), run(4, '2026-12-19', 2222, 1212)] },
+      { event: 'olawa', rows: [...history([20, 22, 21]), run(4, '2026-12-19', 1919, 0)] }, // "00" volunteers stored as 0
+      { event: 'burrum', rows: [...history([27, 17, 13]), run(4, '2026-12-19', 22, 11)] }, // real
+      { event: 'special', rows: [...history([120, 130, 125]), run(4, '2026-12-19', 1111, 17)] }, // volunteers not doubled
+      { event: 'old', rows: [run(1, '2016-01-02', 20, 9), run(2, '2016-01-09', 20, 9), run(3, '2016-01-16', 20, 9), run(4, '2016-01-23', 9999, 99)] },
+      { event: 'new', rows: [run(1, '2026-12-12', 10, 5), run(2, '2026-12-19', 5555, 55)] }, // too little history to judge
+    ];
+    expect(findDoubledCounts(events, '2026-11-22')).toEqual([
+      'bramhall #5 2026-12-19 (523523/4141)',
+      'claudy #4 2026-12-19 (2222/1212)',
+      'olawa #4 2026-12-19 (1919/0)',
+    ]);
+  });
+
+  test('the Worldwide scraper can re-fetch just the named events', () => {
+    const src = fs.readFileSync(path.join(REPO, 'parkrun-global/scripts/update_country.js'), 'utf-8');
+    expect(src).toContain("if (ONLY_EVENTS && !ONLY_EVENTS.has(ev.eventname)) continue;");
+    expect(src).toMatch(/--events: not in the/);
+  });
+
   test('the local update fetches Worldwide Australia only for events it has no data for', () => {
     const local = fs.readFileSync(path.join(REPO, 'parkrun-global/scripts/update_all_local.sh'), 'utf-8');
     expect(local).toMatch(/update_country\.js --country australia --backfill-only/);
