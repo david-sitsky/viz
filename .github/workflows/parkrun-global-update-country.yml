@@ -4,6 +4,10 @@ name: parkrun Global - Update Country (reusable)
 # (parkrun-global-<country>.yml). It can also be run by hand from the Actions tab,
 # e.g. for a one-off backfill of a closed country such as France.
 #
+# Nothing calls it on a schedule: parkrun's firewall refuses GitHub's runners, so
+# the weekly update runs from a home connection (parkrun-global/scripts/
+# update_all_local.sh). A blocked run gives up after one event (exit code 3).
+#
 # The update script is resumable: an event with an empty CSV gets its full
 # history, otherwise only new Saturdays are fetched. --max-minutes stops it
 # cleanly before the job timeout so partial backfills are still committed.

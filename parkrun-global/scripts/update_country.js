@@ -13,6 +13,8 @@
 //   * one shared request scheduler: concurrency never raises the request rate
 //     above one request per --delay ms (+ jitter);
 //   * HTTP 403/405/429 (WAF) triggers an exponential, global cooldown;
+//   * if the WAF refuses this machine outright (common/scripts/waf_guard.js) the
+//     run stops early and exits with code 3 instead of retrying for hours;
 //   * images/fonts/CSS are blocked to keep each page load small.
 //
 // Options:
@@ -35,8 +37,9 @@ const { chromium } = require('@playwright/test');
 const {
   BROWSER_UA, makeArgs, sleep, getCountry, countryPaths, loadCatalog, saveCatalog,
   fetchLiveEventsJson, mergeLiveEvents, createRequestScheduler, ensureCsvExists,
-  getLatestEventInCsv, rowToCsvLine, getLatestSaturday, isSaturdayEvent, normalizeRunDate,
+  getLatestEventInCsv, rowToCsvLine, getLatestSaturday, isSaturdayEvent, normalizeRunDate, RUN_STOPPED,
 } = require('./lib/common');
+const { createWafGuard, WAF_BLOCKED_EXIT_CODE } = require('../../common/scripts/waf_guard');
 
 const args = makeArgs();
 const COUNTRY_SLUG = args.get('--country', null);
@@ -75,7 +78,11 @@ async function scrapeHistory(page, domain, eventName, lastEventNum, scheduler, r
         const cooldownMs = scheduler.onBlocked();
         console.warn(`[WAF ${status}] ${eventName}: attempt ${attempt}/${retries}. Global cooldown ` +
           `${Math.round(cooldownMs / 1000)}s; request interval now ${(scheduler.interval / 1000).toFixed(1)}s`);
-        if (attempt === retries) throw new Error(`WAF ${status} persisted after ${retries} attempts`);
+        if (attempt === retries) {
+          const err = new Error(`WAF ${status} persisted after ${retries} attempts`);
+          err.wafBlocked = true;
+          throw err;
+        }
         continue;
       }
       if (status !== 200) throw new Error(`Unexpected HTTP status ${status}`);
@@ -114,7 +121,12 @@ async function scrapeHistory(page, domain, eventName, lastEventNum, scheduler, r
       newRows.sort((a, b) => a.event_number - b.event_number);
       return { status: 'ok', rows: newRows };
     } catch (e) {
-      if (attempt === retries) throw new Error(`Failed ${eventName} after ${retries} attempts: ${e.message}`);
+      if (e.message === RUN_STOPPED) throw e;
+      if (attempt === retries) {
+        const err = new Error(`Failed ${eventName} after ${retries} attempts: ${e.message}`);
+        err.wafBlocked = !!e.wafBlocked;
+        throw err;
+      }
       if (!/WAF/.test(e.message)) {
         const delay = Math.min(3000 * attempt, 15000);
         console.warn(`[Retry] ${eventName}: attempt ${attempt}/${retries} failed: ${e.message}. Retrying in ${delay / 1000}s.`);
@@ -201,6 +213,7 @@ async function main() {
 
   const browser = await chromium.launch({ headless: true, args: ['--disable-blink-features=AutomationControlled'] });
   const scheduler = createRequestScheduler(DELAY_MS);
+  const guard = createWafGuard();
   const stats = { fetched: 0, updated: 0, runsAdded: 0, noTable: 0, notFound: 0, failed: [], stoppedEarly: false };
   let catalogDirty = false;
   let next = 0;
@@ -216,6 +229,7 @@ async function main() {
           stats.stoppedEarly = true;
           break;
         }
+        if (guard.tripped) break;
         const i = next++;
         if (i >= work.length) break;
         const { ev, csvPath, lastEventNum } = work[i];
@@ -223,6 +237,7 @@ async function main() {
         try {
           ensureCsvExists(csvPath);
           const result = await scrapeHistory(page, country.domain, ev.eventname, lastEventNum, scheduler);
+          guard.onPageLoaded();
           stats.fetched++;
           if (result.status === 'not-found') {
             stats.notFound++;
@@ -251,8 +266,16 @@ async function main() {
             console.log(`${tag}: up to date`);
           }
         } catch (err) {
+          if (err.message === RUN_STOPPED) {
+            next = Math.min(next, i); // not attempted; counted as still pending
+            break;
+          }
           stats.failed.push(ev.eventname);
           console.error(`${tag}: ERROR ${err.message}`);
+          if (err.wafBlocked) {
+            guard.onEventBlocked();
+            if (guard.tripped) scheduler.stop();
+          }
         }
       }
     } finally {
@@ -276,6 +299,13 @@ async function main() {
   if (stats.stoppedEarly) {
     console.log(`Stopped after the ${MAX_MINUTES}-minute budget with ${Math.max(0, work.length - next)} event(s) ` +
       'still pending; they will be picked up by the next run.');
+  }
+
+  if (guard.tripped) {
+    console.error(`\nGave up early: ${guard.reason}. ${Math.max(0, work.length - next)} event(s) were not ` +
+      'attempted. Data fetched before this point has been kept. parkrun blocks cloud servers such as ' +
+      'GitHub Actions, so run the update from a home connection (parkrun-global/scripts/update_all_local.sh).');
+    process.exit(WAF_BLOCKED_EXIT_CODE);
   }
 
   // Safety net: if most pages had no results table the site layout has probably

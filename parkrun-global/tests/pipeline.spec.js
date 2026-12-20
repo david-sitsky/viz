@@ -198,7 +198,74 @@ test.describe('parkrun-global pipeline helpers', () => {
     expect(s.onBlocked()).toBeLessThanOrEqual(300000);
   });
 
-  test('every active country has a weekly workflow; closed countries have none', () => {
+  test('WAF guard gives up when this machine is refused outright, not on temporary blocks', () => {
+    const { createWafGuard } = require('../../common/scripts/waf_guard');
+
+    // GitHub Actions (Dec 2026): the very first event used up all its retries.
+    const blocked = createWafGuard();
+    blocked.onEventBlocked();
+    expect(blocked.tripped).toBe(true);
+    expect(blocked.reason).toMatch(/appears to be blocked/);
+
+    // Home connection: a run that starts in a cooldown and then gets through
+    // (Canada, straight after Japan) never trips, and neither do occasional
+    // refused events between successful ones.
+    const home = createWafGuard();
+    home.onPageLoaded();
+    for (let i = 0; i < 10; i++) {
+      home.onEventBlocked();
+      home.onEventBlocked();
+      home.onPageLoaded();
+    }
+    expect(home.tripped).toBe(false);
+
+    // Blocked mid-run: three refused events in a row.
+    home.onEventBlocked();
+    home.onEventBlocked();
+    expect(home.tripped).toBe(false);
+    home.onEventBlocked();
+    expect(home.tripped).toBe(true);
+    expect(home.reason).toMatch(/3 events in a row/);
+  });
+
+  test('a stopped request scheduler releases workers that are waiting out a cooldown', async () => {
+    let t = 0;
+    const s = lib.createRequestScheduler(1000, { now: () => t, sleepFn: async (ms) => { t += ms; }, jitterMs: 0 });
+    await s.waitForSlot();
+    s.onBlocked(); // 60 s cooldown
+    const waiting = s.waitForSlot();
+    s.stop();
+    await expect(waiting).rejects.toThrow(lib.RUN_STOPPED);
+    expect(t).toBeLessThan(60000); // gave up without sitting out the cooldown
+    await expect(s.waitForSlot()).rejects.toThrow(lib.RUN_STOPPED);
+  });
+
+  test('both parkrun scrapers give up through the WAF guard with exit code 3', () => {
+    const { WAF_BLOCKED_EXIT_CODE } = require('../../common/scripts/waf_guard');
+    expect(WAF_BLOCKED_EXIT_CODE).toBe(3);
+    for (const f of ['parkrun/scripts/update_weekly.js', 'parkrun-global/scripts/update_country.js']) {
+      const src = fs.readFileSync(path.join(REPO, f), 'utf-8');
+      expect(src, f).toContain("require('../../common/scripts/waf_guard')");
+      expect(src, f).toContain('guard.onEventBlocked()');
+      expect(src, f).toContain('guard.onPageLoaded()');
+      expect(src, f).toContain('process.exit(WAF_BLOCKED_EXIT_CODE)');
+    }
+    const local = fs.readFileSync(path.join(REPO, 'parkrun-global/scripts/update_all_local.sh'), 'utf-8');
+    expect(local).toMatch(/-eq 3/); // the local runner stops every country on a block
+  });
+
+  test('no parkrun scraping workflow runs on a schedule (parkrun blocks GitHub runners)', () => {
+    const wfDir = path.join(REPO, '.github/workflows');
+    const files = fs.readdirSync(wfDir).filter((f) => /^parkrun.*\.yml$/.test(f));
+    const scheduled = files.filter((f) => {
+      const body = fs.readFileSync(path.join(wfDir, f), 'utf-8');
+      return /update_weekly\.js|update_country\.js|parkrun-global-update-country\.yml/.test(body) &&
+        /^\s*schedule:/m.test(body);
+    });
+    expect(scheduled).toEqual([]);
+  });
+
+  test('every active country has a manual workflow; closed countries have none', () => {
     const wfDir = path.join(REPO, '.github/workflows');
     for (const c of lib.loadCountries()) {
       const exists = fs.existsSync(path.join(wfDir, `parkrun-global-${c.slug}.yml`));

@@ -4,6 +4,7 @@ const path = require('path');
 const https = require('https');
 const { chromium } = require('@playwright/test');
 const { execFileSync } = require('child_process');
+const { createWafGuard, WAF_BLOCKED_EXIT_CODE } = require('../../common/scripts/waf_guard');
 
 const DATA_DIR = path.resolve(__dirname, '../data');
 const EVENTS_DIR = path.resolve(DATA_DIR, 'events');
@@ -55,19 +56,24 @@ function sleep(ms) {
 // Ensures all workers share the same request interval and WAF cooldown.
 // -----------------------------------------------------------------------------
 
+const RUN_STOPPED = 'Run stopped';
+
 function createRequestScheduler(delayMs) {
   let nextRequestAt = 0;
   let blockedUntil = 0;
+  let stopped = false;
 
   return {
     async waitForSlot() {
       while (true) {
+        if (stopped) throw new Error(RUN_STOPPED);
         const now = Date.now();
         const waitUntil = Math.max(nextRequestAt, blockedUntil);
         const waitMs = waitUntil - now;
 
         if (waitMs > 0) {
-          await sleep(waitMs);
+          // Short steps, so stop() is noticed during a long cooldown.
+          await sleep(Math.min(waitMs, 5000));
           continue;
         }
 
@@ -79,6 +85,11 @@ function createRequestScheduler(delayMs) {
 
     cooldown(ms) {
       blockedUntil = Math.max(blockedUntil, Date.now() + ms);
+    },
+
+    // Makes every waiting and future waitForSlot() throw RUN_STOPPED.
+    stop() {
+      stopped = true;
     }
   };
 }
@@ -402,9 +413,11 @@ async function scrapeNewEvents(
         scheduler.cooldown(cooldownMs);
 
         if (attempt === retries) {
-          throw new Error(
+          const err = new Error(
             `WAF 405 persisted after ${retries} attempts`
           );
+          err.wafBlocked = true;
+          throw err;
         }
 
         continue;
@@ -462,10 +475,14 @@ async function scrapeNewEvents(
       return newRows;
 
     } catch (e) {
+      if (e.message === RUN_STOPPED) throw e;
+
       if (attempt === retries) {
-        throw new Error(
+        const err = new Error(
           `Failed to scrape ${eventName} after ${retries} attempts: ${e.message}`
         );
+        err.wafBlocked = !!e.wafBlocked;
+        throw err;
       }
 
       // Ordinary transient errors use shorter retries.
@@ -603,6 +620,8 @@ async function main() {
   let currentIndex = 0;
   let totalNewRunsAdded = 0;
   let updatedCount = 0;
+  const guard = createWafGuard();
+  const wafFailed = [];
 
   async function worker(workerId) {
     const context = await browser.newContext({
@@ -622,6 +641,8 @@ async function main() {
       );
 
       while (true) {
+        if (guard.tripped) break;
+
         const i = currentIndex++;
 
         if (i >= batchEvents.length) break;
@@ -635,12 +656,32 @@ async function main() {
 
         ensureCsvExists(csvPath);
 
-        const newRows = await scrapeNewEvents(
-          page,
-          ev.eventname,
-          ev.lastEventNum,
-          scheduler
-        );
+        let newRows;
+
+        try {
+          newRows = await scrapeNewEvents(
+            page,
+            ev.eventname,
+            ev.lastEventNum,
+            scheduler
+          );
+          guard.onPageLoaded();
+        } catch (err) {
+          if (err.message === RUN_STOPPED) break;
+
+          // Other errors (e.g. a page without a results table) still end
+          // the run, as before; WAF refusals go through the guard.
+          if (!err.wafBlocked) throw err;
+
+          wafFailed.push(ev.eventname);
+          console.error(
+            `[Worker ${workerId + 1}] [${i + 1}/${batchEvents.length}] ` +
+            `${ev.eventname}: ERROR ${err.message}`
+          );
+          guard.onEventBlocked();
+          if (guard.tripped) scheduler.stop();
+          continue;
+        }
 
         if (newRows.length > 0) {
           const appendLines = [];
@@ -697,6 +738,10 @@ async function main() {
       `(+${totalNewRunsAdded} runs added).`
     );
 
+    if (wafFailed.length) {
+      console.log(`Refused by the WAF: ${wafFailed.join(', ')}`);
+    }
+
     if (totalNewRunsAdded > 0) {
       console.log('Recompiling binary blob...');
 
@@ -709,6 +754,16 @@ async function main() {
 
   } finally {
     await browser.close();
+  }
+
+  if (guard.tripped) {
+    console.error(
+      `\nGave up early: ${guard.reason}. Data fetched before this ` +
+      'point has been kept. parkrun blocks cloud servers such as GitHub ' +
+      'Actions, so run the update from a home connection ' +
+      '(parkrun-global/scripts/update_all_local.sh).'
+    );
+    process.exit(WAF_BLOCKED_EXIT_CODE);
   }
 }
 

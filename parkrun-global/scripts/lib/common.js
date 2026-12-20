@@ -124,6 +124,9 @@ async function fetchLiveEventsJson() {
   return parsed;
 }
 
+// Thrown by waitForSlot() once the scheduler has been stopped.
+const RUN_STOPPED = 'Run stopped';
+
 // -----------------------------------------------------------------------------
 // Shared request scheduler: all workers share one request interval and one
 // WAF cooldown, so concurrency never increases the request rate.
@@ -148,12 +151,15 @@ function createRequestScheduler(delayMs, opts = {}) {
   let blockedUntil = 0;
   let strikes = 0;
   let successes = 0;
+  let stopped = false;
   return {
     async waitForSlot() {
       while (true) {
+        if (stopped) throw new Error(RUN_STOPPED);
         const waitMs = Math.max(nextRequestAt, blockedUntil) - now();
         if (waitMs > 0) {
-          await sleepFn(waitMs);
+          // Sleep in short steps so stop() is noticed during a long cooldown.
+          await sleepFn(Math.min(waitMs, 5000));
           continue;
         }
         nextRequestAt = now() + interval + Math.floor(Math.random() * jitterMs);
@@ -178,6 +184,9 @@ function createRequestScheduler(delayMs, opts = {}) {
     cooldown(ms) {
       blockedUntil = Math.max(blockedUntil, now() + ms);
     },
+    // Makes every waiting and future waitForSlot() throw RUN_STOPPED.
+    stop() { stopped = true; },
+    get stopped() { return stopped; },
     get interval() { return interval; },
     get strikes() { return strikes; },
   };
@@ -355,6 +364,7 @@ module.exports = {
   httpGet,
   fetchLiveEventsJson,
   createRequestScheduler,
+  RUN_STOPPED,
   ensureCsvExists,
   getLatestEventInCsv,
   parseDateDDMMYYYY,

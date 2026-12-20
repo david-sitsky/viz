@@ -1,8 +1,9 @@
 name: Parkrun Weekly Update
 
+# Manual only. There is no schedule: parkrun's firewall refuses GitHub's runners,
+# so the weekly update runs from a home connection with
+# parkrun-global/scripts/update_all_local.sh.
 on:
-  schedule:
-    - cron: '0 5 * * 0' # Sunday afternoon: 3:00 PM AEST / 4:00 PM AEDT / 1:00 PM AWST (05:00 UTC)
   workflow_dispatch:
 
 permissions:

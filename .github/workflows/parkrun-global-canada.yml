@@ -1,11 +1,11 @@
 name: parkrun Global - Canada
 
-# Weekly parkrun-global data update for Canada.
-# All steps live in parkrun-global-update-country.yml.
+# Manual parkrun-global data update for Canada (all steps live in
+# parkrun-global-update-country.yml). There is no schedule: parkrun's firewall
+# refuses GitHub's runners, so the weekly update runs from a home connection
+# with parkrun-global/scripts/update_all_local.sh.
 
 on:
-  schedule:
-    - cron: '0 13 * * 0'
   workflow_dispatch:
 
 permissions:
