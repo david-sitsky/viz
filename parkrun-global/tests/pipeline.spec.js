@@ -265,6 +265,55 @@ test.describe('parkrun-global pipeline helpers', () => {
     expect(scheduled).toEqual([]);
   });
 
+  test('data check flags stale data and runs that fetched only a few events', () => {
+    const { assessCountry, addDays } = require('../scripts/check_freshness');
+    const sat = '2026-12-19';
+    const weeks = (n, last) => Array.from({ length: n }, (_, i) => addDays(last, -7 * (n - 1 - i)));
+    const ranLastSat = () => weeks(4, sat);
+    const missedLastSat = () => weeks(4, addDays(sat, -7));
+
+    // Normal week: almost every regular event has last Saturday.
+    const normal = [...Array(95)].map(ranLastSat).concat([...Array(5)].map(missedLastSat));
+    expect(assessCountry(normal, sat).problems).toEqual([]);
+
+    // The whole update was skipped: newest run is a week old.
+    const stale = [...Array(100)].map(missedLastSat);
+    expect(assessCountry(stale, sat).problems[0]).toMatch(/^stale/);
+    expect(assessCountry(stale, sat, { maxMissedWeeks: 1 }).problems).toEqual([]);
+
+    // 12 Dec 2026: a "successful" run that updated 5 of ~550 events.
+    const partial = [...Array(5)].map(ranLastSat).concat([...Array(545)].map(missedLastSat));
+    const r = assessCountry(partial, sat);
+    expect(r.problems[0]).toMatch(/^partial: only 5 of 550/);
+
+    // Small countries swing widely (Norway 8/14 in December): no coverage check.
+    const small = [...Array(3)].map(ranLastSat).concat([...Array(11)].map(missedLastSat));
+    expect(assessCountry(small, sat).problems).toEqual([]);
+
+    // No data at all is stale, not a crash.
+    expect(assessCountry([], sat).problems[0]).toMatch(/^stale: newest run none/);
+  });
+
+  test('data check reads the latest dates from event CSVs', () => {
+    const { readRecentDates } = require('../scripts/check_freshness');
+    const dir = fs.mkdtempSync(path.join(TMP, 'fresh-'));
+    fs.writeFileSync(path.join(dir, 'a.csv'), 'event_number,date,finishers,volunteers\n1,2026-12-05,10,2\n2,2026-12-12,12,3\n');
+    fs.writeFileSync(path.join(dir, 'b.csv'), 'event_number,date,finishers,volunteers\n');
+    fs.writeFileSync(path.join(dir, 'notes.txt'), 'ignored');
+    const got = readRecentDates(dir).sort((x, y) => y.length - x.length);
+    expect(got).toEqual([['2026-12-05', '2026-12-12'], []]);
+  });
+
+  test('GitHub checks the data every week and the local update reports the same check', () => {
+    const wf = fs.readFileSync(path.join(REPO, '.github/workflows/parkrun-data-check.yml'), 'utf-8');
+    expect(wf).toMatch(/^\s*schedule:\s*\n\s*- cron: '[^']+'/m);
+    expect(wf).toContain('node parkrun-global/scripts/check_freshness.js');
+    expect(wf).not.toMatch(/update_weekly\.js|update_country\.js/); // never scrapes from GitHub
+    const local = fs.readFileSync(path.join(REPO, 'parkrun-global/scripts/update_all_local.sh'), 'utf-8');
+    expect(local).toMatch(/if ! node parkrun-global\/scripts\/check_freshness\.js; then/);
+    expect(local).toMatch(/\[ "\$failures" -gt 0 \] && .*exit 1/);
+  });
+
   test('every active country has a manual workflow; closed countries have none', () => {
     const wfDir = path.join(REPO, '.github/workflows');
     for (const c of lib.loadCountries()) {

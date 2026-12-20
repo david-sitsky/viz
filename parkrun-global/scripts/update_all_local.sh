@@ -16,8 +16,16 @@
 #      between countries.
 #   4. Rebuilds both blobs and runs the full test suite (which also checks that
 #      every CSV holds only event_number,date,finishers,volunteers).
-#   5. Commits only the parkrun data directories. With --push it also pushes,
-#      which triggers the GitHub Pages deploy.
+#   5. Prints a summary (each step's exit code, events that failed, and how
+#      many regular events have last Saturday's results), then commits only the
+#      parkrun data directories. With --push it also pushes, which triggers the
+#      GitHub Pages deploy.
+#
+# Exit codes: 0 all good; 1 a step failed, or the data check found a dataset
+# without last Saturday's results for most of its events (what was fetched is
+# still committed); 3 parkrun refused this machine. Events listed in parkrun's
+# directory before their first run fail every week until they start, so failed
+# events are listed in the summary but don't by themselves count as a problem.
 #
 # If a scraper reports that parkrun is refusing this machine (exit code 3), no
 # further countries are attempted; what was fetched is still tested and
@@ -92,6 +100,8 @@ fi
 
 log "Log: $LOG"
 blocked=0
+failures=0
+SUMMARY=""
 started=$(date +%s)
 first=1
 
@@ -106,7 +116,10 @@ run_step() {  # run_step <label> <command...>; sets blocked=1 on exit code 3
   log "START $label"
   "$@"
   local rc=$?
+  local mins=$(( ($(date +%s) - s) / 60 ))
   log "END $label rc=$rc elapsed=$(( $(date +%s) - s ))s"
+  SUMMARY+="$(printf '  %-26s rc=%s  %3s min' "$label" "$rc" "$mins")"$'\n'
+  [ "$rc" -ne 0 ] && failures=$((failures + 1))
   if [ "$rc" -eq 3 ]; then
     blocked=1
     log "parkrun is refusing this machine; not attempting any more countries."
@@ -152,6 +165,9 @@ done
 
 log "Scraping finished in $(( ($(date +%s) - started) / 60 )) min"
 
+# Events that could not be fetched, as reported by the scrapers in this log.
+failed_events="$(grep -hE '^Failed events:|^Refused by the WAF:' "$LOG" | sed 's/^[^:]*: //' | tr '\n' ',' | sed 's/,$//')"
+
 # 4. Rebuild and test.
 python3 parkrun/scripts/build_blob.py >/dev/null || { log "parkrun build_blob.py failed"; exit 1; }
 python3 parkrun-global/scripts/build_blob.py | tail -2 || { log "parkrun-global build_blob.py failed"; exit 1; }
@@ -168,6 +184,19 @@ for f in $(git diff --name-only); do
     git checkout -q -- "$f"
   fi
 done
+
+# Summary.
+echo
+echo "================ Summary ================"
+printf '%s' "$SUMMARY"
+[ -n "$failed_events" ] && echo "  Events not fetched: $failed_events"
+echo
+echo "Last Saturday's results per dataset (the same check GitHub runs every Wednesday):"
+if ! node parkrun-global/scripts/check_freshness.js; then
+  # Countries left out with --countries are expected to be behind.
+  [ -z "$ONLY" ] && failures=$((failures + 1))
+fi
+echo "========================================="
 
 # 5. Commit only the data directories.
 if [ "$COMMIT" -eq 1 ]; then
@@ -191,4 +220,6 @@ if [ "$COMMIT" -eq 1 ]; then
 fi
 
 [ "$blocked" -eq 1 ] && exit 3
+[ "$failures" -gt 0 ] && { log "Finished with problems (see the summary above)"; exit 1; }
+log "Finished without problems"
 exit 0

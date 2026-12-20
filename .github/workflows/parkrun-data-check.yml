@@ -1,0 +1,36 @@
+name: Parkrun data check
+
+# Fails, and so sends GitHub's "workflow failed" email, when the committed parkrun
+# data is behind: the newest run is older than last Saturday, or a large country
+# has last Saturday's results for fewer than half of its regular events.
+#
+# The data itself is fetched from a home connection with
+# parkrun-global/scripts/update_all_local.sh, because parkrun's firewall refuses
+# GitHub's runners. This check reads only the committed CSVs and makes no
+# requests to parkrun.
+#
+# Wednesday 01:00 UTC (11-12 am in Sydney) leaves Sunday to Tuesday for the update.
+
+on:
+  schedule:
+    - cron: '0 1 * * 3'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check that parkrun data includes last Saturday
+        run: node parkrun-global/scripts/check_freshness.js
