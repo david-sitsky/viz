@@ -70,6 +70,13 @@ parkrun-global/scripts/update_all_local.sh --push    # ... and push (deploys the
 parkrun-global/scripts/update_all_local.sh --countries newzealand,japan --no-commit
 ```
 
+`--count-requests` (also accepted by both scrapers) prints how many requests each results
+page actually sends, by host and type. parkrun's WAF counts every request to its servers,
+not just pages, so scripts or data calls a page makes to the same host use up the limit too. Measuring
+this showed every page also loaded a frame from www.parkrun.com, which is behind the same
+load balancer, so pages now load only themselves and their stylesheets
+(`common/scripts/page_filter.js`): one request per event against the limit.
+
 It updates Parkrun Australia, copies those results into this app's `data/australia/`
 (the CSVs are identical, so the same pages aren't fetched twice), then each other active
 country in turn with a 2-minute pause, rebuilds both blobs, runs the full test suite and

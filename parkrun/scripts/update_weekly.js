@@ -5,6 +5,9 @@ const https = require('https');
 const { chromium } = require('@playwright/test');
 const { execFileSync } = require('child_process');
 const { createWafGuard, WAF_BLOCKED_EXIT_CODE } = require('../../common/scripts/waf_guard');
+const { createRequestCounter } = require('../../common/scripts/request_counter');
+const { allowOnlyResultsPage } = require('../../common/scripts/page_filter');
+require('../../common/scripts/log_time').timestampConsole(); // [HH:MM:SS] on every line
 
 const DATA_DIR = path.resolve(__dirname, '../data');
 const EVENTS_DIR = path.resolve(DATA_DIR, 'events');
@@ -29,6 +32,8 @@ const DRY_RUN = hasFlag('--dry-run');
 const FORCE = hasFlag('--force');
 const SKIP_LOCATION_SYNC = hasFlag('--skip-location-sync');
 const INCLUDE_CLOSED = hasFlag('--include-closed');
+// Report how many requests each results page sends, by host and type.
+const COUNT_REQUESTS = hasFlag('--count-requests');
 
 function positiveIntArg(flag, defaultValue) {
   const value = parseInt(getArg(flag, String(defaultValue)), 10);
@@ -621,6 +626,7 @@ async function main() {
   let totalNewRunsAdded = 0;
   let updatedCount = 0;
   const guard = createWafGuard();
+  const requestCounter = COUNT_REQUESTS ? createRequestCounter() : null;
   const wafFailed = [];
 
   async function worker(workerId) {
@@ -633,12 +639,11 @@ async function main() {
 
     try {
       const page = await context.newPage();
+      if (requestCounter) requestCounter.attach(page);
 
-      // Block unnecessary resources to reduce bandwidth.
-      await page.route(
-        '**/*.{png,jpg,jpeg,svg,gif,webp,woff,woff2,ttf,css}',
-        (route) => route.abort()
-      );
+      // Only the results page itself: its frame from www.parkrun.com would
+      // double each event's cost against the WAF limit (common/scripts/page_filter.js).
+      await allowOnlyResultsPage(page, 'www.parkrun.com.au');
 
       while (true) {
         if (guard.tripped) break;
@@ -740,6 +745,10 @@ async function main() {
 
     if (wafFailed.length) {
       console.log(`Refused by the WAF: ${wafFailed.join(', ')}`);
+    }
+
+    if (requestCounter) {
+      console.log(requestCounter.report('www.parkrun.com.au'));
     }
 
     if (totalNewRunsAdded > 0) {

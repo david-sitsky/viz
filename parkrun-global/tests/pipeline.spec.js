@@ -296,12 +296,18 @@ test.describe('parkrun-global pipeline helpers', () => {
 
   test('data check reads the latest dates from event CSVs', () => {
     const { readRecentDates } = require('../scripts/check_freshness');
-    const dir = fs.mkdtempSync(path.join(TMP, 'fresh-'));
-    fs.writeFileSync(path.join(dir, 'a.csv'), 'event_number,date,finishers,volunteers\n1,2026-12-05,10,2\n2,2026-12-12,12,3\n');
-    fs.writeFileSync(path.join(dir, 'b.csv'), 'event_number,date,finishers,volunteers\n');
-    fs.writeFileSync(path.join(dir, 'notes.txt'), 'ignored');
-    const got = readRecentDates(dir).sort((x, y) => y.length - x.length);
-    expect(got).toEqual([['2026-12-05', '2026-12-12'], []]);
+    // Its own folder: in a fully parallel run the shared TMP can already have
+    // been removed by this file's afterAll in the same worker.
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'parkrun-fresh-'));
+    try {
+      fs.writeFileSync(path.join(dir, 'a.csv'), 'event_number,date,finishers,volunteers\n1,2026-12-05,10,2\n2,2026-12-12,12,3\n');
+      fs.writeFileSync(path.join(dir, 'b.csv'), 'event_number,date,finishers,volunteers\n');
+      fs.writeFileSync(path.join(dir, 'notes.txt'), 'ignored');
+      const got = readRecentDates(dir).sort((x, y) => y.length - x.length);
+      expect(got).toEqual([['2026-12-05', '2026-12-12'], []]);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
   });
 
   test('GitHub checks the data every week and the local update reports the same check', () => {
@@ -312,6 +318,106 @@ test.describe('parkrun-global pipeline helpers', () => {
     const local = fs.readFileSync(path.join(REPO, 'parkrun-global/scripts/update_all_local.sh'), 'utf-8');
     expect(local).toMatch(/if ! node parkrun-global\/scripts\/check_freshness\.js; then/);
     expect(local).toMatch(/\[ "\$failures" -gt 0 \] && .*exit 1/);
+  });
+
+  test('request counter reports requests per results page by host and type, ignoring our own aborts', () => {
+    const { EventEmitter } = require('events');
+    const { createRequestCounter } = require('../../common/scripts/request_counter');
+    const counter = createRequestCounter();
+    const page = new EventEmitter();
+    counter.attach(page);
+    const respond = (url, type) => page.emit('response', { url: () => url, status: () => 200, request: () => ({ resourceType: () => type }) });
+    const fail = (errorText) => page.emit('requestfailed', { failure: () => ({ errorText }) });
+
+    for (let i = 0; i < 2; i++) {
+      respond('https://www.parkrun.co.nz/lowerhutt/results/eventhistory/', 'document');
+      respond('https://www.parkrun.co.nz/js/app.js', 'script');
+      respond('https://www.parkrun.co.nz/api/thing', 'xhr');
+      respond('https://cdn.example.net/lib.js', 'script');
+      respond('https://www.parkrun.com/parkrun-smart-cookie/', 'document'); // a frame
+      fail('net::ERR_FAILED'); // an image the scraper's route filter aborted
+    }
+    respond('data:image/png;base64,AAAA', 'image'); // no host: ignored
+    fail('net::ERR_CONNECTION_RESET');
+
+    const s = counter.summary('www.parkrun.co.nz');
+    expect(s.pages).toBe(2);
+    expect(s.perPage).toBe(3);
+    expect(s.failed).toBe(1);
+    expect(s.hosts.map((h) => [h.host, h.total])).toEqual([['www.parkrun.co.nz', 6], ['cdn.example.net', 2], ['www.parkrun.com', 2]]);
+    expect(s.otherDocuments).toEqual(['200 https://www.parkrun.com/parkrun-smart-cookie/ x2']);
+    expect(s.hosts[0].byType).toEqual({ document: 2, script: 2, xhr: 2 });
+    expect(counter.report('www.parkrun.co.nz')).toMatch(/www\.parkrun\.co\.nz\s+6 .*3\.0 per page/);
+
+    // Both scrapers and the local update offer it, and only when asked.
+    for (const f of ['parkrun/scripts/update_weekly.js', 'parkrun-global/scripts/update_country.js']) {
+      const src = fs.readFileSync(path.join(REPO, f), 'utf-8');
+      expect(src, f).toContain("hasFlag('--count-requests')".replace('hasFlag', f.includes('global') ? 'args.has' : 'hasFlag'));
+      expect(src, f).toContain('COUNT_REQUESTS ? createRequestCounter() : null');
+      expect(src, f).toContain('if (requestCounter) requestCounter.attach(page);');
+    }
+    const local = fs.readFileSync(path.join(REPO, 'parkrun-global/scripts/update_all_local.sh'), 'utf-8');
+    expect(local).toContain('--count-requests) SCRAPER_OPTS+=(--count-requests)');
+  });
+
+  test('page filter lets through only the results page, its stylesheets and the WAF check', () => {
+    const { isAllowedRequest } = require('../../common/scripts/page_filter');
+    const main = 'www.parkrun.lt';
+    const ok = (url, type, nav = false) => isAllowedRequest(url, type, nav, main);
+    expect(ok('https://www.parkrun.lt/vingis/results/eventhistory/', 'document', true)).toBe(true);
+    // Measured Dec 2026: this frame is behind the same WAF, doubling each event's cost.
+    expect(ok('https://www.parkrun.com/parkrun-smart-cookie/', 'document')).toBe(false);
+    expect(ok('https://www.parkrun.com/parkrun-smart-cookie/', 'document', true)).toBe(false);
+    // Needed: numbers are in each cell twice and CSS hides one copy ("7575" otherwise).
+    expect(ok('https://static.parkrun.com/css/main.css?v=123', 'stylesheet')).toBe(true);
+    expect(ok('https://fonts.googleapis.com/css?family=Montserrat', 'stylesheet')).toBe(true);
+    expect(ok('https://www.parkrun.lt/some.css', 'stylesheet')).toBe(false);
+    expect(ok('https://www.parkrun.com/some.css', 'stylesheet')).toBe(false);
+    // Scripts, data and media are not needed.
+    expect(ok('https://static.parkrun.com/js/app.js', 'script')).toBe(false);
+    expect(ok('https://static.zdassets.com/ekr/snippet.js', 'script')).toBe(false);
+    expect(ok('https://parkrun.zendesk.com/embeddable/config', 'fetch')).toBe(false);
+    expect(ok('https://www.parkrun.lt/api/x', 'xhr')).toBe(false);
+    expect(ok('https://static.parkrun.com/img/logo.png', 'image')).toBe(false);
+    // The WAF's own challenge runs as it would for a visitor.
+    expect(ok('https://abc.eu-west-1.token.awswaf.com/abc/challenge.js', 'script')).toBe(true);
+    expect(ok('https://abc.eu-west-1.token.awswaf.com/abc/verify', 'fetch')).toBe(true);
+    expect(ok('not a url', 'document', true)).toBe(false);
+
+    for (const f of ['parkrun/scripts/update_weekly.js', 'parkrun-global/scripts/update_country.js']) {
+      const src = fs.readFileSync(path.join(REPO, f), 'utf-8');
+      expect(src, f).toContain('await allowOnlyResultsPage(page, ');
+      expect(src, f).not.toMatch(/\*\*\/\*\.\{png,jpg/); // the old filter that let CSS and scripts through
+    }
+  });
+
+  test('scraper log lines carry a timestamp, and the local summary still finds failed events', () => {
+    const { withStamp, timestampConsole } = require('../../common/scripts/log_time');
+    const t = new Date(2026, 11, 20, 18, 5, 9);
+    expect(withStamp(['[W1] [3/9] vingis: up to date'], t)).toEqual(['[18:05:09] [W1] [3/9] vingis: up to date']);
+    expect(withStamp(['\nLithuania done in 0.1 min'], t)).toEqual(['\n[18:05:09] Lithuania done in 0.1 min']);
+    expect(withStamp([{ a: 1 }], t)).toEqual(['[18:05:09]', { a: 1 }]);
+
+    const lines = [];
+    const fake = { log: (...a) => lines.push(a.join(' ')), warn: (...a) => lines.push(a.join(' ')), error: (...a) => lines.push(a.join(' ')) };
+    timestampConsole(fake);
+    fake.log('Failed events:', 'a, b');
+    fake.error('x');
+    expect(lines[0]).toMatch(/^\[\d\d:\d\d:\d\d\] Failed events: a, b$/);
+    expect(lines[1]).toMatch(/^\[\d\d:\d\d:\d\d\] x$/);
+
+    for (const f of ['parkrun/scripts/update_weekly.js', 'parkrun-global/scripts/update_country.js']) {
+      expect(fs.readFileSync(path.join(REPO, f), 'utf-8'), f).toContain("require('../../common/scripts/log_time').timestampConsole()");
+    }
+    const local = fs.readFileSync(path.join(REPO, 'parkrun-global/scripts/update_all_local.sh'), 'utf-8');
+    expect(local).toContain("grep -hE '^(\\[[0-9:]{8}\\] )?(Failed events|Refused by the WAF):'");
+  });
+
+  test('the local update fetches Worldwide Australia only for events it has no data for', () => {
+    const local = fs.readFileSync(path.join(REPO, 'parkrun-global/scripts/update_all_local.sh'), 'utf-8');
+    expect(local).toMatch(/update_country\.js --country australia --backfill-only/);
+    const src = fs.readFileSync(path.join(REPO, 'parkrun-global/scripts/update_country.js'), 'utf-8');
+    expect(src).toMatch(/if \(!last\) needs = true;[^\n]*\n\s*else if \(BACKFILL_ONLY\) needs = false;/);
   });
 
   test('every active country has a manual workflow; closed countries have none', () => {

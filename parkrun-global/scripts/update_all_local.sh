@@ -10,7 +10,8 @@
 # What it does, in order:
 #   1. Parkrun Australia (parkrun/scripts/update_weekly.js).
 #   2. Copies those Australian results into Parkrun Worldwide instead of
-#      fetching the same pages twice (the two apps' CSVs are identical).
+#      fetching the same pages twice (the two apps' CSVs are identical); only
+#      events Worldwide has no data for yet are fetched (--backfill-only).
 #   3. Every other active country in parkrun-global/scripts/countries.json, one
 #      at a time (parkrun-global/scripts/update_country.js), with a short pause
 #      between countries.
@@ -37,6 +38,8 @@
 #   --no-commit           fetch, build and test only
 #   --countries a,b,...   only these slugs (australia = both apps' Australia)
 #   --pause <seconds>     pause between countries (default 120)
+#   --count-requests      report how many requests each results page sends to
+#                         parkrun's servers (by host and type); observes only
 #
 # Logs go to ${XDG_STATE_HOME:-~/.local/state}/parkrun-viz/.
 
@@ -49,13 +52,15 @@ PUSH=0
 COMMIT=1
 ONLY=""
 PAUSE=120
+SCRAPER_OPTS=(--concurrency 4 --delay 1000)
 while [ $# -gt 0 ]; do
   case "$1" in
     --push) PUSH=1 ;;
     --no-commit) COMMIT=0 ;;
     --countries) ONLY="$2"; shift ;;
     --pause) PAUSE="$2"; shift ;;
-    -h|--help) sed -n '2,32p' "$0"; exit 0 ;;
+    --count-requests) SCRAPER_OPTS+=(--count-requests) ;;
+    -h|--help) awk 'NR > 1 && /^#/ { sub(/^# ?/, ""); print; next } NR > 1 { exit }' "$0"; exit 0 ;;
     *) echo "Unknown option: $1" >&2; exit 2 ;;
   esac
   shift
@@ -130,7 +135,7 @@ run_step() {  # run_step <label> <command...>; sets blocked=1 on exit code 3
 # 1. Parkrun Australia.
 if want australia; then
   pause_between
-  run_step "Parkrun Australia" node parkrun/scripts/update_weekly.js --concurrency 4 --delay 1000
+  run_step "Parkrun Australia" node parkrun/scripts/update_weekly.js "${SCRAPER_OPTS[@]}"
 
   # 2. Reuse those results for Parkrun Worldwide's Australia. Only copy when the
   #    Australian CSV extends the Worldwide one (same history, more rows).
@@ -146,9 +151,11 @@ if want australia; then
   done
   log "Copied $copied updated Australian event CSV(s) into Parkrun Worldwide"
 
-  # Anything still behind (e.g. events new to Worldwide) is fetched directly.
+  # Only events with no data yet (e.g. new this week) are fetched directly.
+  # Events that are merely behind didn't run last Saturday: Parkrun Australia
+  # has just checked them, so fetching them again would only repeat requests.
   if [ "$blocked" -eq 0 ]; then
-    run_step "Worldwide australia" node parkrun-global/scripts/update_country.js --country australia --concurrency 4 --delay 1000
+    run_step "Worldwide australia" node parkrun-global/scripts/update_country.js --country australia --backfill-only "${SCRAPER_OPTS[@]}"
   fi
 fi
 
@@ -160,13 +167,14 @@ for slug in $(node -e "
   [ "$blocked" -eq 1 ] && break
   want "$slug" || continue
   pause_between
-  run_step "Worldwide $slug" node parkrun-global/scripts/update_country.js --country "$slug" --concurrency 4 --delay 1000
+  run_step "Worldwide $slug" node parkrun-global/scripts/update_country.js --country "$slug" "${SCRAPER_OPTS[@]}"
 done
 
 log "Scraping finished in $(( ($(date +%s) - started) / 60 )) min"
 
 # Events that could not be fetched, as reported by the scrapers in this log.
-failed_events="$(grep -hE '^Failed events:|^Refused by the WAF:' "$LOG" | sed 's/^[^:]*: //' | tr '\n' ',' | sed 's/,$//')"
+# Scraper lines start with a [HH:MM:SS] timestamp.
+failed_events="$(grep -hE '^(\[[0-9:]{8}\] )?(Failed events|Refused by the WAF):' "$LOG" | sed -E 's/^(\[[0-9:]{8}\] )?[^:]*: //' | tr '\n' ',' | sed 's/,$//')"
 
 # 4. Rebuild and test.
 python3 parkrun/scripts/build_blob.py >/dev/null || { log "parkrun build_blob.py failed"; exit 1; }

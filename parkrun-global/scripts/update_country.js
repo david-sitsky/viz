@@ -15,7 +15,8 @@
 //   * HTTP 403/405/429 (WAF) triggers an exponential, global cooldown;
 //   * if the WAF refuses this machine outright (common/scripts/waf_guard.js) the
 //     run stops early and exits with code 3 instead of retrying for hours;
-//   * images/fonts/CSS are blocked to keep each page load small.
+//   * only the results page itself is loaded: no scripts, styles, images or the
+//     www.parkrun.com frame, which shares the WAF limit (common/scripts/page_filter.js).
 //
 // Options:
 //   --country <slug>       required (see scripts/countries.json)
@@ -26,10 +27,14 @@
 //   --skip-location-sync   don't refresh the catalog from events.json first
 //   --include-closed       also re-check closed events that already have data
 //   --force                re-check every event regardless of last date
+//   --backfill-only        only fetch events with no data yet (update_all_local.sh
+//                          uses this for Australia, whose other CSVs it copies from
+//                          Parkrun Australia)
 //   --max-minutes <n>      stop taking new events after n minutes (0 = no limit) so a
 //                          CI job can commit partial progress before its timeout;
 //                          the next run resumes where this one stopped
 //   --dry-run              list what would be fetched, then exit
+//   --count-requests       report how many requests each page sends, by host and type
 
 const fs = require('fs');
 const path = require('path');
@@ -40,6 +45,9 @@ const {
   getLatestEventInCsv, rowToCsvLine, getLatestSaturday, isSaturdayEvent, normalizeRunDate, RUN_STOPPED,
 } = require('./lib/common');
 const { createWafGuard, WAF_BLOCKED_EXIT_CODE } = require('../../common/scripts/waf_guard');
+const { createRequestCounter } = require('../../common/scripts/request_counter');
+const { allowOnlyResultsPage } = require('../../common/scripts/page_filter');
+require('../../common/scripts/log_time').timestampConsole(); // [HH:MM:SS] on every line
 
 const args = makeArgs();
 const COUNTRY_SLUG = args.get('--country', null);
@@ -51,8 +59,10 @@ const TOTAL_BATCHES = Math.max(1, args.posInt('--total-batches', 1));
 const MAX_MINUTES = args.posInt('--max-minutes', 0);
 const DRY_RUN = args.has('--dry-run');
 const FORCE = args.has('--force');
+const BACKFILL_ONLY = args.has('--backfill-only');
 const SKIP_LOCATION_SYNC = args.has('--skip-location-sync');
 const INCLUDE_CLOSED = args.has('--include-closed');
+const COUNT_REQUESTS = args.has('--count-requests');
 
 if (!COUNTRY_SLUG) {
   console.error('Usage: node update_country.js --country <slug> [options]');
@@ -180,6 +190,7 @@ async function main() {
     const isClosed = ev.status === 'closed';
     let needs;
     if (!last) needs = true; // never fetched -> full backfill (also for closed events)
+    else if (BACKFILL_ONLY) needs = false;
     else if (isClosed) needs = INCLUDE_CLOSED || FORCE;
     else needs = FORCE || last.date < latestSaturday;
     if (needs) {
@@ -214,6 +225,7 @@ async function main() {
   const browser = await chromium.launch({ headless: true, args: ['--disable-blink-features=AutomationControlled'] });
   const scheduler = createRequestScheduler(DELAY_MS);
   const guard = createWafGuard();
+  const requestCounter = COUNT_REQUESTS ? createRequestCounter() : null;
   const stats = { fetched: 0, updated: 0, runsAdded: 0, noTable: 0, notFound: 0, failed: [], stoppedEarly: false };
   let catalogDirty = false;
   let next = 0;
@@ -223,7 +235,10 @@ async function main() {
     const context = await browser.newContext({ userAgent: BROWSER_UA });
     try {
       const page = await context.newPage();
-      await page.route('**/*.{png,jpg,jpeg,svg,gif,webp,woff,woff2,ttf,css}', (route) => route.abort());
+      if (requestCounter) requestCounter.attach(page);
+      // Only the results page itself: its frame from www.parkrun.com would
+      // double each event's cost against the WAF limit (common/scripts/page_filter.js).
+      await allowOnlyResultsPage(page, country.domain);
       while (true) {
         if (MAX_MINUTES > 0 && Date.now() - startedAt > MAX_MINUTES * 60000) {
           stats.stoppedEarly = true;
@@ -296,6 +311,7 @@ async function main() {
   console.log(`\n${country.name} done in ${mins} min: fetched ${stats.fetched}, updated ${stats.updated} events ` +
     `(+${stats.runsAdded} runs), no-table ${stats.noTable}, 404 ${stats.notFound}, failed ${stats.failed.length}`);
   if (stats.failed.length) console.log('Failed events:', stats.failed.join(', '));
+  if (requestCounter) console.log(requestCounter.report(country.domain));
   if (stats.stoppedEarly) {
     console.log(`Stopped after the ${MAX_MINUTES}-minute budget with ${Math.max(0, work.length - next)} event(s) ` +
       'still pending; they will be picked up by the next run.');
