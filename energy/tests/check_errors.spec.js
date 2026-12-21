@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../../common/tests/test');
 
 test('test map rendering errors', async ({ page }) => {
   let errors = [];

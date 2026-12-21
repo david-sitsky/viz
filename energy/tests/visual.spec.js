@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../../common/tests/test');
 
 test.describe('FrogID Visual Tests', () => {
   test('base map renders correctly', async ({ page }) => {

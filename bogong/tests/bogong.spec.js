@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../../common/tests/test');
 
 test.describe('Bogong Moth Visualiser', () => {
   test('loads without errors and UI elements appear', async ({ page }) => {

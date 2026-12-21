@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./test');
 
 const PAGES = ['/', '/energy/index.html', '/bogong/index.html', '/frogid/index.html', '/christmas-beetle/index.html', '/parkrun/index.html', '/parkrun-global/index.html'];
 

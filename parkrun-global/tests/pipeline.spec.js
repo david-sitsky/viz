@@ -1,5 +1,5 @@
 // Unit tests for the parkrun-global data pipeline helpers (no browser needed).
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../../common/tests/test');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');

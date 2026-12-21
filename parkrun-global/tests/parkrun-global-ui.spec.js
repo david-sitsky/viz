@@ -1,6 +1,6 @@
 // Desktop UI behaviour for parkrun-global, ported from parkrun/tests/parkrun.spec.js.
 // Australia-specific constants are replaced by values derived from the loaded data.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../../common/tests/test');
 
 // The page pulls MapLibre/deck.gl from a CDN; under a fully parallel run that can be slow.
 test.describe.configure({ timeout: 60000 });

@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../../common/tests/test');
 
 test.describe('FrogID Audio Bug', () => {
   test('orchestra stops when filter applied and sound stops when paused', async ({ page }) => {

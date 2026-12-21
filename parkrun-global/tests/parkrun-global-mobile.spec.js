@@ -2,7 +2,7 @@
 // Uses Playwright device emulation (touch, mobile UA, device pixel ratio) rather than
 // only a resized desktop window. Expected values are derived from the loaded data so
 // the tests keep working as more countries are downloaded.
-const { test, expect, devices } = require('@playwright/test');
+const { test, expect, devices } = require('../../common/tests/test');
 
 // The page pulls MapLibre/deck.gl from a CDN; under a fully parallel run that can be slow.
 test.describe.configure({ timeout: 60000 });

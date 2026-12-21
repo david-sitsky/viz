@@ -1,7 +1,7 @@
 // Phone layout shared by both parkrun apps (common/compact_layout.css,
 // common/js/compact_panels.js, common/js/map_framing.js), tested against each app.
 // Uses Playwright device emulation (touch, mobile UA, pixel ratio).
-const { test, expect, devices } = require('@playwright/test');
+const { test, expect, devices } = require('./test');
 
 // The pages pull MapLibre/deck.gl from a CDN; under a fully parallel run that can be slow.
 test.describe.configure({ timeout: 60000 });

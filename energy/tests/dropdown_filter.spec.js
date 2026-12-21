@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../../common/tests/test');
 
 test('test chart view mode dropdown and map filtering', async ({ page }) => {
   let errors = [];

@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../../common/tests/test');
 
 test.describe('Parkrun Visualisation Tests', () => {
   test.beforeEach(async ({ page }) => {

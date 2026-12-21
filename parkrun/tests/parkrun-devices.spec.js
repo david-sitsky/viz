@@ -2,7 +2,7 @@
 // The layout shared with parkrun-global is covered for both apps in
 // common/tests/compact_layout.spec.js; these tests cover Australian specifics.
 // Expected values are derived from the loaded data so weekly updates keep passing.
-const { test, expect, devices } = require('@playwright/test');
+const { test, expect, devices } = require('../../common/tests/test');
 
 // The page pulls MapLibre/deck.gl from a CDN; under a fully parallel run that can be slow.
 test.describe.configure({ timeout: 60000 });

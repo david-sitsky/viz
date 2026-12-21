@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../../common/tests/test');
 
 test('test all sources shows full data at end of timeline', async ({ page }) => {
   let errors = [];

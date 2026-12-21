@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../../common/tests/test');
 
 test.describe('FrogID UI Controls', () => {
   test.beforeEach(async ({ page }) => {

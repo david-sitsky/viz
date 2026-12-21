@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../../common/tests/test');
 
 test('test chart calculation for NSW/ACT at end of timeline', async ({ page }) => {
   await page.addInitScript(() => window.localStorage.setItem('hasSeenTour', 'true'));

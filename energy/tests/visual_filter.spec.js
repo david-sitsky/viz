@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../../common/tests/test');
 
 test.describe('FrogID Visual Filter Tests', () => {
   test('applying a filter updates the map rendering', async ({ page }) => {

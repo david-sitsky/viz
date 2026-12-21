@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../../common/tests/test');
 const { execSync } = require('child_process');
 
 test('test Christmas beetle pipeline script executes without errors', async () => {

@@ -1,6 +1,6 @@
 // UI / data-integrity tests for the parkrun-global visualisation.
 // Written to work with whichever countries currently have data in the blob.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../../common/tests/test');
 
 // The page pulls MapLibre/deck.gl from a CDN; under a fully parallel run that can be slow.
 test.describe.configure({ timeout: 60000 });
