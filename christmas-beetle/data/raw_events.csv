@@ -6322,6 +6322,7 @@ date_ms,lat,lon,species,common_name
 1767710732000,-34.476819,150.790878,Anoplognathus brunnipennis,
 1767710784000,-34.476819,150.790878,Anoplognathus brunnipennis,
 1767726330000,-30.47305,151.633743,Anoplognathus porosus,
+1767729283000,-23.386846,150.54562,Anoplognathus boisduvalii,
 1767730320000,-27.296486,152.424681,Anoplognathus boisduvalii,
 1767730500000,-28.153109,153.293428,Anoplognathus porosus,
 1767731929000,-16.798455,145.547562,Anoplognathus smaragdinus,
@@ -7214,6 +7215,7 @@ date_ms,lat,lon,species,common_name
 1770714787000,-37.019983,144.499083,Anoplognathus montanus,
 1770721189000,-37.184697,144.704375,Anoplognathus viriditarsis,
 1770725580000,-28.330141,153.392369,Anoplognathus porosus,
+1770751920000,-25.931562,152.606823,Anoplognathus porosus,
 1770754784000,-27.642538,152.570878,Anoplognathus boisduvalii,
 1770754884000,-27.265538,152.420789,Anoplognathus porosus,
 1770755220000,-27.265532,152.420979,Anoplognathus boisduvalii,
@@ -7407,6 +7409,7 @@ date_ms,lat,lon,species,common_name
 1774051200000,-16.995521,145.61112,Anoplognathus aeneus,
 1774133827000,-35.084442,138.494872,Anoplognathus velutinus,
 1774172280000,-35.382805,147.305124,Anoplognathus pallidicollis,Christmas Beetle
+1774189042000,-37.754312,145.662353,Anoplognathus viriditarsis,
 1774198708000,-33.922417,151.139446,Anoplognathus pallidicollis,Christmas Beetle
 1774206707000,-26.852546,152.692221,Anoplognathus boisduvalii,
 1774376291000,-34.78855,149.627994,Anoplognathus pallidicollis,Christmas Beetle
@@ -7725,6 +7728,7 @@ date_ms,lat,lon,species,common_name
 1793540122000,-34.016992,151.228517,Anoplognathus brunnipennis,
 1793542130000,-35.462003,138.214535,Anoplognathus velutinus,
 1793544839000,-33.016316,151.716197,Anoplognathus concolor,
+1793547186000,-33.824929,151.164814,Anoplognathus porosus,
 1793548800000,-37.801403,148.685075,Anoplognathus velutinus,
 1793552051000,-35.141153,147.465563,Anoplognathus montanus,
 1793552051000,-35.098468,147.473803,Anoplognathus montanus,
@@ -7849,6 +7853,7 @@ date_ms,lat,lon,species,common_name
 1794083163000,-32.313631,151.798167,Anoplognathus porosus,
 1794083381000,-27.123857,152.934737,Anoplognathus porosus,
 1794083497000,-26.752405,152.924607,Anoplognathus concolor,
+1794084000000,-27.390544,152.778682,Anoplognathus concolor,
 1794085478000,-27.51361,152.447957,Anoplognathus pallidicollis,Christmas Beetle
 1794085698000,-27.998879,152.681988,Anoplognathus porosus,
 1794085920000,-28.18378,153.08475,Anoplognathus concolor,
@@ -7880,7 +7885,9 @@ date_ms,lat,lon,species,common_name
 1794230700000,-30.938573,150.63727,Anoplognathus boisduvalii,
 1794230782000,-32.760545,151.651047,Anoplognathus porosus,
 1794232327000,-26.445587,152.99008,Anoplognathus porosus,
+1794246000000,-27.613647,152.969499,Anoplognathus brunnipennis,
 1794246002000,-27.919368,151.874955,Anoplognathus velutinus,
+1794246060000,-27.613684,152.969463,Anoplognathus brunnipennis,
 1794247045000,-33.898381,151.193869,Anoplognathus porosus,
 1794253308000,-26.351012,152.810799,Anoplognathus porosus,
 1794254580000,-33.731994,151.293514,Anoplognathus porosus,
@@ -7943,6 +7950,7 @@ date_ms,lat,lon,species,common_name
 1794473865000,-33.774089,150.978691,Anoplognathus porosus,
 1794474420000,-35.293037,149.121348,Anoplognathus porosus,
 1794474974000,-33.765575,151.267088,Anoplognathus olivieri,Christmas Beetle
+1794482147000,-33.879682,151.233989,Anoplognathus porosus,
 1794484920000,-25.295651,152.789711,Anoplognathus porosus,
 1794493299000,-36.602845,146.689147,Anoplognathus montanus,
 1794501522000,-33.909278,151.263305,Anoplognathus olivieri,Christmas Beetle
@@ -8314,6 +8322,7 @@ date_ms,lat,lon,species,common_name
 1795622309000,-34.22968,150.861936,Anoplognathus olivieri,Christmas Beetle
 1795624560000,-33.040355,137.563247,Anoplognathus macleayi,
 1795624795000,-25.32143,152.893812,Anoplognathus viridiaeneus,King Christmas Beetle
+1795635660000,-28.061285,153.367987,Anoplognathus porosus,
 1795636363000,-34.064105,151.008681,Anoplognathus porosus,
 1795638303000,-34.429182,150.782722,Anoplognathus concolor,
 1795638691000,-34.080861,150.819992,Anoplognathus porosus,
@@ -8343,8 +8352,10 @@ date_ms,lat,lon,species,common_name
 1795720265000,-26.611347,153.025907,Anoplognathus abnormis,
 1795721730000,-27.597763,153.283858,Anoplognathus porosus,
 1795722550000,-16.963106,145.678203,Anoplognathus punctulatus,
+1795722600000,-28.094721,153.391242,Anoplognathus pallidicollis,Christmas Beetle
 1795722619000,-16.963112,145.678208,Anoplognathus punctulatus,
 1795723140000,-26.717085,152.82335,Anoplognathus prasinus,
+1795723200000,-28.17263,153.316004,Anoplognathus pallidicollis,Christmas Beetle
 1795723405000,-26.14098,152.619217,Anoplognathus porosus,
 1795724857000,-26.611357,153.025924,Anoplognathus porosus,
 1795726032000,-34.432641,150.785136,Anoplognathus concolor,
@@ -8375,6 +8386,7 @@ date_ms,lat,lon,species,common_name
 1795773445000,-24.248779,151.840889,Anoplognathus viridiaeneus,King Christmas Beetle
 1795773520000,-27.980505,153.311662,Anoplognathus olivieri,Christmas Beetle
 1795773522000,-33.722987,150.603722,Anoplognathus viriditarsis,
+1795773654000,-24.248778,151.841004,Anoplognathus viridiaeneus,King Christmas Beetle
 1795776096000,-33.928458,151.226143,Anoplognathus olivieri,Christmas Beetle
 1795777053000,-33.377725,149.578505,Anoplognathus montanus,
 1795781750000,-33.717312,151.086906,Anoplognathus porosus,
@@ -8414,6 +8426,7 @@ date_ms,lat,lon,species,common_name
 1795812300000,-28.177853,153.332884,Anoplognathus pallidicollis,Christmas Beetle
 1795812477000,-34.58193,150.770071,Anoplognathus brunnipennis,
 1795813167000,-33.431603,149.549847,Anoplognathus brunnipennis,
+1795813800000,-36.087331,146.925322,Anoplognathus montanus,
 1795814161000,-29.678475,152.93837,Anoplognathus porosus,
 1795814756000,-36.185894,140.661159,Anoplognathus montanus,
 1795815433000,-33.620028,150.748187,Anoplognathus porosus,
@@ -8560,6 +8573,7 @@ date_ms,lat,lon,species,common_name
 1796027940000,-34.60822,148.079342,Anoplognathus montanus,
 1796028120000,-34.608212,148.079337,Anoplognathus brunnipennis,
 1796028227000,-33.854137,151.180512,Anoplognathus porosus,
+1796029440000,-29.940547,151.814651,Anoplognathus flavipennis,
 1796029800000,-33.699149,150.571068,Anoplognathus viridiaeneus,King Christmas Beetle
 1796029860000,-30.383969,152.519087,Anoplognathus brunnipennis,
 1796030231000,-35.293133,149.121322,Anoplognathus brunnipennis,
@@ -8701,6 +8715,8 @@ date_ms,lat,lon,species,common_name
 1796246060000,-27.659387,152.8562,Anoplognathus porosus,
 1796246440000,-33.65962,151.120566,Anoplognathus olivieri,Christmas Beetle
 1796246444000,-32.314572,151.801608,Anoplognathus flavipennis,
+1796246580000,-35.812114,150.222502,Anoplognathus porosus,
+1796246700000,-35.812114,150.222502,Anoplognathus porosus,
 1796246971000,-32.602192,149.58255,Anoplognathus montanus,
 1796247000000,-37.710766,145.155106,Anoplognathus velutinus,
 1796247346000,-34.030025,150.673828,Anoplognathus brunnipennis,
@@ -8776,6 +8792,7 @@ date_ms,lat,lon,species,common_name
 1796311671000,-35.494717,138.820464,Anoplognathus velutinus,
 1796313195000,-35.212478,149.0726,Anoplognathus brunnipennis,
 1796317500000,-34.890495,138.635087,Anoplognathus montanus,
+1796317920000,-32.361756,149.529334,Anoplognathus brunnipennis,
 1796323200000,-16.180109,145.408878,Anoplognathus aeneus,
 1796323333000,-31.643047,152.834978,Anoplognathus olivieri,Christmas Beetle
 1796326161000,-34.751308,149.99707,Anoplognathus porosus,
@@ -8808,6 +8825,8 @@ date_ms,lat,lon,species,common_name
 1796340399000,-27.799243,153.282307,Anoplognathus porosus,
 1796341838000,-35.585653,138.310026,Anoplognathus montanus,
 1796342353000,-34.041668,151.116305,Anoplognathus porosus,
+1796342700000,-33.291429,151.236823,Anoplognathus viriditarsis,
+1796362500000,-26.365439,152.751259,Anoplognathus porosus,
 1796364900000,-33.87133,151.184948,Anoplognathus porosus,
 1796367391000,-36.87332,149.909991,Anoplognathus olivieri,Christmas Beetle
 1796368101000,-34.020843,151.101198,Anoplognathus olivieri,Christmas Beetle
@@ -8825,10 +8844,14 @@ date_ms,lat,lon,species,common_name
 1796380380000,-34.608201,148.079342,Anoplognathus porosus,
 1796385507000,-37.020046,145.125511,Anoplognathus montanus,
 1796385562000,-37.020191,145.12569,Anoplognathus montanus,
+1796389320000,-34.099022,150.484182,Anoplognathus brunnipennis,
+1796389860000,-34.165602,150.54376,Anoplognathus brunnipennis,
 1796390100000,-34.080854,150.496564,Anoplognathus concolor,
 1796391029000,-33.761403,151.172534,Anoplognathus concolor,
+1796391029000,-33.724483,151.121842,Anoplognathus concolor,
 1796392546000,-36.820492,144.236738,Anoplognathus montanus,
 1796407222000,-40.766459,148.033674,Anoplognathus suturalis,
+1796408460000,-34.694127,150.1555,Anoplognathus brunnipennis,
 1796412403000,-26.116403,153.034972,Anoplognathus prasinus,
 1796413154000,-21.087057,149.104604,Anoplognathus parvulus,
 1796413680000,-28.014664,153.248187,Anoplognathus porosus,
@@ -8842,6 +8865,7 @@ date_ms,lat,lon,species,common_name
 1796417736000,-33.367859,149.545562,Anoplognathus brunnipennis,
 1796418397000,-17.003381,145.569412,Anoplognathus parvulus,
 1796418526000,-35.915945,150.0726,Anoplognathus brunnipennis,
+1796418660000,-34.028395,150.594657,Anoplognathus brunnipennis,
 1796418874000,-37.199905,145.704483,Anoplognathus montanus,
 1796419334000,-30.714553,152.839233,Anoplognathus porosus,
 1796419354000,-30.714647,152.839158,Anoplognathus porosus,
@@ -8851,7 +8875,10 @@ date_ms,lat,lon,species,common_name
 1796419827000,-35.136592,138.481078,Anoplognathus montanus,
 1796420825000,-33.750767,151.11502,Anoplognathus concolor,
 1796421253000,-38.040421,145.128959,Anoplognathus olivieri,Christmas Beetle
+1796421360000,-35.812114,150.222502,Anoplognathus olivieri,Christmas Beetle
 1796421817000,-34.2962,138.919542,Anoplognathus montanus,
+1796421840000,-35.812114,150.222502,Anoplognathus olivieri,Christmas Beetle
+1796422320000,-35.812114,150.222502,Anoplognathus concolor,
 1796422968000,-33.416808,151.399812,Anoplognathus brunnipennis,
 1796423220000,-26.829003,152.713542,Anoplognathus abnormis,
 1796423220000,-26.829163,152.713583,Anoplognathus daemeli,
@@ -8871,6 +8898,7 @@ date_ms,lat,lon,species,common_name
 1796431440000,-34.031103,150.464943,Anoplognathus concolor,
 1796432760000,-34.062063,150.432501,Anoplognathus brunnipennis,
 1796432880000,-34.183007,150.488116,Anoplognathus flavipennis,
+1796433060000,-34.140693,150.468395,Anoplognathus brunnipennis,
 1796442358000,-32.682317,151.652528,Anoplognathus flavipennis,
 1796450707000,-28.229605,153.367645,Anoplognathus porosus,
 1796451980000,-33.095494,151.659634,Anoplognathus olivieri,Christmas Beetle
@@ -8878,6 +8906,7 @@ date_ms,lat,lon,species,common_name
 1796456067000,-35.811234,148.03276,Anoplognathus hirsutus,
 1796456465000,-33.981303,151.118894,Anoplognathus porosus,
 1796456639000,-27.427028,153.0083,Anoplognathus porosus,
+1796456879000,-35.245582,149.091164,Anoplognathus brunnipennis,
 1796457120000,-37.652518,144.869915,Anoplognathus montanus,
 1796457695000,-28.644372,153.088867,Anoplognathus porosus,
 1796458173000,-27.473479,151.925937,Anoplognathus porosus,
@@ -8918,6 +8947,7 @@ date_ms,lat,lon,species,common_name
 1796499368000,-26.186786,152.715337,Anoplognathus porosus,
 1796499714000,-28.231021,153.130862,Anoplognathus concolor,
 1796499733000,-28.231021,153.130862,Anoplognathus concolor,
+1796499768000,-28.231021,153.130862,Anoplognathus concolor,
 1796499905000,-28.034293,153.297824,Anoplognathus porosus,
 1796500674000,-27.494582,152.655269,Anoplognathus porosus,
 1796500946000,-28.026625,153.281067,Anoplognathus pallidicollis,Christmas Beetle
@@ -8985,6 +9015,7 @@ date_ms,lat,lon,species,common_name
 1796554965000,-33.377695,149.578705,Anoplognathus brunnipennis,
 1796555315000,-35.289734,149.099962,Anoplognathus porosus,
 1796555527000,-36.1451,146.887388,Anoplognathus pallidicollis,Christmas Beetle
+1796556245000,-33.761272,151.129792,Anoplognathus porosus,
 1796560227000,-33.195167,151.573072,Anoplognathus brunnipennis,
 1796565624000,-27.410095,152.61861,Anoplognathus montanus,
 1796566101000,-32.935184,151.683576,Anoplognathus porosus,
@@ -9011,6 +9042,7 @@ date_ms,lat,lon,species,common_name
 1796592302000,-35.243017,149.029008,Anoplognathus brunnipennis,
 1796592318000,-34.702738,150.156678,Anoplognathus brunnipennis,
 1796592960000,-17.288805,145.638763,Anoplognathus smaragdinus,
+1796593200000,-36.445532,146.1148,Anoplognathus pallidicollis,Christmas Beetle
 1796593834000,-28.38748,153.064147,Anoplognathus prasinus,
 1796594267000,-35.390202,149.205592,Anoplognathus brunnipennis,
 1796597781000,-31.694922,152.224357,Anoplognathus porosus,
@@ -9045,15 +9077,21 @@ date_ms,lat,lon,species,common_name
 1796673900000,-16.201385,145.411186,Anoplognathus smaragdinus,
 1796674034000,-24.003257,151.214024,Anoplognathus pallidicollis,Christmas Beetle
 1796674117000,-24.003035,151.213909,Anoplognathus pallidicollis,Christmas Beetle
+1796674287000,-16.828067,145.633383,Anoplognathus punctulatus,
 1796674815000,-27.326571,152.852918,Anoplognathus porosus,
 1796674920000,-27.328369,152.927409,Anoplognathus porosus,
 1796674980000,-17.288805,145.638763,Anoplognathus porosus,
+1796675160000,-17.268581,145.578139,Anoplognathus porosus,
 1796675336000,-27.297497,152.424844,Anoplognathus boisduvalii,
 1796675599000,-16.833927,145.63585,Anoplognathus rothschildti,
 1796675832000,-25.251212,152.554146,Anoplognathus pallidicollis,Christmas Beetle
 1796678909000,-25.301319,152.881051,Anoplognathus boisduvalii,
 1796679120000,-27.391229,152.954285,Anoplognathus porosus,
 1796680264000,-35.243008,149.028978,Anoplognathus porosus,
+1796680711000,-16.770049,145.667134,Anoplognathus punctulatus,
+1796680713000,-16.770049,145.667134,Anoplognathus punctulatus,
+1796680759000,-16.770049,145.667134,Anoplognathus punctulatus,
+1796680776000,-16.770049,145.667134,Anoplognathus punctulatus,
 1796681340000,-27.297137,152.753662,Anoplognathus concolor,
 1796697271000,-21.165748,149.15091,Anoplognathus porosus,
 1796710776000,-30.638845,153.012908,Anoplognathus olivieri,Christmas Beetle
@@ -9062,6 +9100,7 @@ date_ms,lat,lon,species,common_name
 1796714556000,-35.292912,149.120636,Anoplognathus montanus,
 1796715630000,-35.112356,138.61249,Anoplognathus montanus,
 1796716095000,-29.695983,152.937455,Anoplognathus porosus,
+1796717996000,-34.424701,150.851185,Anoplognathus brunnipennis,
 1796721036000,-35.237387,149.084197,Anoplognathus montanus,
 1796722506000,-23.319187,148.879981,Anoplognathus boisduvalii,
 1796722802000,-37.985366,145.150039,Anoplognathus olivieri,Christmas Beetle
@@ -9079,6 +9118,7 @@ date_ms,lat,lon,species,common_name
 1796739296000,-33.843912,151.20198,Anoplognathus porosus,
 1796739300000,-38.17021,145.167765,Anoplognathus olivieri,Christmas Beetle
 1796746154000,-34.172963,151.016435,Anoplognathus olivieri,Christmas Beetle
+1796750580000,-16.090709,145.464237,Anoplognathus smaragdinus,
 1796752075000,-34.088794,151.155458,Anoplognathus olivieri,Christmas Beetle
 1796752154000,-34.088764,151.155353,Anoplognathus olivieri,Christmas Beetle
 1796754267000,-35.447895,150.399017,Anoplognathus viridiaeneus,King Christmas Beetle
@@ -9087,6 +9127,8 @@ date_ms,lat,lon,species,common_name
 1796758865000,-27.300774,152.959538,Anoplognathus porosus,
 1796759520000,-16.202296,145.409811,Anoplognathus smaragdinus,
 1796762117000,-19.422475,146.941545,Anoplognathus boisduvalii,
+1796762220000,-16.201442,145.411234,Anoplognathus punctulatus,
+1796762280000,-16.201426,145.411251,Anoplognathus punctulatus,
 1796762520000,-37.056258,144.226099,Anoplognathus montanus,
 1796762656000,-28.907908,153.298478,Anoplognathus porosus,
 1796763327000,-32.675966,152.166127,Anoplognathus olivieri,Christmas Beetle
@@ -9095,10 +9137,13 @@ date_ms,lat,lon,species,common_name
 1796764908000,-33.770532,150.727584,Anoplognathus porosus,
 1796765097000,-16.879738,145.723755,Anoplognathus boisduvalii,
 1796765183000,-27.650267,152.397773,Anoplognathus porosus,
+1796765520000,-35.812114,150.222502,Anoplognathus porosus,
+1796765580000,-35.812114,150.222502,Anoplognathus porosus,
 1796766240000,-17.288805,145.638763,Anoplognathus punctulatus,
 1796766555000,-31.973014,150.820974,Anoplognathus boisduvalii,
 1796766699000,-16.835205,145.636424,Anoplognathus daemeli,
 1796766702000,-33.099522,148.164014,Anoplognathus montanus,
+1796768220000,-35.812114,150.222502,Anoplognathus porosus,
 1796770683000,-30.54186,150.010477,Anoplognathus boisduvalii,
 1796773405000,-27.326443,152.853098,Anoplognathus porosus,
 1796774400000,-25.073554,152.544686,Anoplognathus viridiaeneus,King Christmas Beetle
@@ -9110,6 +9155,7 @@ date_ms,lat,lon,species,common_name
 1796806698000,-33.935963,151.128771,Anoplognathus olivieri,Christmas Beetle
 1796806702000,-33.999112,151.138292,Anoplognathus olivieri,Christmas Beetle
 1796806716000,-33.999112,151.138292,Anoplognathus olivieri,Christmas Beetle
+1796807921000,-36.671246,149.842486,Anoplognathus brunnipennis,
 1796807975000,-28.099964,153.449753,Anoplognathus boisduvalii,
 1796811514000,-33.692411,150.533714,Anoplognathus viriditarsis,
 1796817000000,-17.355386,145.585414,Anoplognathus abnormis,
@@ -9124,17 +9170,21 @@ date_ms,lat,lon,species,common_name
 1796847042000,-16.235737,145.46463,Anoplognathus punctulatus,
 1796847295000,-17.272143,145.471768,Anoplognathus porosus,
 1796847300000,-26.780999,152.882275,Anoplognathus abnormis,
+1796847819000,-26.399399,152.875649,Anoplognathus porosus,
 1796849700000,-26.781209,152.881964,Anoplognathus daemeli,
 1796849949000,-33.814553,151.246169,Anoplognathus olivieri,Christmas Beetle
 1796850696000,-35.441687,148.956863,Anoplognathus brunnipennis,
 1796851242000,-34.012147,151.057939,Anoplognathus concolor,
 1796851260000,-26.781154,152.881887,Anoplognathus concolor,
 1796852220000,-29.853067,153.263157,Anoplognathus olivieri,Christmas Beetle
+1796852959000,-29.060111,152.538744,Anoplognathus pallidicollis,Christmas Beetle
+1796853240000,-29.853067,153.263157,Anoplognathus olivieri,Christmas Beetle
 1796857481000,-33.88948,151.263703,Anoplognathus olivieri,Christmas Beetle
 1796859263000,-32.876748,151.691732,Anoplognathus concolor,
 1796860634000,-28.034637,153.297824,Anoplognathus porosus,
 1796878860000,-27.238488,152.810176,Anoplognathus porosus,
 1796881140000,-27.238658,152.810363,Anoplognathus concolor,
+1796883774000,-36.14475,146.868719,Anoplognathus montanus,
 1796889957000,-33.754149,150.613803,Anoplognathus porosus,
 1796890745000,-26.347436,152.944568,Anoplognathus viridiaeneus,King Christmas Beetle
 1796894087000,-26.474438,152.946397,Anoplognathus porosus,
@@ -9147,12 +9197,16 @@ date_ms,lat,lon,species,common_name
 1796913093000,-35.001236,148.110808,Anoplognathus montanus,
 1796916159000,-34.915135,138.542112,Anoplognathus montanus,
 1796916960000,-37.801778,148.669158,Anoplognathus velutinus,
+1796917772000,-17.224704,145.65197,Anoplognathus daemeli,
+1796918783000,-29.955801,152.994161,Anoplognathus porosus,
+1796919030000,-36.5437,145.96518,Anoplognathus montanus,
 1796925148000,-33.433363,149.383713,Anoplognathus brunnipennis,
 1796927308000,-38.5271,145.33232,Anoplognathus olivieri,Christmas Beetle
 1796928167000,-34.339955,148.521893,Anoplognathus brunnipennis,
 1796930845000,-26.334555,152.857192,Anoplognathus porosus,
 1796931448000,-26.42448,152.99147,Anoplognathus prasinus,
 1796931462000,-16.821334,145.631173,Anoplognathus punctulatus,
+1796932320000,-27.457441,152.50346,Anoplognathus pallidicollis,Christmas Beetle
 1796933220000,-28.028116,153.311945,Anoplognathus concolor,
 1796933313000,-16.83118,145.635788,Anoplognathus punctulatus,
 1796933340000,-28.02813,153.311987,Anoplognathus pallidicollis,Christmas Beetle
@@ -9162,12 +9216,15 @@ date_ms,lat,lon,species,common_name
 1796934180000,-26.173014,152.738443,Anoplognathus porosus,
 1796934193000,-26.453418,152.860148,Anoplognathus pallidicollis,Christmas Beetle
 1796934225000,-26.453418,152.860148,Anoplognathus pallidicollis,Christmas Beetle
+1796934647000,-26.611374,153.025905,Anoplognathus pallidicollis,Christmas Beetle
 1796934924000,-30.186022,152.690933,Anoplognathus porosus,
 1796934960000,-26.142011,152.615802,Anoplognathus porosus,
 1796935380000,-27.238561,152.810261,Anoplognathus porosus,
 1796935826000,-26.089162,150.82327,Anoplognathus montanus,
 1796935872000,-26.630817,153.097733,Anoplognathus prasinus,
 1796936220000,-27.625842,152.619125,Anoplognathus montanus,
+1796936700000,-33.739383,151.22813,Anoplognathus porosus,
+1796936820000,-33.739383,151.22813,Anoplognathus concolor,
 1796937150000,-27.85513,153.306,Anoplognathus porosus,
 1796937550000,-25.218961,153.255976,Anoplognathus boisduvalii,
 1796938627000,-31.325815,152.792431,Anoplognathus porosus,
@@ -9181,6 +9238,7 @@ date_ms,lat,lon,species,common_name
 1796941640000,-34.897277,148.201717,Anoplognathus montanus,
 1796942133000,-38.827839,146.126254,Anoplognathus olivieri,Christmas Beetle
 1796944788000,-33.739228,151.228096,Anoplognathus olivieri,Christmas Beetle
+1796947200000,-38.062732,145.120767,Anoplognathus olivieri,Christmas Beetle
 1796948230000,-27.326658,152.853206,Anoplognathus concolor,
 1796968619000,-28.540463,153.510313,Anoplognathus concolor,
 1796968637000,-28.540505,153.510362,Anoplognathus concolor,
@@ -9197,18 +9255,22 @@ date_ms,lat,lon,species,common_name
 1796974895000,-35.293213,149.121244,Anoplognathus porosus,
 1796975069000,-35.293188,149.121307,Anoplognathus pallidicollis,Christmas Beetle
 1796976024000,-36.348903,146.318725,Anoplognathus montanus,
+1796977152000,-16.997294,145.423065,Anoplognathus boisduvalii,
 1796977188000,-30.602071,151.236521,Anoplognathus montanus,
 1796978721000,-34.035495,151.101827,Anoplognathus olivieri,Christmas Beetle
 1796979786000,-33.617305,150.928528,Anoplognathus viridiaeneus,King Christmas Beetle
 1796984937000,-37.567421,149.153829,Anoplognathus porosus,
 1796988104000,-35.238604,149.073698,Anoplognathus porosus,
+1796989056000,-38.16237,145.111854,Anoplognathus olivieri,Christmas Beetle
 1796991653000,-27.46523,152.565681,Anoplognathus pallidicollis,Christmas Beetle
 1796992191000,-38.001295,145.077072,Anoplognathus olivieri,Christmas Beetle
 1796995544000,-35.699172,150.214492,Anoplognathus olivieri,Christmas Beetle
 1797000840000,-33.671482,151.115448,Anoplognathus viridiaeneus,King Christmas Beetle
 1797003766000,-35.010086,150.695787,Anoplognathus olivieri,Christmas Beetle
 1797003944000,-32.542388,151.161361,Anoplognathus porosus,
+1797009554000,-34.587437,150.794366,Anoplognathus viriditarsis,
 1797017450000,-27.76255,152.980072,Anoplognathus pallidicollis,Christmas Beetle
+1797017962000,-26.611346,153.025909,Anoplognathus abnormis,
 1797018980000,-27.76255,152.980072,Anoplognathus porosus,
 1797019200000,-28.076137,153.323352,Anoplognathus concolor,
 1797019367000,-26.234851,152.943455,Anoplognathus porosus,
@@ -9225,6 +9287,7 @@ date_ms,lat,lon,species,common_name
 1797022470000,-27.777628,153.156647,Anoplognathus pallidicollis,Christmas Beetle
 1797022912000,-26.80782,152.988097,Anoplognathus porosus,
 1797023729000,-27.472495,152.6463,Anoplognathus pallidicollis,Christmas Beetle
+1797024351000,-26.611362,153.025908,Anoplognathus pallidicollis,Christmas Beetle
 1797024569000,-34.47915,142.442917,Anoplognathus pallidicollis,Christmas Beetle
 1797024686000,-34.9009,138.643236,Anoplognathus montanus,
 1797025598000,-27.7469,153.203825,Anoplognathus porosus,
@@ -9235,17 +9298,20 @@ date_ms,lat,lon,species,common_name
 1797027271000,-33.704355,151.094679,Anoplognathus concolor,
 1797027420000,-33.357692,151.446777,Anoplognathus flavipennis,
 1797027480000,-33.357692,151.446777,Anoplognathus flavipennis,
+1797027480000,-37.278697,145.364917,Anoplognathus montanus,
 1797027600000,-33.357692,151.446777,Anoplognathus flavipennis,
 1797027840000,-33.357692,151.446777,Anoplognathus flavipennis,
 1797027840000,-33.358131,151.446761,Anoplognathus flavipennis,
 1797027946000,-35.39013,149.205763,Anoplognathus brunnipennis,
 1797028200000,-33.357692,151.446777,Anoplognathus flavipennis,
 1797029460000,-33.357692,151.446777,Anoplognathus porosus,
+1797029460000,-33.396716,151.525278,Anoplognathus porosus,
 1797030050000,-34.479105,142.442995,Anoplognathus montanus,
 1797030219000,-30.514045,151.384217,Anoplognathus porosus,
 1797031189000,-35.039226,138.613071,Anoplognathus montanus,
 1797033488000,-33.701605,150.578278,Anoplognathus porosus,
 1797034350000,-38.827926,146.125999,Anoplognathus olivieri,Christmas Beetle
+1797037553000,-32.336413,151.295303,Anoplognathus porosus,
 1797041394000,-28.322447,153.39524,Anoplognathus porosus,
 1797054764000,-17.495685,145.484827,Anoplognathus punctulatus,
 1797054768000,-17.480552,145.530543,Anoplognathus porosus,
@@ -9267,61 +9333,125 @@ date_ms,lat,lon,species,common_name
 1797093675000,-30.014465,151.617981,Anoplognathus hirsutus,
 1797093717000,-33.653437,151.142533,Anoplognathus viridiaeneus,King Christmas Beetle
 1797093916000,-26.485077,152.86678,Anoplognathus porosus,
+1797103629000,-26.343261,152.433277,Anoplognathus porosus,
+1797103639000,-26.21848,152.508935,Anoplognathus porosus,
+1797103643000,-26.21379,152.430189,Anoplognathus porosus,
 1797104221000,-33.361304,147.608487,Anoplognathus pallidicollis,Christmas Beetle
 1797104229000,-27.088633,152.37767,Anoplognathus porosus,
 1797104622000,-27.57509,152.857183,Anoplognathus pallidicollis,Christmas Beetle
 1797104895000,-27.084953,152.951586,Anoplognathus porosus,
+1797104969000,-17.292261,145.702873,Anoplognathus abnormis,
+1797105009000,-17.337937,145.653156,Anoplognathus smaragdinus,
+1797105575000,-28.319794,152.932544,Anoplognathus porosus,
+1797105707000,-17.315301,145.646701,Anoplognathus daemeli,
 1797105791000,-27.668645,153.153031,Anoplognathus porosus,
+1797106020000,-27.527671,152.736865,Anoplognathus porosus,
 1797106412000,-27.18133,152.82657,Anoplognathus olivieri,Christmas Beetle
 1797106896000,-27.084854,152.379824,Anoplognathus boisduvalii,
 1797107280000,-37.117083,144.864303,Anoplognathus velutinus,
 1797108420000,-28.311096,152.857822,Anoplognathus prasinus,
 1797108826000,-35.225269,149.00589,Anoplognathus montanus,
+1797109361000,-26.611369,153.025913,Anoplognathus pallidicollis,Christmas Beetle
 1797109380000,-37.117083,144.864303,Anoplognathus montanus,
+1797109449000,-17.482968,145.554145,Anoplognathus aeneus,
 1797109500000,-28.0,153.02319,Anoplognathus porosus,
 1797109563000,-32.32498,151.754126,Anoplognathus porosus,
+1797109667000,-17.271251,145.67178,Anoplognathus porosus,
 1797109800000,-28.220493,152.872131,Anoplognathus porosus,
+1797109800000,-37.951361,145.251969,Anoplognathus viriditarsis,
+1797109860000,-30.447231,151.824277,Anoplognathus hirsutus,
+1797109860000,-30.447231,151.824277,Anoplognathus porosus,
 1797109920000,-28.360285,152.903043,Anoplognathus porosus,
+1797109920000,-30.447231,151.824277,Anoplognathus brunnipennis,
+1797109920000,-30.447231,151.824277,Anoplognathus porosus,
 1797109980000,-28.232651,152.979229,Anoplognathus porosus,
 1797109980000,-28.310741,152.818036,Anoplognathus porosus,
 1797109980000,-28.344695,152.820908,Anoplognathus porosus,
 1797110040000,-28.322716,152.852508,Anoplognathus pallidicollis,Christmas Beetle
 1797110040000,-28.328277,152.821794,Anoplognathus pallidicollis,Christmas Beetle
 1797110097000,-32.440533,149.788436,Anoplognathus brunnipennis,
+1797110100000,-28.318182,152.935869,Anoplognathus porosus,
+1797110100000,-28.354083,152.906651,Anoplognathus porosus,
+1797110100000,-28.274131,152.816084,Anoplognathus porosus,
+1797110100000,-28.245579,152.828519,Anoplognathus porosus,
+1797110160000,-28.387158,152.914643,Anoplognathus porosus,
+1797110220000,-28.29777,152.924082,Anoplognathus porosus,
+1797110220000,-28.293992,152.889326,Anoplognathus pallidicollis,Christmas Beetle
 1797110286000,-26.895995,152.58921,Anoplognathus boisduvalii,
+1797110340000,-28.218009,152.863073,Anoplognathus porosus,
+1797110400000,-28.277932,152.924052,Anoplognathus pallidicollis,Christmas Beetle
+1797110460000,-30.447231,151.824277,Anoplognathus porosus,
+1797110460000,-28.325649,152.879668,Anoplognathus porosus,
 1797110646000,-27.342987,151.822205,Anoplognathus boisduvalii,
 1797110714000,-33.372921,149.548789,Anoplognathus montanus,
 1797111158000,-28.026642,153.281005,Anoplognathus porosus,
 1797111395000,-34.046936,151.099061,Anoplognathus boisduvalii,
 1797111644000,-21.137501,149.038443,Anoplognathus boisduvalii,
+1797111840000,-37.279299,145.365138,Anoplognathus montanus,
+1797111908000,-16.81823,145.6845,Anoplognathus punctulatus,
+1797112209000,-37.951489,145.25165,Anoplognathus viriditarsis,
 1797113367000,-37.951403,145.251357,Anoplognathus viriditarsis,
+1797113400000,-16.60548,145.34185,Anoplognathus aeneus,
+1797113580000,-37.279264,145.365164,Anoplognathus montanus,
 1797113599000,-33.435019,149.575414,Anoplognathus brunnipennis,
 1797113780000,-33.557199,150.207317,Anoplognathus porosus,
 1797113998000,-36.25714,144.413502,Anoplognathus montanus,
 1797114007000,-33.435006,149.575406,Anoplognathus montanus,
+1797114324000,-17.288655,145.638267,Anoplognathus daemeli,
+1797114330000,-17.288661,145.638254,Anoplognathus punctulatus,
+1797114334000,-17.288659,145.638258,Anoplognathus daemeli,
 1797114344000,-33.435011,149.575406,Anoplognathus porosus,
+1797114369000,-17.288666,145.638255,Anoplognathus abnormis,
 1797114517000,-34.961558,138.746138,Anoplognathus montanus,
+1797114527000,-34.96168,138.745408,Anoplognathus montanus,
 1797114702000,-34.961508,138.74617,Anoplognathus montanus,
+1797114720000,-35.363046,150.198496,Anoplognathus concolor,
+1797114831000,-17.287791,145.639465,Anoplognathus daemeli,
 1797115186000,-33.750737,151.114839,Anoplognathus concolor,
 1797115260000,-38.182665,145.119263,Anoplognathus brunnipennis,
+1797115851000,-17.288078,145.63942,Anoplognathus smaragdinus,
 1797115883000,-27.582712,152.748138,Anoplognathus boisduvalii,
+1797115920000,-33.739373,151.228072,Anoplognathus olivieri,Christmas Beetle
+1797115947000,-26.611371,153.0259,Anoplognathus porosus,
+1797116160000,-33.739373,151.228072,Anoplognathus viriditarsis,
+1797116327000,-34.961513,138.746125,Anoplognathus montanus,
+1797116880000,-30.447231,151.824277,Anoplognathus brunnipennis,
+1797116940000,-30.447231,151.824277,Anoplognathus hirsutus,
+1797117060000,-30.447231,151.824277,Anoplognathus porosus,
+1797119099000,-17.271877,145.580147,Anoplognathus punctulatus,
+1797119107000,-17.271878,145.58013,Anoplognathus smaragdinus,
 1797119230000,-37.33857,144.537903,Anoplognathus suturalis,
+1797121380000,-33.739365,151.228067,Anoplognathus concolor,
 1797123256000,-35.582864,138.333067,Anoplognathus montanus,
 1797123723000,-35.505125,138.366631,Anoplognathus montanus,
+1797126240000,-38.0238,146.340736,Anoplognathus porosus,
 1797131160000,-38.182631,145.119296,Anoplognathus olivieri,Christmas Beetle
+1797140280000,-30.447231,151.824277,Anoplognathus brunnipennis,
+1797140760000,-30.447231,151.824277,Anoplognathus hirsutus,
 1797140973000,-33.709312,151.286912,Anoplognathus concolor,
 1797140982000,-33.709308,151.286912,Anoplognathus concolor,
 1797140996000,-33.709308,151.286912,Anoplognathus concolor,
 1797141009000,-33.709275,151.286925,Anoplognathus concolor,
+1797141120000,-30.447231,151.824277,Anoplognathus brunnipennis,
+1797142380000,-30.447231,151.824277,Anoplognathus porosus,
+1797142380000,-30.447231,151.824277,Anoplognathus hirsutus,
+1797142380000,-30.447231,151.824277,Anoplognathus brunnipennis,
+1797145740000,-30.447231,151.824277,Anoplognathus velutinus,
 1797145769000,-36.392033,149.8815,Anoplognathus brunnipennis,
+1797147059000,-29.421872,153.319228,Anoplognathus pallidicollis,Christmas Beetle
 1797148069000,-30.553187,152.935945,Anoplognathus porosus,
+1797148304000,-29.424655,153.336655,Anoplognathus olivieri,Christmas Beetle
 1797148394000,-27.598442,152.848291,Anoplognathus porosus,
 1797148988000,-35.034084,149.697449,Anoplognathus suturalis,
+1797149046000,-26.514299,152.952989,Anoplognathus porosus,
+1797151860000,-27.390549,152.778678,Anoplognathus pallidicollis,Christmas Beetle
 1797152182000,-35.146453,147.28563,Anoplognathus montanus,
+1797152248000,-35.146355,147.285737,Anoplognathus montanus,
 1797153776000,-34.016116,151.064949,Anoplognathus brunnipennis,
 1797154595000,-17.412006,145.382119,Anoplognathus boisduvalii,
 1797154723000,-30.42773,151.597747,Anoplognathus porosus,
 1797157896000,-37.993983,145.03952,Anoplognathus olivieri,Christmas Beetle
+1797161040000,-36.795101,145.765991,Anoplognathus viriditarsis,
 1797161076000,-36.358775,149.870362,Anoplognathus brunnipennis,
 1797161088000,-36.359058,149.869842,Anoplognathus brunnipennis,
 1797161136000,-36.358742,149.870408,Anoplognathus brunnipennis,
@@ -9335,5 +9465,365 @@ date_ms,lat,lon,species,common_name
 1797168323000,-21.08682,148.838991,Anoplognathus boisduvalii,
 1797168372000,-21.086844,148.838963,Anoplognathus abnormis,
 1797171399000,-29.779033,151.352003,Anoplognathus porosus,
+1797172620000,-36.322929,145.050615,Anoplognathus montanus,
 1797172735000,-28.633822,153.599822,Anoplognathus porosus,
+1797176880000,-16.203429,145.404774,Anoplognathus punctulatus,
 1797177943000,-33.836497,151.21312,Anoplognathus porosus,
+1797182040000,-24.650422,153.299398,Anoplognathus boisduvalii,
+1797184202000,-24.877357,152.320811,Anoplognathus boisduvalii,
+1797184860000,-33.358267,151.446645,Anoplognathus flavipennis,
+1797184920000,-33.358267,151.446645,Anoplognathus flavipennis,
+1797184980000,-33.358267,151.446645,Anoplognathus flavipennis,
+1797185040000,-33.358267,151.446645,Anoplognathus flavipennis,
+1797185100000,-33.358267,151.446645,Anoplognathus flavipennis,
+1797185280000,-33.358267,151.446645,Anoplognathus flavipennis,
+1797185400000,-33.358267,151.446645,Anoplognathus flavipennis,
+1797185580000,-33.358267,151.446645,Anoplognathus flavipennis,
+1797185640000,-33.358267,151.446645,Anoplognathus flavipennis,
+1797185880000,-33.358267,151.446645,Anoplognathus flavipennis,
+1797185940000,-33.358267,151.446645,Anoplognathus flavipennis,
+1797188851000,-34.605003,150.464037,Anoplognathus brunnipennis,
+1797189148000,-30.929002,153.077184,Anoplognathus olivieri,Christmas Beetle
+1797192060000,-28.056766,153.346463,Anoplognathus prasinus,
+1797192365000,-27.331155,153.064545,Anoplognathus porosus,
+1797193642000,-34.986678,150.58757,Anoplognathus viriditarsis,
+1797193647000,-34.986667,150.587587,Anoplognathus viriditarsis,
+1797193686000,-26.717805,153.025222,Anoplognathus abnormis,
+1797193692000,-34.986672,150.587587,Anoplognathus viriditarsis,
+1797193904000,-33.667832,151.268195,Anoplognathus viriditarsis,
+1797193927000,-33.667832,151.268195,Anoplognathus viriditarsis,
+1797194280000,-37.244273,149.902801,Anoplognathus porosus,
+1797194880000,-37.244273,149.902801,Anoplognathus porosus,
+1797195142000,-26.611361,153.025908,Anoplognathus pallidicollis,Christmas Beetle
+1797195376000,-26.611357,153.025931,Anoplognathus abnormis,
+1797195564000,-33.992271,151.114808,Anoplognathus olivieri,Christmas Beetle
+1797197515000,-28.309817,153.484847,Anoplognathus porosus,
+1797197915000,-35.24419,149.043869,Anoplognathus montanus,
+1797199740000,-37.244273,149.902801,Anoplognathus concolor,
+1797200303000,-27.603638,152.856642,Anoplognathus porosus,
+1797200460000,-34.21278,150.893425,Anoplognathus rugosus,
+1797200877000,-29.05975,152.538483,Anoplognathus pallidicollis,Christmas Beetle
+1797202020000,-36.795101,145.765991,Anoplognathus montanus,
+1797202972000,-37.17449,144.698804,Anoplognathus velutinus,
+1797204109000,-29.611625,153.337783,Anoplognathus olivieri,Christmas Beetle
+1797207232000,-27.944308,153.158074,Anoplognathus porosus,
+1797208044000,-35.243017,149.029022,Anoplognathus brunnipennis,
+1797227100000,-34.607725,150.228125,Anoplognathus viriditarsis,
+1797227100000,-34.607737,150.228129,Anoplognathus brunnipennis,
+1797229173000,-35.230255,149.150558,Anoplognathus brunnipennis,
+1797234711000,-38.213092,145.251205,Anoplognathus olivieri,Christmas Beetle
+1797234728000,-38.213172,145.251267,Anoplognathus olivieri,Christmas Beetle
+1797235771000,-33.431373,151.358387,Anoplognathus porosus,
+1797235939000,-33.739322,151.275286,Anoplognathus olivieri,Christmas Beetle
+1797236040000,-28.646672,153.564833,Anoplognathus porosus,
+1797237555000,-33.758201,150.623083,Anoplognathus viriditarsis,
+1797238217000,-35.238663,149.083083,Anoplognathus porosus,
+1797238220000,-35.238675,149.08307,Anoplognathus brunnipennis,
+1797240004000,-36.369294,149.818565,Anoplognathus brunnipennis,
+1797240070000,-33.739406,151.275272,Anoplognathus olivieri,Christmas Beetle
+1797241194000,-33.739381,151.275289,Anoplognathus concolor,
+1797242181000,-35.871801,150.125237,Anoplognathus viriditarsis,
+1797242247000,-35.238709,149.073993,Anoplognathus porosus,
+1797242379000,-35.238729,149.073896,Anoplognathus brunnipennis,
+1797248020000,-35.732574,150.185435,Anoplognathus olivieri,Christmas Beetle
+1797250465000,-35.238601,149.073703,Anoplognathus montanus,
+1797251959000,-35.391438,149.065842,Anoplognathus montanus,
+1797252149000,-33.021569,151.68657,Anoplognathus olivieri,Christmas Beetle
+1797252300000,-35.444705,149.799925,Anoplognathus hirsutus,
+1797252300000,-35.444713,149.799878,Anoplognathus suturalis,
+1797255300000,-33.827105,151.198896,Anoplognathus porosus,
+1797257143000,-27.377997,152.824432,Anoplognathus porosus,
+1797257300000,-33.180358,151.477463,Anoplognathus brunnipennis,
+1797257426000,-34.199224,150.981524,Anoplognathus olivieri,Christmas Beetle
+1797261775000,-27.962908,153.119701,Anoplognathus pallidicollis,Christmas Beetle
+1797261799000,-27.96282,153.119729,Anoplognathus porosus,
+1797263411000,-30.210747,153.157378,Anoplognathus porosus,
+1797264065000,-33.42143,151.358535,Anoplognathus porosus,
+1797265880000,-33.21001,138.617548,Anoplognathus montanus,
+1797272340000,-33.357655,151.446688,Anoplognathus flavipennis,
+1797272400000,-33.357704,151.446891,Anoplognathus flavipennis,
+1797272549000,-26.178663,152.66388,Anoplognathus porosus,
+1797273180000,-27.958558,153.068299,Anoplognathus pallidicollis,Christmas Beetle
+1797273240000,-27.958558,153.068299,Anoplognathus porosus,
+1797273360000,-27.958593,153.068356,Anoplognathus pallidicollis,Christmas Beetle
+1797273420000,-27.958593,153.068356,Anoplognathus pallidicollis,Christmas Beetle
+1797273540000,-33.357655,151.446688,Anoplognathus flavipennis,
+1797273660000,-27.958526,153.068045,Anoplognathus pallidicollis,Christmas Beetle
+1797273900000,-33.357704,151.446891,Anoplognathus flavipennis,
+1797273900000,-16.180109,145.408878,Anoplognathus smaragdinus,
+1797274020000,-33.357704,151.446891,Anoplognathus flavipennis,
+1797274200000,-27.958536,153.068341,Anoplognathus pallidicollis,Christmas Beetle
+1797275221000,-35.466125,148.906617,Anoplognathus brunnipennis,
+1797276794000,-27.577167,151.935228,Anoplognathus porosus,
+1797276947000,-27.369638,152.867977,Anoplognathus concolor,
+1797280150000,-26.611359,153.025918,Anoplognathus pallidicollis,Christmas Beetle
+1797280560000,-28.611855,152.372844,Anoplognathus porosus,
+1797281393000,-16.806263,145.606278,Anoplognathus daemeli,
+1797281642000,-16.806263,145.606278,Anoplognathus smaragdinus,
+1797281786000,-16.806263,145.606278,Anoplognathus punctulatus,
+1797281815000,-16.166075,145.412978,Anoplognathus punctulatus,
+1797282488000,-33.630817,151.13889,Anoplognathus viriditarsis,
+1797283452000,-35.759731,150.234715,Anoplognathus viriditarsis,
+1797283494000,-33.431136,151.336526,Anoplognathus concolor,
+1797283560000,-27.42476,152.488983,Anoplognathus boisduvalii,
+1797284222000,-34.839528,138.670406,Anoplognathus montanus,
+1797284730000,-28.057045,153.155177,Anoplognathus porosus,
+1797284774000,-28.057045,153.155177,Anoplognathus porosus,
+1797285388000,-38.091889,145.182695,Anoplognathus olivieri,Christmas Beetle
+1797285778000,-38.0919,145.182708,Anoplognathus olivieri,Christmas Beetle
+1797286092000,-38.091897,145.182678,Anoplognathus olivieri,Christmas Beetle
+1797286334000,-34.477978,150.796586,Anoplognathus viriditarsis,
+1797286373000,-34.475308,150.793747,Anoplognathus viriditarsis,
+1797287741000,-37.800945,147.455063,Anoplognathus olivieri,Christmas Beetle
+1797290342000,-25.551313,152.682589,Anoplognathus boisduvalii,
+1797292800000,-34.393457,150.881856,Anoplognathus viriditarsis,
+1797293254000,-28.189193,153.268541,Anoplognathus rhinastus,
+1797296068000,-26.895999,152.589204,Anoplognathus porosus,
+1797296126000,-26.895999,152.589204,Anoplognathus porosus,
+1797312303000,-27.297514,152.424697,Anoplognathus boisduvalii,
+1797314894000,-16.296147,145.384797,Anoplognathus punctulatus,
+1797314934000,-16.296232,145.384613,Anoplognathus punctulatus,
+1797316742000,-32.873203,151.641875,Anoplognathus porosus,
+1797319056000,-16.832092,145.634583,Anoplognathus punctulatus,
+1797319056000,-25.55755,152.67386,Anoplognathus pallidicollis,Christmas Beetle
+1797319572000,-29.864083,150.579271,Anoplognathus porosus,
+1797319944000,-34.431031,150.825228,Anoplognathus viriditarsis,
+1797322675000,-30.58678,151.738892,Anoplognathus porosus,
+1797322864000,-26.464781,152.969484,Anoplognathus porosus,
+1797324100000,-35.256828,149.4456,Anoplognathus brunnipennis,
+1797324180000,-34.430978,150.404633,Anoplognathus brunnipennis,
+1797324187000,-36.354728,146.693159,Anoplognathus montanus,
+1797325239000,-34.918846,138.533997,Anoplognathus montanus,
+1797325318000,-29.735467,151.740555,Anoplognathus porosus,
+1797326383000,-17.522047,145.541334,Anoplognathus punctulatus,
+1797326734000,-40.80437,147.966177,Anoplognathus suturalis,
+1797326880000,-34.874467,138.577995,Anoplognathus montanus,
+1797328745000,-26.485097,152.866811,Anoplognathus pallidicollis,Christmas Beetle
+1797328748000,-33.954118,151.198662,Anoplognathus olivieri,Christmas Beetle
+1797331280000,-40.786935,147.976422,Anoplognathus suturalis,
+1797331769000,-27.554122,152.336228,Anoplognathus porosus,
+1797335132000,-38.171925,145.246645,Anoplognathus olivieri,Christmas Beetle
+1797335592000,-34.407055,150.87938,Anoplognathus viriditarsis,
+1797336000000,-30.024562,151.739957,Anoplognathus porosus,
+1797337740000,-33.597777,151.135533,Anoplognathus rugosus,
+1797339696000,-35.272903,149.117508,Anoplognathus brunnipennis,
+1797342013000,-27.586154,152.703345,Anoplognathus boisduvalii,
+1797345084000,-32.674214,151.753164,Anoplognathus porosus,
+1797346231000,-34.49644,150.44904,Anoplognathus brunnipennis,
+1797348593000,-41.332977,147.090287,Anoplognathus suturalis,
+1797352379000,-35.199481,149.042257,Anoplognathus brunnipennis,
+1797354000000,-17.947672,146.051772,Anoplognathus smaragdinus,
+1797355069000,-30.490485,151.573856,Anoplognathus porosus,
+1797356700000,-26.070501,152.499552,Anoplognathus porosus,
+1797357559000,-34.451847,150.464613,Anoplognathus brunnipennis,
+1797359863000,-26.464125,152.787197,Anoplognathus porosus,
+1797359871000,-37.422084,143.956928,Anoplognathus suturalis,
+1797361357000,-27.81634,153.296211,Anoplognathus porosus,
+1797362542000,-30.49008,151.572538,Anoplognathus hirsutus,
+1797363780000,-28.028596,153.312476,Anoplognathus porosus,
+1797364186000,-35.339531,149.119624,Anoplognathus brunnipennis,
+1797364683000,-16.835203,145.636436,Anoplognathus punctulatus,
+1797366072000,-28.591603,151.848728,Anoplognathus porosus,
+1797367072000,-25.290773,152.825141,Anoplognathus pallidicollis,Christmas Beetle
+1797367500000,-16.571566,145.480582,Anoplognathus punctulatus,
+1797368466000,-26.61136,153.025884,Anoplognathus pallidicollis,Christmas Beetle
+1797368525000,-26.611376,153.025912,Anoplognathus pallidicollis,Christmas Beetle
+1797368668000,-34.74284,139.085932,Anoplognathus montanus,
+1797368820000,-25.789982,152.695867,Anoplognathus daemeli,
+1797369247000,-35.340142,149.06302,Anoplognathus brunnipennis,
+1797369600000,-38.1826,145.119432,Anoplognathus olivieri,Christmas Beetle
+1797369660000,-28.028604,153.312334,Anoplognathus concolor,
+1797369874000,-31.961637,152.548705,Anoplognathus viriditarsis,
+1797370529000,-25.218983,153.255973,Anoplognathus olivieri,Christmas Beetle
+1797370811000,-30.490929,151.572126,Anoplognathus brunnipennis,
+1797371041000,-33.763121,151.110116,Anoplognathus rugosus,
+1797371820000,-30.287872,152.737134,Anoplognathus prasinus,
+1797372360000,-27.399973,152.807572,Anoplognathus porosus,
+1797372960000,-35.254995,149.149498,Anoplognathus porosus,
+1797373785000,-32.756976,151.77284,Anoplognathus porosus,
+1797374753000,-38.0919,145.182678,Anoplognathus olivieri,Christmas Beetle
+1797375724000,-28.322108,153.395941,Anoplognathus porosus,
+1797375843000,-23.072875,150.725678,Anoplognathus porosus,
+1797376326000,-35.349319,149.037015,Anoplognathus brunnipennis,
+1797379200000,-27.700026,153.16868,Anoplognathus porosus,
+1797379200000,-24.866216,152.36929,Anoplognathus porosus,
+1797379535000,-32.240467,152.472473,Anoplognathus porosus,
+1797399285000,-34.379775,150.903378,Anoplognathus viriditarsis,
+1797401501000,-29.741279,151.734004,Anoplognathus porosus,
+1797404324000,-35.811248,148.032813,Anoplognathus hirsutus,
+1797404940000,-35.384703,149.025725,Anoplognathus brunnipennis,
+1797405514000,-35.811236,148.032848,Anoplognathus hirsutus,
+1797406842000,-35.135149,147.351797,Anoplognathus montanus,
+1797408969000,-35.381863,149.063675,Anoplognathus brunnipennis,
+1797409007000,-35.391937,149.066131,Anoplognathus brunnipennis,
+1797412474000,-35.238597,149.073698,Anoplognathus brunnipennis,
+1797412614000,-35.238606,149.073699,Anoplognathus brunnipennis,
+1797412725000,-35.238549,149.07389,Anoplognathus brunnipennis,
+1797412820000,-35.23846,149.073963,Anoplognathus porosus,
+1797412879000,-40.915809,147.879623,Anoplognathus suturalis,
+1797412882000,-37.298685,144.187387,Anoplognathus suturalis,
+1797415096000,-33.456939,149.112776,Anoplognathus brunnipennis,
+1797417240000,-37.954329,145.039492,Anoplognathus olivieri,Christmas Beetle
+1797417772000,-30.432985,151.632098,Anoplognathus porosus,
+1797419027000,-38.146744,145.187758,Anoplognathus olivieri,Christmas Beetle
+1797419079000,-34.405011,150.876832,Anoplognathus brunnipennis,
+1797420744000,-34.435863,150.464875,Anoplognathus viriditarsis,
+1797421506000,-35.127159,147.341512,Anoplognathus montanus,
+1797424492000,-27.866074,153.051524,Anoplognathus pallidicollis,Christmas Beetle
+1797424600000,-33.423161,149.565483,Anoplognathus brunnipennis,
+1797425496000,-30.082335,151.774777,Anoplognathus porosus,
+1797438946000,-33.443297,151.285436,Anoplognathus porosus,
+1797448744000,-33.546153,149.260667,Anoplognathus brunnipennis,
+1797450294000,-16.835203,145.636428,Anoplognathus smaragdinus,
+1797452520000,-16.835204,145.636424,Anoplognathus rothschildti,
+1797454364000,-33.775283,151.131181,Anoplognathus porosus,
+1797454380000,-35.383822,149.025272,Anoplognathus porosus,
+1797454680000,-35.384008,149.025317,Anoplognathus pallidicollis,Christmas Beetle
+1797454844000,-17.471829,145.528726,Anoplognathus aeneus,
+1797455551000,-33.750713,151.114945,Anoplognathus concolor,
+1797456000000,-35.383978,149.025356,Anoplognathus brunnipennis,
+1797456842000,-38.091788,145.182456,Anoplognathus olivieri,Christmas Beetle
+1797457001000,-16.895512,145.611953,Anoplognathus punctulatus,
+1797457085000,-16.895505,145.611983,Anoplognathus punctulatus,
+1797457144000,-16.895508,145.61203,Anoplognathus punctulatus,
+1797457200000,-35.388111,149.029653,Anoplognathus montanus,
+1797457200000,-35.388111,149.029653,Anoplognathus porosus,
+1797457205000,-16.895538,145.611953,Anoplognathus punctulatus,
+1797459625000,-35.242997,149.028992,Anoplognathus brunnipennis,
+1797460119000,-36.972777,140.41672,Anoplognathus pallidicollis,Christmas Beetle
+1797460920000,-32.377056,152.504824,Anoplognathus porosus,
+1797465971000,-27.69809,153.180969,Anoplognathus pallidicollis,Christmas Beetle
+1797490820000,-26.590532,153.071681,Anoplognathus prasinus,
+1797493942000,-32.194381,152.51358,Anoplognathus porosus,
+1797493980000,-33.748022,150.635056,Anoplognathus viriditarsis,
+1797495880000,-33.415409,149.724353,Anoplognathus montanus,
+1797495900000,-28.167585,152.606575,Anoplognathus porosus,
+1797496980000,-28.168112,152.606709,Anoplognathus porosus,
+1797501734000,-38.246733,145.213945,Anoplognathus olivieri,Christmas Beetle
+1797506223000,-38.826696,146.120183,Anoplognathus olivieri,Christmas Beetle
+1797506748000,-34.757772,138.638449,Anoplognathus montanus,
+1797511331000,-34.424701,150.851186,Anoplognathus viriditarsis,
+1797518160000,-27.3772,152.907935,Anoplognathus pallidicollis,Christmas Beetle
+1797520223000,-38.152415,145.143479,Anoplognathus olivieri,Christmas Beetle
+1797520223000,-38.152297,145.141861,Anoplognathus olivieri,Christmas Beetle
+1797520223000,-38.152426,145.143485,Anoplognathus olivieri,Christmas Beetle
+1797520397000,-28.205563,152.668153,Anoplognathus porosus,
+1797522514000,-38.152877,145.130001,Anoplognathus olivieri,Christmas Beetle
+1797528730000,-33.803507,149.805225,Anoplognathus hirsutus,
+1797530700000,-34.456987,150.413894,Anoplognathus viriditarsis,
+1797533482000,-33.76345,151.265762,Anoplognathus olivieri,Christmas Beetle
+1797533828000,-35.048039,150.597769,Anoplognathus viriditarsis,
+1797535744000,-33.37087,151.333573,Anoplognathus viridiaeneus,King Christmas Beetle
+1797536251000,-27.455013,152.419983,Anoplognathus porosus,
+1797536975000,-33.378291,151.335222,Anoplognathus flavipennis,
+1797537760000,-27.717133,152.461778,Anoplognathus pallidicollis,Christmas Beetle
+1797538311000,-27.478556,151.924877,Anoplognathus porosus,
+1797539155000,-27.493189,152.94566,Anoplognathus pallidicollis,Christmas Beetle
+1797539760000,-28.0796,152.843672,Anoplognathus boisduvalii,
+1797539808000,-31.263469,152.96672,Anoplognathus olivieri,Christmas Beetle
+1797539859000,-34.435423,150.80587,Anoplognathus concolor,
+1797539966000,-34.435044,150.804972,Anoplognathus concolor,
+1797541984000,-27.493146,152.945692,Anoplognathus pallidicollis,Christmas Beetle
+1797542081000,-23.072839,150.7256,Anoplognathus porosus,
+1797542779000,-35.597907,149.074839,Anoplognathus pallidicollis,Christmas Beetle
+1797543046000,-33.435067,149.575378,Anoplognathus brunnipennis,
+1797543110000,-33.435067,149.575378,Anoplognathus porosus,
+1797543131000,-35.378131,149.041797,Anoplognathus brunnipennis,
+1797543238000,-35.354306,149.115557,Anoplognathus brunnipennis,
+1797543543000,-27.296335,152.982212,Anoplognathus porosus,
+1797543679000,-27.296335,152.982212,Anoplognathus porosus,
+1797543731000,-27.296335,152.982212,Anoplognathus porosus,
+1797544153000,-35.340162,149.062989,Anoplognathus brunnipennis,
+1797544255000,-35.213941,149.075316,Anoplognathus brunnipennis,
+1797544773000,-33.696374,150.447141,Anoplognathus porosus,
+1797546133000,-35.39056,149.037997,Anoplognathus brunnipennis,
+1797549859000,-17.285508,145.635912,Anoplognathus punctulatus,
+1797552120000,-33.820246,151.171463,Anoplognathus brunnipennis,
+1797579581000,-31.860259,152.455811,Anoplognathus porosus,
+1797583743000,-28.016714,153.164003,Anoplognathus porosus,
+1797584946000,-35.206946,149.072765,Anoplognathus montanus,
+1797585035000,-27.408951,152.978701,Anoplognathus concolor,
+1797587348000,-34.97358,138.933105,Anoplognathus montanus,
+1797587795000,-35.238595,149.0737,Anoplognathus montanus,
+1797587919000,-35.238597,149.073697,Anoplognathus viriditarsis,
+1797587939000,-38.172333,145.138595,Anoplognathus olivieri,Christmas Beetle
+1797587952000,-35.885053,150.059158,Anoplognathus viriditarsis,
+1797588743000,-35.238593,149.073695,Anoplognathus porosus,
+1797588909000,-35.238593,149.073695,Anoplognathus brunnipennis,
+1797589735000,-33.139261,151.411254,Anoplognathus rhinastus,
+1797592021000,-33.701047,151.292038,Anoplognathus olivieri,Christmas Beetle
+1797593460000,-33.481149,150.136782,Anoplognathus brunnipennis,
+1797593933000,-17.669383,145.238067,Anoplognathus boisduvalii,
+1797593997000,-17.669437,145.238083,Anoplognathus boisduvalii,
+1797595375000,-29.748602,152.93265,Anoplognathus porosus,
+1797595472000,-36.721895,149.979462,Anoplognathus brunnipennis,
+1797597742000,-30.206477,153.116181,Anoplognathus olivieri,Christmas Beetle
+1797599849000,-38.162476,145.108862,Anoplognathus olivieri,Christmas Beetle
+1797600720000,-25.931562,152.606823,Anoplognathus porosus,
+1797601668000,-33.739317,151.275314,Anoplognathus concolor,
+1797602280000,-36.242662,142.391678,Anoplognathus pallidicollis,Christmas Beetle
+1797603149000,-35.238606,149.0737,Anoplognathus montanus,
+1797620899000,-25.218798,153.255974,Anoplognathus olivieri,Christmas Beetle
+1797623280000,-27.549927,153.033522,Anoplognathus pallidicollis,Christmas Beetle
+1797628660000,-34.784773,149.267017,Anoplognathus montanus,
+1797630215000,-27.698094,153.180859,Anoplognathus porosus,
+1797630817000,-24.216638,151.899903,Anoplognathus boisduvalii,
+1797640182000,-25.889022,152.63842,Anoplognathus montanus,
+1797645247000,-35.117568,147.369043,Anoplognathus montanus,
+1797666190000,-27.637453,151.744261,Anoplognathus montanus,
+1797666476000,-28.208275,152.034571,Anoplognathus porosus,
+1797667028000,-26.705917,150.545368,Anoplognathus montanus,
+1797669197000,-28.831754,151.937711,Anoplognathus flavipennis,
+1797670590000,-35.203723,149.042582,Anoplognathus porosus,
+1797672877000,-28.831817,151.937734,Anoplognathus flavipennis,
+1797674464000,-35.231297,148.993028,Anoplognathus porosus,
+1797675215000,-41.129354,146.803126,Anoplognathus suturalis,
+1797675492000,-35.402508,149.076767,Anoplognathus porosus,
+1797678780000,-35.274753,147.074192,Anoplognathus montanus,
+1797679467000,-33.412437,151.369462,Anoplognathus porosus,
+1797685320000,-33.434468,149.381672,Anoplognathus brunnipennis,
+1797689345000,-35.477139,149.755192,Anoplognathus brunnipennis,
+1797689460000,-35.274232,147.073814,Anoplognathus montanus,
+1797691380000,-33.423094,149.56535,Anoplognathus brunnipennis,
+1797692194000,-35.275649,147.073762,Anoplognathus montanus,
+1797695398000,-34.35485,150.494112,Anoplognathus brunnipennis,
+1797696981000,-33.454456,149.547853,Anoplognathus montanus,
+1797699380000,-34.610895,150.096436,Anoplognathus brunnipennis,
+1797702328000,-34.492906,150.906014,Anoplognathus olivieri,Christmas Beetle
+1797702393000,-34.492823,150.906061,Anoplognathus olivieri,Christmas Beetle
+1797702467000,-34.492822,150.906067,Anoplognathus olivieri,Christmas Beetle
+1797702594000,-31.269433,149.292355,Anoplognathus porosus,
+1797702835000,-34.492781,150.906047,Anoplognathus olivieri,Christmas Beetle
+1797702980000,-34.491269,150.90595,Anoplognathus olivieri,Christmas Beetle
+1797703662000,-34.493031,150.905886,Anoplognathus olivieri,Christmas Beetle
+1797703800000,-34.493031,150.905886,Anoplognathus olivieri,Christmas Beetle
+1797703823000,-35.182184,138.756111,Anoplognathus montanus,
+1797705134000,-34.492464,150.907025,Anoplognathus olivieri,Christmas Beetle
+1797708352000,-26.529067,152.696901,Anoplognathus porosus,
+1797708607000,-35.112247,138.612484,Anoplognathus montanus,
+1797710616000,-17.398638,145.415542,Anoplognathus boisduvalii,
+1797712909000,-26.547471,153.096414,Anoplognathus porosus,
+1797713914000,-33.749367,151.066354,Anoplognathus concolor,
+1797715781000,-33.899836,151.18466,Anoplognathus porosus,
+1797722371000,-25.944077,152.606795,Anoplognathus boisduvalii,
+1797748630000,-33.406002,151.29467,Anoplognathus viridiaeneus,King Christmas Beetle
+1797757898000,-27.728978,152.97342,Anoplognathus boisduvalii,
+1797758001000,-34.579142,150.253467,Anoplognathus brunnipennis,
+1797758012000,-34.579169,150.253445,Anoplognathus brunnipennis,
+1797758073000,-34.579139,150.253456,Anoplognathus brunnipennis,
+1797758412000,-34.578658,150.253686,Anoplognathus brunnipennis,
+1797758460000,-34.578709,150.253688,Anoplognathus brunnipennis,
+1797758741000,-34.578625,150.253386,Anoplognathus brunnipennis,
+1797758814000,-34.578528,150.253547,Anoplognathus brunnipennis,
+1797758924000,-34.5787,150.253183,Anoplognathus brunnipennis,
+1797759054000,-33.897172,151.164764,Anoplognathus olivieri,Christmas Beetle
+1797765087000,-34.815917,149.109969,Anoplognathus montanus,
+1797765176000,-34.815806,149.110011,Anoplognathus montanus,
+1797771278000,-35.701023,150.232896,Anoplognathus viriditarsis,
+1797775069000,-35.161625,147.582298,Anoplognathus montanus,
+1797775558000,-35.161745,147.582509,Anoplognathus montanus,
+1797775724000,-35.161834,147.582453,Anoplognathus montanus,
+1797777669000,-37.136227,149.302691,Anoplognathus viriditarsis,
+1797783105000,-32.785554,149.462685,Anoplognathus montanus,
+1797788476000,-32.669398,149.470226,Anoplognathus brunnipennis,
+1797788492000,-30.339578,149.960512,Anoplognathus montanus,
