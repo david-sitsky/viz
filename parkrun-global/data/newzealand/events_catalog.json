@@ -911,5 +911,16 @@
     "lon": 170.960419,
     "lat": -42.719698,
     "status": "active"
+  },
+  {
+    "id": 4072,
+    "eventname": "islandreserve",
+    "longName": "Island Reserve parkrun",
+    "shortName": "Island Reserve",
+    "location": "Island Reserve",
+    "seriesid": 1,
+    "lon": 175.203271,
+    "lat": -38.190339,
+    "status": "active"
   }
 ]
